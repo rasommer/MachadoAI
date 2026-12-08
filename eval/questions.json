@@ -1,0 +1,277 @@
+[
+    {
+        "question": "Onde aparece a expressão olhos de ressaca?",
+        "relevant_chapters": [
+            32,
+            43,
+            132,
+            148
+        ],
+        "keywords": [
+            "ressaca"
+        ],
+        "label_source": "busca real, lista parcial"
+    },
+    {
+        "question": "De onde vem o apelido Dom Casmurro?",
+        "relevant_chapters": [
+            1
+        ],
+        "keywords": [
+            "casmurro"
+        ],
+        "label_source": "capítulo 1, 'Do título'"
+    },
+    {
+        "question": "Quem é José Dias e qual é o papel dele na casa e na vida de Bentinho?",
+        "relevant_chapters": [
+            3,
+            4,
+            5,
+            24,
+            61,
+            143
+        ],
+        "keywords": [
+            "josé dias"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Como era Tio Cosme e qual era a relação dele com Bentinho e com a família?",
+        "relevant_chapters": [
+            3,
+            6,
+            35,
+            98,
+            108
+        ],
+        "keywords": [
+            "cosme"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Como D. Glória é retratada e por que ela insiste tanto em colocar Bentinho no seminário?",
+        "relevant_chapters": [
+            3,
+            7,
+            11,
+            41,
+            80,
+            142
+        ],
+        "keywords": [
+            "seminário",
+            "promessa"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Quem é Escobar e como começa a amizade dele com Bentinho no seminário?",
+        "relevant_chapters": [
+            56,
+            71,
+            78,
+            93,
+            94
+        ],
+        "keywords": [
+            "escobar"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Como morre Escobar e qual é o clima no enterro?",
+        "relevant_chapters": [
+            121,
+            122,
+            123,
+            124
+        ],
+        "keywords": [
+            "escobar",
+            "enterro",
+            "defunto"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "O que acontece no velório de Escobar quando Capitu olha para o caixão?",
+        "relevant_chapters": [
+            123
+        ],
+        "keywords": [
+            "caixão",
+            "cadáver",
+            "defunto"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Como surge e como se desenvolve o ciúme de Bentinho ao longo do romance?",
+        "relevant_chapters": [
+            62,
+            73,
+            107,
+            113,
+            135,
+            148
+        ],
+        "keywords": [
+            "ciúme"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "De que maneira a dissimulação aparece na história, tanto em Capitu quanto nos outros personagens?",
+        "relevant_chapters": [
+            25,
+            34,
+            38,
+            65,
+            83,
+            126
+        ],
+        "keywords": [
+            "dissimul"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Por que os olhos de Capitu são comparados a 'olhos de cigana oblíqua e dissimulada' e a 'olhos de ressaca'?",
+        "relevant_chapters": [
+            25,
+            32,
+            123,
+            148
+        ],
+        "keywords": [
+            "ressaca",
+            "cigana"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Como Bentinho e Capitu se declaram e selam o namoro ainda adolescentes no quintal?",
+        "relevant_chapters": [
+            13,
+            14,
+            15,
+            33,
+            37
+        ],
+        "keywords": [
+            "quintal",
+            "muro"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "O que é o juramento do poço e o que ele representa para Bentinho e Capitu?",
+        "relevant_chapters": [
+            48,
+            51
+        ],
+        "keywords": [
+            "poço"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Como Bentinho tenta escapar do seminário e qual é a ideia do 'substituto'?",
+        "relevant_chapters": [
+            18,
+            25,
+            26,
+            50,
+            95,
+            96,
+            97
+        ],
+        "keywords": [
+            "seminário",
+            "substitu"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Qual é a teoria de que 'a vida é uma ópera' apresentada pelo velho tenor Marcolini?",
+        "relevant_chapters": [
+            8,
+            9,
+            10
+        ],
+        "keywords": [
+            "marcolini",
+            "ópera",
+            "tenor"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Por que Bentinho constrói no Engenho Novo uma casa igual à da Rua de Mata-cavalos?",
+        "relevant_chapters": [
+            2,
+            64,
+            144
+        ],
+        "keywords": [
+            "engenho novo",
+            "mata-cavalos"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Qual é o episódio do 'tratado' no seminário depois que Bentinho vê uma mulher cair na rua?",
+        "relevant_chapters": [
+            57,
+            58
+        ],
+        "keywords": [
+            "tratado"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Como nasce Ezequiel e por que a semelhança dele com Escobar abala tanto Bentinho?",
+        "relevant_chapters": [
+            108,
+            109,
+            131,
+            132,
+            139
+        ],
+        "keywords": [
+            "ezequiel"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "O que acontece na cena em que Bentinho vai ao teatro assistir a Otelo e volta para casa com veneno?",
+        "relevant_chapters": [
+            134,
+            135,
+            136,
+            137
+        ],
+        "keywords": [
+            "otelo",
+            "veneno"
+        ],
+        "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Como termina a história de Ezequiel e qual é a conclusão de Bentinho no último capítulo?",
+        "relevant_chapters": [
+            141,
+            145,
+            146,
+            148
+        ],
+        "keywords": [
+            "ezequiel"
+        ],
+        "label_source": "gemini (não verificado)"
+    }
+]
