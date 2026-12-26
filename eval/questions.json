@@ -3,7 +3,10 @@
         "question": "Onde aparece a expressão olhos de ressaca?",
         "relevant_chapters": [
             32,
+            33,
             43,
+            50,
+            118,
             132,
             148
         ],
@@ -35,7 +38,7 @@
         "keywords": [
             "josé dias"
         ],
-        "label_source": "gemini (não verificado)"
+        "label_source": "texto conferido: DC-003, DC-004, DC-005, DC-024, DC-061, DC-143"
     },
     {
         "question": "Como era Tio Cosme e qual era a relação dele com Bentinho e com a família?",
@@ -106,22 +109,25 @@
             "cadáver",
             "defunto"
         ],
-        "label_source": "gemini (não verificado)"
+        "label_source": "texto conferido: DC-123-p01-p02"
     },
     {
         "question": "Como surge e como se desenvolve o ciúme de Bentinho ao longo do romance?",
         "relevant_chapters": [
             62,
             73,
+            106,
             107,
             113,
             135,
+            138,
+            140,
             148
         ],
         "keywords": [
             "ciúme"
         ],
-        "label_source": "gemini (não verificado)"
+        "label_source": "gemini; revisão parcial no texto: DC-106, DC-138, DC-140"
     },
     {
         "question": "De que maneira a dissimulação aparece na história, tanto em Capitu quanto nos outros personagens?",
@@ -143,14 +149,16 @@
         "relevant_chapters": [
             25,
             32,
+            43,
             123,
+            132,
             148
         ],
         "keywords": [
             "ressaca",
             "cigana"
         ],
-        "label_source": "gemini (não verificado)"
+        "label_source": "gemini; revisão parcial no texto: DC-043, DC-132"
     },
     {
         "question": "Como Bentinho e Capitu se declaram e selam o namoro ainda adolescentes no quintal?",
@@ -159,13 +167,14 @@
             14,
             15,
             33,
-            37
+            37,
+            51
         ],
         "keywords": [
             "quintal",
             "muro"
         ],
-        "label_source": "gemini (não verificado)"
+        "label_source": "gemini; revisão parcial no texto: DC-051"
     },
     {
         "question": "O que é o juramento do poço e o que ele representa para Bentinho e Capitu?",
@@ -225,19 +234,19 @@
     {
         "question": "Qual é o episódio do 'tratado' no seminário depois que Bentinho vê uma mulher cair na rua?",
         "relevant_chapters": [
-            57,
             58
         ],
         "keywords": [
             "tratado"
         ],
-        "label_source": "gemini (não verificado)"
+        "label_source": "gemini; DC-058 conferido; DC-057 removido (capítulo introdutório)"
     },
     {
         "question": "Como nasce Ezequiel e por que a semelhança dele com Escobar abala tanto Bentinho?",
         "relevant_chapters": [
             108,
             109,
+            111,
             131,
             132,
             139
@@ -273,5 +282,95 @@
             "ezequiel"
         ],
         "label_source": "gemini (não verificado)"
+    },
+    {
+        "question": "Quem narra Dom Casmurro?",
+        "relevant_chapters": [1],
+        "keywords": ["bentinho", "narrador"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Qual é o apelido do narrador?",
+        "relevant_chapters": [1],
+        "keywords": ["dom casmurro"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Quem é Capitu?",
+        "relevant_chapters": [13, 14, 15],
+        "keywords": ["capitu"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Quem é Escobar?",
+        "relevant_chapters": [56, 71, 78],
+        "keywords": ["escobar"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Como nasce Ezequiel?",
+        "relevant_chapters": [108, 109, 111],
+        "keywords": ["ezequiel", "nasce"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Onde é enterrado Escobar?",
+        "relevant_chapters": [121, 122, 123],
+        "keywords": ["escobar", "enterro"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "O que é a teoria da ópera?",
+        "relevant_chapters": [8, 9, 10],
+        "keywords": ["ópera", "marcolini"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Quem é José Dias?",
+        "relevant_chapters": [3, 4, 5],
+        "keywords": ["josé dias"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Onde acontece o juramento do poço?",
+        "relevant_chapters": [48, 51],
+        "keywords": ["poço", "juramento"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Onde Bentinho vê Capitu no teatro?",
+        "relevant_chapters": [134, 135],
+        "keywords": ["otelo", "teatro"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Onde fica a casa de Mata-cavalos?",
+        "relevant_chapters": [2, 64],
+        "keywords": ["mata-cavalos"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Quem é Sancha?",
+        "relevant_chapters": [117, 118, 119],
+        "keywords": ["sancha"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "O que Bentinho constrói no Engenho Novo?",
+        "relevant_chapters": [2, 64, 144],
+        "keywords": ["engenho novo"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Como Bentinho e Capitu se declaram no quintal?",
+        "relevant_chapters": [13, 14, 15],
+        "keywords": ["quintal", "muro"],
+        "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Qual é o último capítulo de Dom Casmurro?",
+        "relevant_chapters": [148],
+        "keywords": ["último", "fim"],
+        "label_source": "usuário (curto)"
     }
 ]

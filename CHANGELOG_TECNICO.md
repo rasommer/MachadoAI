@@ -1,0 +1,160 @@
+# MachadoAI — Changelog Técnico
+
+Registro técnico de alterações para contexto de desenvolvimento. Foco em
+estruturas de dados, pipeline de busca, arquitetura e como reproduzir.
+
+---
+
+## 1. Arquivos modificados e criados
+
+| Arquivo | Status | Alteração técnica |
+|---|---|---|
+| `src/search.py` | Modificado | Variantes H (vetor), I (híbrida RRF), J (híbrida score), K (ampla/relaxada). Funções `build_relaxed_match_query`, `score_fuse`, `rrf_fuse`, `search()` com `relaxed_hybrid` e candidatos `max(limit, 10)`. Variantes A–G preservadas. |
+| `src/embeddings.py` | Novo | Índice vetorial com `sqlite-vec` + `fastembed`. `build_index` cria `passages_vec USING vec0(id TEXT PRIMARY KEY, embedding FLOAT[dim] distance_metric=cosine)`, grava `embeddings_meta(id, model, dim, count)`. `vector_search` retorna `{id, chapter, chapter_title, text, distance, score=1-distance}`. |
+| `src/llm.py` | Novo | Provedor de LLM configurável por env. `LLMConfig.from_env` (vars `MACHADO_LLM_*`), `load_dotenv` (não sobrescreve env), `LLMProvider` base, `StubProvider`, `OpenAICompatibleProvider`, `OllamaProvider`, registry `PROVIDERS`, `get_llm`. Apenas stdlib (`urllib`). |
+| `src/rag.py` | Modificado | `SUMMARY_SYSTEM_PROMPT`, `build_messages(question, rows, system_prompt=)`, `answer(..., summarize=False)`: modo amplo busca `limit >= 10` e usa prompt de síntese. |
+| `src/chat.py` | Modificado | Flag `--summarize`; detecção automática de perguntas amplas via `is_broad_question`; repl mostra modo de resumo. |
+| `src/summarize.py` | Novo | `is_broad_question(question)`: marcadores (`ao longo`, `de que maneira`, `qual é a relação`, etc.) e tamanho > 80 chars. |
+| `src/ingest_local.py` | Novo | Ingestão de PDF local por obra. Reutiliza `src/extract.py`, exige código/título, substitui os parágrafos existentes daquela obra e pode recriar banco e embeddings. |
+| `src/textnorm.py` | Inalterado | Reutilizado: `normalize`, `build_match_query` (OR entre termos), `build_stem_query`, `stem_text`. |
+| `src/db.py` | Inalterado | Schema SQLite (FTS5 + parágrafos/passagens). Reutilizado para reindexar. |
+| `eval/questions.json` | Modificado | Gabarito corrigido: Q1 (+caps. 33, 50, 118 com "ressaca"), Q18 (+cap. 111 "nasceu Ezequiel"). Acrescentadas 15 perguntas curtas do usuário (total 35). |
+| `data/abl_catalog.json` | Novo | Catálogo bibliográfico da ABL com 32 obras (título e ano), sem URLs de download. |
+| `requirements.txt` | Modificado | Convertido UTF-16 LE → UTF-8; adicionado `sqlite-vec==0.1.9`, `fastembed==0.10.0`. |
+| `.env.example` | Novo | Variáveis `MACHADO_LLM_PROVIDER=stub`, exemplos comentados openai/ollama. |
+| `test/test_llm.py` | Novo | 6 testes: config env, provedor inválido, stub citações, `build_messages`, `cited_ids`, pipeline com stub. |
+| `test/test_hybrid.py` | Novo | Testes de `rrf_fuse`, `score_fuse`, `VariantUnavailable` sem índice, integração H/I/J com índice presente. |
+| `test/test_summarize.py` | Novo | Testes de `is_broad_question` e `answer(summarize=True)` com stub. |
+| `CHANGELOG.md` | Novo | Changelog funcional (usuário final). |
+| `CHANGELOG_TECNICO.md` | Novo | Este arquivo (contexto técnico). |
+| `data/abl_manifest.json` | Removido | O manifesto continha URLs fictícias; a aquisição dos PDFs é manual. |
+
+---
+
+## 2. Estruturas de dados
+
+### Banco SQLite único (`data/processed/machado.db`)
+
+Tabelas:
+- `paragraphs(id TEXT PK, work, chapter, chapter_title, position, original_text, normalized_text)`
+- `paragraphs_fts(id UNINDEXED, normalized_text)` FTS5 `unicode61 remove_diacritics 2`
+- `passages(id TEXT PK, work, chapter, chapter_title, first_position, last_position, paragraph_ids JSON, text)`
+- `passages_fts(id UNINDEXED, title, body)` FTS5
+- `passages_stem_fts(id UNINDEXED, title, body)` FTS5 (radicais)
+- `passages_vec(id TEXT PK, embedding FLOAT[dim] distance_metric=cosine)` sqlite-vec
+- `embeddings_meta(id INTEGER PK CHECK(id=1), model, dim, count)`
+
+Formato de ID de passagem: `DC-{capítulo}-p{posição}` ou `DC-{capítulo}-p{início}..p{fim}`.
+
+### Índice vetorial
+- Modelo padrão: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384 dims)
+- Cache: `data/processed/embed_cache`
+- Texto embarcado: `chapter_title + "\n" + text`
+- Métrica: cosseno (`distance` = distância de cosseno; `score = 1 - distance`)
+
+---
+
+## 3. Pipeline de busca
+
+### Variantes
+| Código | Tipo | Descrição |
+|---|---|---|
+| A | Lexical | Parágrafos (baseline, `paragraphs_fts`) |
+| B | Lexical | Passagens sem título (`title_weight=None`) |
+| C | Lexical | Passagens + título (`title_weight=3.0`, padrão) |
+| D | Lexical | + radicais (stemming português) |
+| E | Lexical | + frases exatas (2-3 palavras) |
+| F | Lexical | C + máx. 2 passagens/capítulo |
+| G | Lexical | E + máx. 2 passagens/capítulo |
+| H | Vetor | Embeddings apenas (sqlite-vec KNN) |
+| I | Híbrida | BM25 + vetor, fusão RRF `k=60` |
+| J | Híbrida | BM25 + vetor, fusão por score normalizado (pesos 2:1) |
+| K | Ampla | BM25 relaxado (todas as palavras, OR) + vetor, candidatos 50, score 1:1 |
+
+### Fusão híbrida
+- **RRF (I)**: `score = Σ 1/(k + rank)` sobre as duas listas (BM25 + vetor), `k=60`, candidatos = `max(limit, 10)` por lado.
+- **Score normalizado (J/K)**: min-max dos scores de cada lista para `[0,1]`, soma ponderada (`w_bm25`, `w_vector`). BM25 usa `-score` (menor é melhor).
+
+### Relaxamento (K)
+- `build_relaxed_match_query`: inclui stopwords e palavras curtas (`len > 0`), unidas por OR — maximiza recall/falsos positivos.
+- `candidates=50` para não truncar marginais.
+
+---
+
+## 4. Configuração
+
+Variáveis de ambiente (carregadas de `.env` sem sobrescrever):
+
+| Variável | Padrão | Descrição |
+|---|---|---|
+| `MACHADO_LLM_PROVIDER` | `stub` | `stub` \| `openai` \| `ollama` |
+| `MACHADO_LLM_MODEL` | `gpt-4o-mini` / `llama3.2` | Modelo do provedor |
+| `MACHADO_LLM_API_KEY` | — | Chave API |
+| `MACHADO_LLM_BASE_URL` | `https://api.openai.com/v1` / `http://localhost:11434` | Base URL |
+| `MACHADO_LLM_TEMPERATURE` | `0.3` | |
+| `MACHADO_LLM_MAX_TOKENS` | `1000` | |
+| `MACHADO_LLM_TIMEOUT` | `60` | segundos |
+| `MACHADO_EMBED_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | |
+| `MACHADO_EMBED_CACHE` | `data/processed/embed_cache` | |
+
+Padrão de busca: `DEFAULT_VARIANT="C"` (alterar para `J` se houver índice vetorial disponível).
+
+---
+
+## 5. Resultados de avaliação (35 perguntas)
+
+| Variante | Hit@5 | Hit@10 | MRR | Recall@10 |
+|---|---|---|---|---|
+| A parágrafos (baseline) | 0.63 | 0.71 | 0.51 | 0.42 |
+| B passagens (sem título) | 0.74 | 0.80 | 0.56 | 0.45 |
+| C + título (padrão) | 0.80 | 0.83 | 0.66 | 0.44 |
+| D + radicais | 0.86 | 0.89 | 0.67 | 0.45 |
+| E + frases exatas | 0.86 | 0.89 | 0.72 | 0.47 |
+| F C + máx. 2/cap | 0.80 | 0.83 | 0.66 | 0.46 |
+| G E + máx. 2/cap | 0.86 | 0.89 | 0.72 | 0.51 |
+| H vetor (embeddings) | 0.74 | 0.86 | 0.59 | 0.50 |
+| I híbrida (RRF) | 0.83 | 0.97 | 0.64 | 0.55 |
+| J híbrida (score) | 0.86 | 0.97 | 0.72 | 0.57 |
+| K busca ampla (ruído) | 0.77 | 0.94 | 0.59 | 0.56 |
+
+- `pytest` 29/29 passando.
+
+---
+
+## 6. Como reproduzir
+
+```powershell
+# 1. (Re)construir banco SQLite
+& ".venv\Scripts\python.exe" src/db.py
+
+# 2. Criar índice vetorial (baixa o modelo na primeira vez)
+& ".venv\Scripts\python.exe" src/embeddings.py
+
+# 3. Avaliar variantes
+& ".venv\Scripts\python.exe" src/evaluate.py
+
+# 4. Chat com provedor stub
+$env:MACHADO_LLM_PROVIDER='stub'
+& ".venv\Scripts\python.exe" src/chat.py "pergunta"
+& ".venv\Scripts\python.exe" src/chat.py --summarize "pergunta ampla"
+
+# 5. Ingerir um PDF local (código único para cada obra)
+& ".venv\Scripts\python.exe" src/ingest_local.py data/raw/QB/quincas_borba.pdf --work-id QB --title "Quincas Borba" --rebuild-embeddings
+```
+
+---
+
+## 7. Próximos passos pendentes
+
+- Baixar PDFs redistribuíveis das obras selecionadas na bibliografia e adicioná-los a `data/raw/<work-id>/`.
+- Adaptar a extração quando uma edição não tiver títulos de capítulo reconhecíveis pelo parser atual.
+- Adicionar mais perguntas curtas ao gabarito se necessário.
+
+## Atualização do fluxo de fontes
+
+A bibliografia da ABL serve como catálogo, não como origem de URLs de download.
+Os PDFs são arquivos locais, separados em pastas por código da obra;
+`.gitignore` permite versionar PDFs nessa estrutura e continua ignorando os
+dados gerados em `data/processed/`. A impressão da bibliografia fica em
+`data/references/`. A busca e as citações carregam o título da obra para
+distinguir fontes com capítulos de mesmo número.

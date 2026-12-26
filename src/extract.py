@@ -1,6 +1,6 @@
 """Extrai os parágrafos do PDF de Dom Casmurro e gera data/processed/paragraphs.json.
 
-Uso:  python src/extract.py data/raw/domCasmurro.pdf
+Uso:  python src/extract.py data/raw/DC/domCasmurro.pdf
 """
 
 import json
@@ -167,7 +167,11 @@ def looks_like_title(text: str) -> bool:
     return len(text) <= 80 and (text.isupper() or not text.endswith(TERMINAL))
 
 
-def build_paragraphs(pages: list[list[str]]) -> tuple[list[dict], dict]:
+def build_paragraphs(
+    pages: list[list[str]],
+    work_id: str = WORK_ID,
+    work_title: str = WORK_TITLE,
+) -> tuple[list[dict], dict]:
     report = {
         "front_matter": [],
         "merged_lowercase": 0,
@@ -185,8 +189,8 @@ def build_paragraphs(pages: list[list[str]]) -> tuple[list[dict], dict]:
         for pos, text in enumerate(chapter_paras, start=1):
             paragraphs.append(
                 {
-                    "id": f"{WORK_ID}-{chapter:03d}-p{pos:02d}",
-                    "work": WORK_TITLE,
+                    "id": f"{work_id}-{chapter:03d}-p{pos:02d}",
+                    "work": work_title,
                     "chapter": chapter,
                     "chapter_title": title,
                     "position": pos,
@@ -235,6 +239,20 @@ def build_paragraphs(pages: list[list[str]]) -> tuple[list[dict], dict]:
         close_chapter()
     report["tail"] = [p["text"][:100] for p in paragraphs[-3:]]
     return paragraphs, report
+
+
+def extract_pdf(
+    pdf_path: Path,
+    work_id: str = WORK_ID,
+    work_title: str = WORK_TITLE,
+) -> tuple[list[dict], dict, list[list[str]], Counter, list, dict]:
+    hyphen_examples: list = []
+    pages, info = read_pages(pdf_path, hyphen_examples)
+    pages_clean, removed = remove_headers_footers(pages)
+    paragraphs, report = build_paragraphs(
+        pages_clean, work_id=work_id, work_title=work_title
+    )
+    return paragraphs, report, pages_clean, removed, hyphen_examples, info
 
 
 def print_report(n_pages, removed, report, paragraphs, hyphen_examples, info):
@@ -294,16 +312,17 @@ def print_report(n_pages, removed, report, paragraphs, hyphen_examples, info):
 
 def main():
     pdf_path = Path(sys.argv[1])
-    hyphen_examples: list = []
-    pages, info = read_pages(pdf_path, hyphen_examples)
-    pages_clean, removed = remove_headers_footers(pages)
-    paragraphs, report = build_paragraphs(pages_clean)
+    paragraphs, report, pages_clean, removed, hyphen_examples, info = extract_pdf(
+        pdf_path
+    )
 
     out = Path("data/processed/paragraphs.json")
     out.write_text(
         json.dumps(paragraphs, ensure_ascii=False, indent=1), encoding="utf-8"
     )
-    print_report(len(pages), removed, report, paragraphs, hyphen_examples, info)
+    print_report(
+        len(pages_clean), removed, report, paragraphs, hyphen_examples, info
+    )
     print(f"\nsalvo em {out}")
 
 

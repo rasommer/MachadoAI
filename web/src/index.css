@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+}
+
+@layer components {
+  .bubble-user {
+    @apply bg-blue-600 text-white rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm;
+  }
+  .bubble-ai {
+    @apply bg-white text-slate-900 rounded-2xl rounded-tr-sm px-4 py-3 border border-slate-200 shadow-sm;
+  }
+  .source-card {
+    @apply bg-white border border-slate-200 rounded-xl p-3 hover:border-slate-300 transition-colors;
+  }
+}

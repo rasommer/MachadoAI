@@ -6,7 +6,7 @@ import pytest
 PARAGRAPHS = Path("data/processed/paragraphs.json")
 pytestmark = pytest.mark.skipif(
     not PARAGRAPHS.exists(),
-    reason="rode primeiro: python src/extract.py data/raw/domCasmurro.pdf",
+    reason="rode primeiro: python src/extract.py data/raw/DC/domCasmurro.pdf",
 )
 
 

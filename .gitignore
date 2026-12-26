@@ -226,5 +226,15 @@ __marimo__/
 # Database files
 *.db
 
-# folders
+# data folders
+data/raw/*
+!data/raw/*/
+data/raw/*/*
+!data/raw/*/*.pdf
 data/processed/
+
+# Node / interface web
+node_modules/
+web/dist/
+web/.vite/
+opencode-exports/
