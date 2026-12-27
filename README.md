@@ -13,8 +13,8 @@ Este projeto é um experimento desenvolvido por vibe coding.
   da Academia Brasileira de Letras, sem URLs por obra.
 - Em `data/raw/<work-id>/` ficam os arquivos PDF ou EPUB dos livros, separados por obra.
   Fichas bibliográficas e metadados não fazem parte do corpus.
-- Os PDFs e EPUBs dos livros nessas pastas podem ser versionados; os dados derivados em
-  `data/processed/` não são.
+- Só versione arquivos de origem quando a licença ou autorização permitir sua
+  redistribuição. Os dados derivados em `data/processed/` não são versionados.
 - A impressão da bibliografia da ABL fica em `data/references/` apenas como
   referência do projeto; não é ingerida como texto literário.
 
@@ -56,3 +56,11 @@ comparar as variantes sem misturar os resultados entre livros:
 
 Para executar a aplicação e os testes, consulte os scripts em `src/` e rode
 `& ".venv\Scripts\python.exe" -m pytest`.
+
+## Filtro por obra
+
+O chat permite selecionar uma obra específica ou pesquisar em todas. A API
+`GET /works` lista as obras disponíveis no banco. O campo opcional `work` em
+`POST /chat` filtra a recuperação; omitido ou `null`, mantém a busca no corpus
+inteiro. O backend local escuta em `127.0.0.1:8000` e aceita CORS somente das
+origens locais do Vite.

@@ -153,7 +153,12 @@ def build_index(
         con.close()
 
 
-def vector_search(con: sqlite3.Connection, query: str, limit: int) -> list[dict]:
+def vector_search(
+    con: sqlite3.Connection,
+    query: str,
+    limit: int,
+    work: str | None = None,
+) -> list[dict]:
     """KNN por similaridade de cosseno no índice vetorial; devolve linhas já com score."""
     sqlite_vec = _require_sqlite_vec()
     meta = index_info(con)
@@ -164,17 +169,28 @@ def vector_search(con: sqlite3.Connection, query: str, limit: int) -> list[dict]
     cache_dir = os.environ.get("MACHADO_EMBED_CACHE", DEFAULT_CACHE)
     qvec = embed_texts([query], model_name=meta["model"], cache_dir=cache_dir)[0]
     qblob = sqlite_vec.serialize_float32(qvec)
+    knn_limit = limit
+    work_filter = ""
+    params = (qblob, knn_limit, limit)
+    if work is not None:
+        knn_limit = con.execute("SELECT COUNT(*) FROM passages_vec").fetchone()[0]
+        if not knn_limit:
+            return []
+        work_filter = "WHERE p.work = ?"
+        params = (qblob, knn_limit, work, limit)
     rows = con.execute(
-        """
+        f"""
         SELECT p.id, p.work, p.chapter, p.chapter_title, p.text, v.distance
         FROM (
             SELECT id, distance FROM passages_vec
             WHERE embedding MATCH ? AND k = ?
         ) v
         JOIN passages p ON p.id = v.id
+        {work_filter}
         ORDER BY v.distance
+        LIMIT ?
         """,
-        (qblob, limit),
+        params,
     ).fetchall()
     return [
         {
