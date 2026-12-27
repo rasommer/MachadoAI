@@ -12,7 +12,7 @@ from __future__ import annotations
 import sys
 
 from llm import LLMError, get_llm
-from rag import answer
+from rag import CitationValidationError, answer
 from search import VariantUnavailable
 from summarize import is_broad_question
 
@@ -53,7 +53,7 @@ def repl(variant: str | None, limit: int, summarize: bool = False) -> None:
                     llm=llm,
                 )
             )
-        except (LLMError, VariantUnavailable) as exc:
+        except (CitationValidationError, LLMError, VariantUnavailable) as exc:
             print(f"[erro] {exc}")
 
 
@@ -89,7 +89,7 @@ def main(argv: list[str] | None = None) -> None:
                 llm=llm,
             )
         )
-    except (LLMError, VariantUnavailable) as exc:
+    except (CitationValidationError, LLMError, VariantUnavailable) as exc:
         print(f"[erro] {exc}")
         sys.exit(1)
 

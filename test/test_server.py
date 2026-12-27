@@ -10,6 +10,7 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 import server  # noqa: E402
+from rag import CitationValidationError  # noqa: E402
 
 
 def _create_corpus_db(db_path):
@@ -68,6 +69,51 @@ def test_chat_endpoint_rejects_unknown_work(tmp_path, monkeypatch):
         )
 
     assert exc.value.status_code == 400
+
+
+def test_chat_endpoint_surfaces_invalid_citation_as_gateway_error(monkeypatch):
+    def invalid_answer(**kwargs):
+        raise CitationValidationError(["QB-999-p01"])
+
+    monkeypatch.setattr(server, "answer", invalid_answer)
+
+    with pytest.raises(HTTPException) as exc:
+        server.chat_endpoint(server.ChatRequest(question="pergunta"))
+
+    assert exc.value.status_code == 502
+    assert "QB-999-p01" in exc.value.detail
+
+
+def test_chat_endpoint_returns_only_cited_sources(monkeypatch):
+    rows = [
+        {
+            "id": "DC-001-p01",
+            "work": "Dom Casmurro",
+            "chapter": 1,
+            "chapter_title": "UM",
+            "text": "trecho citado",
+        },
+        {
+            "id": "DC-002-p01",
+            "work": "Dom Casmurro",
+            "chapter": 2,
+            "chapter_title": "DOIS",
+            "text": "trecho não citado",
+        },
+    ]
+    monkeypatch.setattr(
+        server,
+        "answer",
+        lambda **kwargs: {
+            "answer": "resposta [DC-001-p01]",
+            "cited": ["DC-001-p01"],
+            "rows": rows,
+        },
+    )
+
+    result = server.chat_endpoint(server.ChatRequest(question="pergunta"))
+
+    assert [source.id for source in result.sources] == ["DC-001-p01"]
 
 
 def test_cors_allows_only_local_frontend_origins():

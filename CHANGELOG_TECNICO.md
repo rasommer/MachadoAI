@@ -193,4 +193,6 @@ O chat agora carrega as obras disponíveis por `GET /works` e permite filtrar a
 recuperação por obra; `POST /chat` recebe o campo opcional `work`. O filtro
 também está disponível nas variantes lexicais, vetoriais e híbridas, sem alterar
 a busca padrão quando nenhuma obra é selecionada. O servidor local escuta em
-`127.0.0.1` e limita o CORS às origens locais do Vite.
+`127.0.0.1` e limita o CORS às origens locais do Vite. O RAG valida as citações
+contra os IDs recuperados; se o modelo citar um ID ausente, a API rejeita a
+resposta e sinaliza o erro, em vez de apresentar a citação como fonte.

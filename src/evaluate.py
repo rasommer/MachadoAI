@@ -11,7 +11,6 @@ O campo opcional "work" identifica a obra; por padrão, usa "Dom Casmurro".
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 from search import VARIANTS, VariantUnavailable, search
