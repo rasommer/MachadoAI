@@ -70,6 +70,7 @@ SELECT p.id, p.work, p.chapter, p.chapter_title, p.original_text AS text,
 FROM paragraphs_fts
 JOIN paragraphs p ON p.id = paragraphs_fts.id
 WHERE paragraphs_fts MATCH ?
+{work_filter}
 ORDER BY score
 LIMIT ?
 """
@@ -80,6 +81,7 @@ SELECT p.id, p.work, p.chapter, p.chapter_title, p.text AS text,
 FROM {table}
 JOIN passages p ON p.id = {table}.id
 WHERE {table} MATCH ?
+{work_filter}
 ORDER BY score
 LIMIT ?
 """
@@ -187,33 +189,47 @@ def _connect(db_path: str, needs_vec: bool):
     return con
 
 
-def _paragraphs_search(con, question: str, limit: int):
+def _paragraphs_search(con, question: str, limit: int, work: str | None = None):
     match = build_match_query(question)
     if not match:
         return []
-    return con.execute(SQL_PARAGRAPHS, (match, limit)).fetchall()
+    work_filter = "AND p.work = ?" if work is not None else ""
+    sql = SQL_PARAGRAPHS.format(work_filter=work_filter)
+    params = (match, work, limit) if work is not None else (match, limit)
+    return con.execute(sql, params).fetchall()
 
 
 def _bm25_passages(
-    con, question: str, limit: int, table: str = "passages_fts", title_weight: float = 3.0
+    con,
+    question: str,
+    limit: int,
+    table: str = "passages_fts",
+    title_weight: float = 3.0,
+    work: str | None = None,
 ):
     expr = build_match_query(question)
     if not expr:
         return []
-    sql = SQL_PASSAGES.format(table=table, w_title=float(title_weight))
-    return con.execute(sql, (expr, limit)).fetchall()
+    work_filter = "AND p.work = ?" if work is not None else ""
+    sql = SQL_PASSAGES.format(
+        table=table, w_title=float(title_weight), work_filter=work_filter
+    )
+    params = (expr, work, limit) if work is not None else (expr, limit)
+    return con.execute(sql, params).fetchall()
 
 
-def _vector_search(con, question: str, limit: int):
+def _vector_search(con, question: str, limit: int, work: str | None = None):
     from embeddings import EmbeddingsUnavailable, vector_search
 
     try:
-        return vector_search(con, question, limit)
+        return vector_search(con, question, limit, work=work)
     except EmbeddingsUnavailable as exc:
         raise VariantUnavailable(str(exc)) from exc
 
 
-def _lexical_passages_search(con, question: str, limit: int, cfg: dict):
+def _lexical_passages_search(
+    con, question: str, limit: int, cfg: dict, work: str | None = None
+):
     table = cfg["index"]
     if cfg.get("stem"):
         try:
@@ -234,10 +250,14 @@ def _lexical_passages_search(con, question: str, limit: int, cfg: dict):
         match = expr
     if not match:
         return []
-    sql = SQL_PASSAGES.format(table=table, w_title=float(w_title))
+    work_filter = "AND p.work = ?" if work is not None else ""
+    sql = SQL_PASSAGES.format(
+        table=table, w_title=float(w_title), work_filter=work_filter
+    )
     cap = cfg.get("max_per_chapter")
     fetch = limit * 6 if cap else limit  # busca mais, para poder descartar repetidos
-    rows = con.execute(sql, (match, fetch)).fetchall()
+    params = (match, work, fetch) if work is not None else (match, fetch)
+    rows = con.execute(sql, params).fetchall()
     return limit_per_chapter(rows, limit, cap) if cap else rows
 
 
@@ -246,25 +266,31 @@ def search(
     limit: int = 5,
     variant: str = DEFAULT_VARIANT,
     db_path: str = DB_PATH,
+    work: str | None = None,
 ):
     cfg = VARIANTS[variant]
     index = cfg["index"]
     con = _connect(db_path, needs_vec=index in {"vector", "hybrid", "relaxed_hybrid"})
     try:
         if index == "paragraphs":
-            return _paragraphs_search(con, question, limit)
+            return _paragraphs_search(con, question, limit, work)
         if index == "vector":
-            return _vector_search(con, question, limit)
+            return _vector_search(con, question, limit, work)
         if index in {"hybrid", "relaxed_hybrid"}:
             candidates = cfg.get("candidates") or max(limit, 10)
             if index == "relaxed_hybrid":
                 expr = build_relaxed_match_query(question)
                 sql = SQL_PASSAGES.format(
-                    table="passages_fts", w_title=float(cfg.get("title_weight", 1.0))
+                    table="passages_fts",
+                    w_title=float(cfg.get("title_weight", 1.0)),
+                    work_filter="AND p.work = ?" if work is not None else "",
                 )
-                bm25 = (
-                    con.execute(sql, (expr, candidates)).fetchall() if expr else []
+                params = (
+                    (expr, work, candidates)
+                    if work is not None
+                    else (expr, candidates)
                 )
+                bm25 = con.execute(sql, params).fetchall() if expr else []
             else:
                 bm25 = _bm25_passages(
                     con,
@@ -272,8 +298,9 @@ def search(
                     candidates,
                     "passages_fts",
                     cfg.get("title_weight", 3.0),
+                    work,
                 )
-            vect = _vector_search(con, question, candidates)
+            vect = _vector_search(con, question, candidates, work)
             if cfg.get("fusion") == "score" or index == "relaxed_hybrid":
                 return score_fuse(
                     bm25,
@@ -283,7 +310,7 @@ def search(
                     cfg.get("vector_weight", 1.0),
                 )
             return rrf_fuse([bm25, vect], limit, k=cfg.get("rrf_k", 60))
-        return _lexical_passages_search(con, question, limit, cfg)
+        return _lexical_passages_search(con, question, limit, cfg, work)
     finally:
         con.close()
 

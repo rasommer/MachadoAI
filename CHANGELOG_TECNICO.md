@@ -181,8 +181,16 @@ $env:MACHADO_LLM_PROVIDER='stub'
 ## Atualização do fluxo de fontes
 
 A bibliografia da ABL serve como catálogo, não como origem de URLs de download.
-Os PDFs são arquivos locais, separados em pastas por código da obra;
-`.gitignore` permite versionar PDFs nessa estrutura e continua ignorando os
-dados gerados em `data/processed/`. A impressão da bibliografia fica em
-`data/references/`. A busca e as citações carregam o título da obra para
-distinguir fontes com capítulos de mesmo número.
+Os arquivos de origem ficam separados por código da obra. Confirme a licença
+ou autorização da edição antes de adicioná-los ao Git; o domínio público da
+obra não garante, por si só, a redistribuição daquela edição digital. A
+impressão da bibliografia fica em `data/references/`. A busca e as citações
+carregam o título da obra para distinguir fontes com capítulos de mesmo número.
+
+## Filtro por obra no chat
+
+O chat agora carrega as obras disponíveis por `GET /works` e permite filtrar a
+recuperação por obra; `POST /chat` recebe o campo opcional `work`. O filtro
+também está disponível nas variantes lexicais, vetoriais e híbridas, sem alterar
+a busca padrão quando nenhuma obra é selecionada. O servidor local escuta em
+`127.0.0.1` e limita o CORS às origens locais do Vite.

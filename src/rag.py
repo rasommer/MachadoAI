@@ -64,6 +64,7 @@ def answer(
     limit: int = 5,
     variant: str | None = None,
     summarize: bool = False,
+    work: str | None = None,
     llm: LLMProvider | None = None,
     db_path: str = DB_PATH,
 ) -> dict:
@@ -74,7 +75,9 @@ def answer(
     variant = (variant or DEFAULT_VARIANT).upper()
     if summarize:
         limit = max(limit, 10)
-    rows = search(question, limit=limit, variant=variant, db_path=db_path)
+    rows = search(
+        question, limit=limit, variant=variant, db_path=db_path, work=work
+    )
     if not rows:
         return {
             "answer": "Não encontrei trechos relevantes no corpus.",

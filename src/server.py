@@ -9,6 +9,7 @@ Endpoints:
 from __future__ import annotations
 
 import os
+import sqlite3
 import sys
 from pathlib import Path
 from typing import Any
@@ -25,14 +26,16 @@ from pydantic import BaseModel
 from rag import answer, DEFAULT_VARIANT  # noqa: E402
 from search import VARIANTS  # noqa: E402
 
+DB_PATH = Path("data/processed/machado.db")
+
 app = FastAPI(title="MachadoAI RAG API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "*"],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 
@@ -41,6 +44,7 @@ class ChatRequest(BaseModel):
     variant: str | None = None
     limit: int | None = 10
     summarize: bool | None = False
+    work: str | None = None
 
 
 class SourceOut(BaseModel):
@@ -67,12 +71,31 @@ class VariantOut(BaseModel):
 
 @app.get("/health")
 def health() -> dict[str, Any]:
-    db_path = Path("data/processed/machado.db")
     return {
         "status": "ok",
-        "db_exists": db_path.exists(),
+        "db_exists": DB_PATH.exists(),
         "default_variant": DEFAULT_VARIANT,
     }
+
+
+@app.get("/works", response_model=list[str])
+def list_works() -> list[str]:
+    if not DB_PATH.exists():
+        raise HTTPException(status_code=503, detail="banco do corpus não encontrado")
+    con = None
+    try:
+        con = sqlite3.connect(DB_PATH)
+        rows = con.execute(
+            "SELECT DISTINCT work FROM paragraphs ORDER BY work COLLATE NOCASE"
+        ).fetchall()
+    except sqlite3.Error as exc:
+        raise HTTPException(
+            status_code=503, detail="não foi possível listar as obras do corpus"
+        ) from exc
+    finally:
+        if con is not None:
+            con.close()
+    return [row[0] for row in rows]
 
 
 @app.get("/variants", response_model=list[VariantOut])
@@ -89,12 +112,22 @@ def chat_endpoint(req: ChatRequest) -> ChatResponse:
 
     limit = req.limit if req.limit is not None else 5
     variant = req.variant if req.variant else DEFAULT_VARIANT
+    work = None
+    if req.work is not None:
+        requested_work = req.work.strip()
+        if not requested_work:
+            raise HTTPException(status_code=400, detail="obra não pode ser vazia")
+        works_by_name = {name.casefold(): name for name in list_works()}
+        work = works_by_name.get(requested_work.casefold())
+        if work is None:
+            raise HTTPException(status_code=400, detail="obra não encontrada no corpus")
 
     result = answer(
         question=req.question.strip(),
         limit=limit,
         variant=variant,
         summarize=bool(req.summarize),
+        work=work,
     )
 
     sources: list[SourceOut] = []
@@ -122,4 +155,4 @@ def chat_endpoint(req: ChatRequest) -> ChatResponse:
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=8000)
