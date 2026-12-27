@@ -63,4 +63,5 @@ O chat permite selecionar uma obra específica ou pesquisar em todas. A API
 `GET /works` lista as obras disponíveis no banco. O campo opcional `work` em
 `POST /chat` filtra a recuperação; omitido ou `null`, mantém a busca no corpus
 inteiro. O backend local escuta em `127.0.0.1:8000` e aceita CORS somente das
-origens locais do Vite.
+origens locais do Vite. Citações do LLM são conferidas contra os IDs
+recuperados; se houver um ID fora desse conjunto, a resposta é rejeitada.

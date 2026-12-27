@@ -8,7 +8,8 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from llm import LLMConfig, LLMError, StubProvider, get_llm  # noqa: E402
-from rag import answer, build_messages, cited_ids  # noqa: E402
+import rag  # noqa: E402
+from rag import CitationValidationError, answer, build_messages, cited_ids  # noqa: E402
 
 DB = Path("data/processed/machado.db")
 
@@ -64,6 +65,81 @@ def test_cited_ids_are_unique_and_ordered():
         "DC-123-p01",
         "QB-032-p15..p16",
     ]
+
+
+def test_answer_accepts_only_citations_from_retrieved_rows(monkeypatch):
+    rows = [
+        {
+            "id": "DC-001-p01",
+            "work": "Dom Casmurro",
+            "chapter": 1,
+            "chapter_title": "DO TÍTULO",
+            "text": "texto de exemplo",
+        }
+    ]
+
+    class CitationProvider:
+        def chat(self, messages):
+            return "Resposta baseada no trecho [DC-001-p01]."
+
+    monkeypatch.setattr(rag, "search", lambda *args, **kwargs: rows)
+
+    result = answer("pergunta", llm=CitationProvider())
+
+    assert result["cited"] == ["DC-001-p01"]
+
+
+def test_answer_lists_only_passages_actually_cited(monkeypatch):
+    rows = [
+        {
+            "id": "DC-001-p01",
+            "work": "Dom Casmurro",
+            "chapter": 1,
+            "chapter_title": "DO TÍTULO",
+            "text": "trecho citado",
+        },
+        {
+            "id": "DC-002-p01",
+            "work": "Dom Casmurro",
+            "chapter": 2,
+            "chapter_title": "DOIS",
+            "text": "trecho não citado",
+        },
+    ]
+
+    class CitationProvider:
+        def chat(self, messages):
+            return "Resposta baseada no trecho [DC-001-p01]."
+
+    monkeypatch.setattr(rag, "search", lambda *args, **kwargs: rows)
+
+    result = answer("pergunta", llm=CitationProvider())
+
+    assert [source["id"] for source in result["sources"]] == ["DC-001-p01"]
+    assert len(result["rows"]) == 2
+
+
+def test_answer_rejects_citations_not_in_retrieved_rows(monkeypatch):
+    rows = [
+        {
+            "id": "DC-001-p01",
+            "work": "Dom Casmurro",
+            "chapter": 1,
+            "chapter_title": "DO TÍTULO",
+            "text": "texto de exemplo",
+        }
+    ]
+
+    class CitationProvider:
+        def chat(self, messages):
+            return "Resposta [DC-001-p01], mas também [QB-999-p01]."
+
+    monkeypatch.setattr(rag, "search", lambda *args, **kwargs: rows)
+
+    with pytest.raises(CitationValidationError) as exc:
+        answer("pergunta", llm=CitationProvider())
+
+    assert exc.value.invalid_ids == ["QB-999-p01"]
 
 
 @pytest.mark.skipif(not DB.exists(), reason="rode python src/db.py primeiro")

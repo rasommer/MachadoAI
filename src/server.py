@@ -23,7 +23,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from rag import answer, DEFAULT_VARIANT  # noqa: E402
+from rag import CitationValidationError, answer, DEFAULT_VARIANT  # noqa: E402
 from search import VARIANTS  # noqa: E402
 
 DB_PATH = Path("data/processed/machado.db")
@@ -122,16 +122,23 @@ def chat_endpoint(req: ChatRequest) -> ChatResponse:
         if work is None:
             raise HTTPException(status_code=400, detail="obra não encontrada no corpus")
 
-    result = answer(
-        question=req.question.strip(),
-        limit=limit,
-        variant=variant,
-        summarize=bool(req.summarize),
-        work=work,
-    )
+    try:
+        result = answer(
+            question=req.question.strip(),
+            limit=limit,
+            variant=variant,
+            summarize=bool(req.summarize),
+            work=work,
+        )
+    except CitationValidationError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
 
+    cited = result.get("cited", [])
+    cited_set = set(cited)
     sources: list[SourceOut] = []
     for r in result.get("rows", []):
+        if r["id"] not in cited_set:
+            continue
         sources.append(
             SourceOut(
                 id=r["id"],
@@ -147,7 +154,7 @@ def chat_endpoint(req: ChatRequest) -> ChatResponse:
     return ChatResponse(
         answer=result.get("answer", ""),
         sources=sources,
-        cited=result.get("cited", []),
+        cited=cited,
         variant_used=variant,
     )
 

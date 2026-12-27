@@ -58,6 +58,23 @@ def cited_ids(text: str) -> list[str]:
     return list(dict.fromkeys(CITATION_RE.findall(text)))
 
 
+class CitationValidationError(ValueError):
+    def __init__(self, invalid_ids: list[str]):
+        self.invalid_ids = invalid_ids
+        super().__init__(
+            "o modelo citou IDs que não foram recuperados: " + ", ".join(invalid_ids)
+        )
+
+
+def _validated_citations(text: str, rows) -> list[str]:
+    citations = cited_ids(text)
+    retrieved_ids = {row["id"] for row in rows}
+    invalid_ids = [citation for citation in citations if citation not in retrieved_ids]
+    if invalid_ids:
+        raise CitationValidationError(invalid_ids)
+    return citations
+
+
 def answer(
     question: str,
     *,
@@ -89,6 +106,8 @@ def answer(
     provider = llm or get_llm()
     system_prompt = SUMMARY_SYSTEM_PROMPT if summarize else SYSTEM_PROMPT
     text = provider.chat(build_messages(question, rows, system_prompt=system_prompt))
+    citations = _validated_citations(text, rows)
+    cited_set = set(citations)
     sources = [
         {
             "id": r["id"],
@@ -97,10 +116,11 @@ def answer(
             "chapter_title": r["chapter_title"],
         }
         for r in rows
+        if r["id"] in cited_set
     ]
     return {
         "answer": text,
         "sources": sources,
-        "cited": cited_ids(text),
+        "cited": citations,
         "rows": rows,
     }
