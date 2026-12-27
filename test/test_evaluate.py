@@ -10,7 +10,7 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from evaluate import metrics, run_variant  # noqa: E402
+from evaluate import filter_labeled_questions, metrics, run_variant  # noqa: E402
 
 QUESTIONS = Path("eval/questions.json")
 PARAGRAPH_PATH = Path("data/processed/paragraphs.json")
@@ -22,6 +22,19 @@ def test_metrics_represent_complete_top_ten():
     assert result["Hit@10"] == pytest.approx(2 / 3)
     assert result["MRR"] == pytest.approx(0.4)
     assert result["Recall@10"] == pytest.approx(0.5)
+
+
+def test_filter_labeled_questions_selects_work_case_insensitively():
+    items = [
+        {"question": "DC", "relevant_chapters": [1]},
+        {"question": "QB", "work": "Quincas Borba", "relevant_chapters": [1]},
+        {"question": "unlabeled", "work": "Quincas Borba", "relevant_chapters": []},
+    ]
+
+    assert [
+        question["question"]
+        for question in filter_labeled_questions(items, "QUINCAS BORBA")
+    ] == ["QB"]
 
 
 def test_evaluation_matches_chapters_within_the_labeled_work(monkeypatch):

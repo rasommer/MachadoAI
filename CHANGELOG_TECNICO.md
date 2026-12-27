@@ -19,16 +19,16 @@ estruturas de dados, pipeline de busca, arquitetura e como reproduzir.
 | `src/extract_epub.py` | Novo | Lê XHTML na ordem do spine do EPUB, reconhece cabeçalhos `CAPÍTULO ...` e reaproveita a montagem de parágrafos existente. |
 | `src/textnorm.py` | Inalterado | Reutilizado: `normalize`, `build_match_query` (OR entre termos), `build_stem_query`, `stem_text`. |
 | `src/db.py` | Modificado | Monta passagens sem cruzar fronteiras de obra e indexa o nome da obra junto ao título do capítulo no FTS5. |
-| `src/evaluate.py` | Modificado | Avalia pares obra/capítulo (campo `work`, padrão Dom Casmurro) e usa saída compatível com console Windows em `--detail`. |
+| `src/evaluate.py` | Modificado | Avalia pares obra/capítulo (campo `work`, padrão Dom Casmurro), permite filtrar `--work` e usa saída compatível com console Windows em `--detail`. |
 | `src/check_labels.py` | Modificado | Confere gabaritos por obra para evitar colisões de número de capítulo no corpus conjunto. |
-| `eval/questions.json` | Modificado | Gabarito corrigido: Q1 (+caps. 33, 50, 118 com "ressaca"), Q18 (+cap. 111 "nasceu Ezequiel"). Acrescentadas 15 perguntas curtas do usuário (total 35). |
+| `eval/questions.json` | Modificado | Gabarito de Dom Casmurro revisado e acrescidas 20 perguntas sobre Quincas Borba, com obra e capítulos conferidos no texto. |
 | `data/abl_catalog.json` | Novo | Catálogo bibliográfico da ABL com 32 obras (título e ano), sem URLs de download. |
 | `requirements.txt` | Modificado | Convertido UTF-16 LE → UTF-8; adicionado `sqlite-vec==0.1.9`, `fastembed==0.10.0`. |
 | `.env.example` | Novo | Variáveis `MACHADO_LLM_PROVIDER=stub`, exemplos comentados openai/ollama. |
 | `test/test_llm.py` | Novo | 6 testes: config env, provedor inválido, stub citações, `build_messages`, `cited_ids`, pipeline com stub. |
 | `test/test_hybrid.py` | Modificado | Também cobre o limite por capítulo quando duas obras têm o mesmo número de capítulo. |
 | `test/test_ingest_local.py` | Modificado | Testa extração EPUB, preservação de outras obras na reingestão e separação de passagens por obra. |
-| `test/test_evaluate.py` | Modificado | Valida os rótulos por obra e que `--detail J` funciona com codificação CP1252. |
+| `test/test_evaluate.py` | Modificado | Valida filtro por obra, rótulos obra/capítulo e que `--detail J` funciona com codificação CP1252. |
 | `test/test_chapters.py` | Modificado | A asserção dos 148 capítulos filtra Dom Casmurro no corpus com múltiplas obras. |
 | `test/test_summarize.py` | Novo | Testes de `is_broad_question` e `answer(summarize=True)` com stub. |
 | `CHANGELOG.md` | Novo | Changelog funcional (usuário final). |
@@ -107,7 +107,9 @@ Padrão de busca: `DEFAULT_VARIANT="J"` (híbrida por score); as variantes híbr
 
 ---
 
-## 5. Resultados de avaliação (35 perguntas)
+## 5. Resultados de avaliação por obra
+
+### Dom Casmurro (35 perguntas)
 
 | Variante | Hit@5 | Hit@10 | MRR | Recall@10 |
 |---|---|---|---|---|
@@ -123,8 +125,26 @@ Padrão de busca: `DEFAULT_VARIANT="J"` (híbrida por score); as variantes híbr
 | J híbrida (score) | 0.80 | 0.89 | 0.65 | 0.48 |
 | K busca ampla (ruído) | 0.69 | 0.83 | 0.57 | 0.45 |
 
-- Avaliação executada com Dom Casmurro e Quincas Borba no índice; as 35 perguntas são rotuladas para Dom Casmurro e comparam obra + capítulo.
-- `pytest` 40/40 passando.
+- Avaliação executada com ambas as obras no índice; as métricas abaixo filtram por obra e comparam pares obra + capítulo.
+
+### Quincas Borba (20 perguntas conferidas no texto)
+
+| Variante | Hit@5 | Hit@10 | MRR | Recall@10 |
+|---|---|---|---|---|
+| A parágrafos (baseline) | 0.50 | 0.60 | 0.39 | 0.52 |
+| B passagens (sem título) | 0.60 | 0.65 | 0.51 | 0.54 |
+| C + obra/título | 0.60 | 0.65 | 0.51 | 0.54 |
+| D + radicais | 0.60 | 0.65 | 0.50 | 0.60 |
+| E + frases exatas | 0.60 | 0.65 | 0.54 | 0.57 |
+| F C + máx. 2/cap | 0.60 | 0.65 | 0.51 | 0.54 |
+| G E + máx. 2/cap | 0.60 | 0.65 | 0.54 | 0.57 |
+| H vetor (embeddings) | 0.55 | 0.55 | 0.42 | 0.51 |
+| I híbrida (RRF) | 0.65 | 0.70 | 0.50 | 0.61 |
+| J híbrida (score) | 0.65 | 0.70 | 0.52 | 0.61 |
+| K busca ampla (ruído) | 0.70 | 0.70 | 0.54 | 0.63 |
+
+- Os 20 gabaritos de Quincas Borba têm capítulos existentes e todos os capítulos rotulados contêm ao menos uma palavra-chave de conferência.
+- `pytest` 44/44 passando.
 
 ---
 
@@ -139,6 +159,7 @@ Padrão de busca: `DEFAULT_VARIANT="J"` (híbrida por score); as variantes híbr
 
 # 3. Avaliar variantes
 & ".venv\Scripts\python.exe" src/evaluate.py
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Quincas Borba"
 
 # 4. Chat com provedor stub
 $env:MACHADO_LLM_PROVIDER='stub'

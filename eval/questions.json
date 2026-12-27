@@ -372,5 +372,145 @@
         "relevant_chapters": [148],
         "keywords": ["último", "fim"],
         "label_source": "usuário (curto)"
+    },
+    {
+        "question": "Qual era a condição de Rubião no início da história e como ela havia mudado?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [1],
+        "keywords": ["professor", "capitalista"],
+        "label_source": "texto conferido: QB-001"
+    },
+    {
+        "question": "Que relação Quincas Borba já tinha com Brás Cubas em Memórias Póstumas?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [4],
+        "keywords": ["Memórias Póstumas", "Brás Cubas"],
+        "label_source": "texto conferido: QB-004"
+    },
+    {
+        "question": "Por que o cachorro de Quincas Borba recebeu o mesmo nome do dono?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [5],
+        "keywords": ["cão", "nome"],
+        "label_source": "texto conferido: QB-005"
+    },
+    {
+        "question": "Como Quincas Borba explica a ideia de Humanitas usando a história da avó?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [6],
+        "keywords": ["Humanitas", "avó"],
+        "label_source": "texto conferido: QB-006"
+    },
+    {
+        "question": "O que Rubião herda quando o testamento de Quincas Borba é aberto?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [14],
+        "keywords": ["herdeiro universal"],
+        "label_source": "texto conferido: QB-014"
+    },
+    {
+        "question": "Qual obrigação o testamento impõe a Rubião em relação ao cachorro?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [15],
+        "keywords": ["cláusula", "cachorro"],
+        "label_source": "texto conferido: QB-015"
+    },
+    {
+        "question": "Onde Rubião conhece Sofia e Cristiano Palha, e que convite recebe ao chegar à Corte?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [21, 22],
+        "keywords": ["Vassouras", "Santa Teresa"],
+        "label_source": "texto conferido: QB-021, QB-022"
+    },
+    {
+        "question": "Como a primeira visita de Rubião à casa dos Palha afeta a impressão que ele tem de Sofia?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [24],
+        "keywords": ["Sofia", "senhoras"],
+        "label_source": "texto conferido: QB-024"
+    },
+    {
+        "question": "Que conflito Rubião reconhece em si mesmo por estar atraído por Sofia?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [28],
+        "keywords": ["casada", "marido"],
+        "label_source": "texto conferido: QB-028"
+    },
+    {
+        "question": "Quem é Camacho e como ele aproxima Rubião da política e do jornalismo?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [57, 58, 60],
+        "keywords": ["político", "conservadores", "Atalaia"],
+        "label_source": "texto conferido: QB-057, QB-058, QB-060"
+    },
+    {
+        "question": "Em que negócios Rubião investe dinheiro e por que faz empréstimos?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [110],
+        "keywords": ["empréstimos", "Empresa", "Atalaia"],
+        "label_source": "texto conferido: QB-110"
+    },
+    {
+        "question": "Que atividades Sofia convence Maria Benedita a aprender?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [68],
+        "keywords": ["francês", "piano"],
+        "label_source": "texto conferido: QB-068"
+    },
+    {
+        "question": "O que acontece com Maria Benedita e Carlos Maria depois do casamento?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [124],
+        "keywords": ["Casaram-se", "Europa"],
+        "label_source": "texto conferido: QB-124"
+    },
+    {
+        "question": "Que vida Rubião imagina estar vivendo durante um de seus delírios de grandeza?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [147],
+        "keywords": ["Compiègne", "ministros", "Estado"],
+        "label_source": "texto conferido: QB-147"
+    },
+    {
+        "question": "Como a mania de Rubião se espalha e que tratamento D. Fernanda sugere?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [155, 158],
+        "keywords": ["mania", "delírio", "tratem", "cure"],
+        "label_source": "texto conferido: QB-155, QB-158"
+    },
+    {
+        "question": "Para onde Palha muda Rubião e o cachorro quando decide afastá-lo da casa antiga?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [165],
+        "keywords": ["casinha", "Rua do Príncipe", "cachorro"],
+        "label_source": "texto conferido: QB-165"
+    },
+    {
+        "question": "Com quem Rubião retorna a Barbacena depois de sair da casa de saúde?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [194, 195],
+        "keywords": ["Barbacena", "cão"],
+        "label_source": "texto conferido: QB-194, QB-195"
+    },
+    {
+        "question": "Que máxima Rubião repete ao chegar a Barbacena e que sentido ela recupera para ele?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [195],
+        "keywords": ["Ao vencedor", "batatas", "fórmula"],
+        "label_source": "texto conferido: QB-195"
+    },
+    {
+        "question": "Como Rubião morre e que delírio o acompanha até o fim?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [200],
+        "keywords": ["morreu", "coroa", "abdicação"],
+        "label_source": "texto conferido: QB-200"
+    },
+    {
+        "question": "Qual é o destino final do cachorro Quincas Borba?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [201],
+        "keywords": ["cão", "morto"],
+        "label_source": "texto conferido: QB-201"
     }
 ]

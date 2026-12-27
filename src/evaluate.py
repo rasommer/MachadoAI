@@ -2,12 +2,14 @@
 
 Uso:  python src/evaluate.py              # tabela comparando todas as variantes
       python src/evaluate.py --detail E   # mostra também, por pergunta, o que a variante E retornou
+      python src/evaluate.py --work "Quincas Borba"  # avalia só essa obra
 Lê eval/questions.json:
   [{"question": "...", "relevant_chapters": [32, 43], "note": "opcional"}, ...]
 Perguntas com "relevant_chapters" vazio são ignoradas.
 O campo opcional "work" identifica a obra; por padrão, usa "Dom Casmurro".
 """
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -53,15 +55,33 @@ def metrics(ranks, recalls):
     }
 
 
-def main():
-    args = sys.argv[1:]
-    detail_variant = (
-        args[1].upper() if len(args) >= 2 and args[0] == "--detail" else None
+def filter_labeled_questions(items, work: str | None = None) -> list[dict]:
+    labeled = [q for q in items if q.get("relevant_chapters")]
+    if work is None:
+        return labeled
+    normalized_work = work.casefold()
+    return [
+        q
+        for q in labeled
+        if q.get("work", DEFAULT_WORK).casefold() == normalized_work
+    ]
+
+
+def main(argv: list[str] | None = None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--detail", type=str.upper, choices=VARIANTS, help="mostrar os capítulos retornados"
     )
+    parser.add_argument(
+        "--work", help="avaliar apenas uma obra, pelo nome, por exemplo 'Quincas Borba'"
+    )
+    args = parser.parse_args(argv)
 
     items = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
-    labeled = [q for q in items if q.get("relevant_chapters")]
+    labeled = filter_labeled_questions(items, args.work)
     if not labeled:
+        if args.work:
+            raise SystemExit(f"Nenhuma pergunta rotulada para a obra {args.work!r}.")
         print("Nenhuma pergunta com relevant_chapters preenchido.")
         return
 
@@ -76,6 +96,8 @@ def main():
         details[key] = det
 
     keys = list(results)
+    if args.work:
+        print(f"\nObra avaliada: {args.work}")
     print(
         "\nPosição do 1º capítulo relevante por pergunta ('-' = não apareceu nos 10 primeiros):"
     )
@@ -95,11 +117,11 @@ def main():
         f"\n({len(labeled)} perguntas avaliadas, {len(items) - len(labeled)} sem gabarito)"
     )
 
-    if detail_variant in details:
+    if args.detail in details:
         print(
-            f"\nDetalhe da variante {detail_variant} (capítulos retornados, em ordem):"
+            f"\nDetalhe da variante {args.detail} (capítulos retornados, em ordem):"
         )
-        for q, chapters in zip(labeled, details[detail_variant]):
+        for q, chapters in zip(labeled, details[args.detail]):
             print(f"  {q['question'][:60]:60s} -> {chapters}")
 
 

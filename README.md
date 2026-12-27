@@ -44,5 +44,15 @@ aquele formato, o extrator genérico de PDF ou EPUB é usado. Todos devem produz
 o formato comum de parágrafos para que indexação e busca permaneçam
 independentes da obra.
 
+## Avaliação da busca
+
+As perguntas de referência incluem a obra junto aos capítulos relevantes. Para
+comparar as variantes sem misturar os resultados entre livros:
+
+```powershell
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Dom Casmurro"
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Quincas Borba"
+```
+
 Para executar a aplicação e os testes, consulte os scripts em `src/` e rode
 `& ".venv\Scripts\python.exe" -m pytest`.
