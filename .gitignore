@@ -231,6 +231,7 @@ data/raw/*
 !data/raw/*/
 data/raw/*/*
 !data/raw/*/*.pdf
+!data/raw/*/*.epub
 data/processed/
 
 # Node / interface web

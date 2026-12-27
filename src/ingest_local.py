@@ -1,9 +1,9 @@
-"""Ingere um PDF local de uma obra de Machado de Assis no corpus.
+"""Ingere um PDF ou EPUB local de uma obra de Machado de Assis no corpus.
 
-Coloque o PDF em data/raw/<work-id>/ e informe o mesmo código na opção --work-id:
-  python src/ingest_local.py data/raw/QB/quincas_borba.pdf --work-id QB --title "Quincas Borba"
+Coloque o arquivo em data/raw/<work-id>/ e informe o mesmo código na opção --work-id:
+  python src/ingest_local.py data/raw/QB/Quincas_Borba.epub --work-id QB --title "Quincas Borba"
 
-A extração usa os títulos de capítulo do PDF. Edições sem capítulos reconhecidos
+A extração usa os títulos de capítulo do arquivo. Edições sem capítulos reconhecidos
 precisam de tratamento específico antes de serem adicionadas ao corpus.
 """
 
@@ -15,8 +15,11 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from typing import Literal
 
 from extract import extract_pdf
+from extract_epub import extract_epub
+from works import get_extractor
 
 ROOT = Path(__file__).resolve().parents[1]
 PARAGRAPHS_PATH = ROOT / "data/processed/paragraphs.json"
@@ -36,11 +39,12 @@ def save_paragraphs(paragraphs: list[dict], path: Path = PARAGRAPHS_PATH) -> Non
     )
 
 
-def ingest_pdf(
-    pdf_path: Path,
+def _ingest_source(
+    source_path: Path,
     *,
     work_id: str,
     title: str,
+    file_type: Literal["pdf", "epub"],
     paragraphs_path: Path = PARAGRAPHS_PATH,
     rebuild_db: bool = False,
     rebuild_embeddings: bool = False,
@@ -49,21 +53,31 @@ def ingest_pdf(
         raise ValueError("work-id deve ter de 2 a 8 letras/números maiúsculos")
     if not title.strip():
         raise ValueError("o título da obra não pode ser vazio")
-    if pdf_path.suffix.lower() != ".pdf":
-        raise ValueError(f"arquivo não é PDF: {pdf_path}")
-    if not pdf_path.is_file():
-        raise FileNotFoundError(f"PDF não encontrado: {pdf_path}")
+    if source_path.suffix.lower() != f".{file_type}":
+        raise ValueError(f"arquivo não é {file_type.upper()}: {source_path}")
+    if not source_path.is_file():
+        raise FileNotFoundError(f"arquivo não encontrado: {source_path}")
 
-    paragraphs, report, *_ = extract_pdf(
-        pdf_path, work_id=work_id, work_title=title.strip()
-    )
+    work_extractor = get_extractor(work_id, file_type)
+    if work_extractor is not None:
+        paragraphs, report = work_extractor(
+            source_path, work_id=work_id, work_title=title.strip()
+        )
+    elif file_type == "pdf":
+        paragraphs, report, *_ = extract_pdf(
+            source_path, work_id=work_id, work_title=title.strip()
+        )
+    else:
+        paragraphs, report = extract_epub(
+            source_path, work_id=work_id, work_title=title.strip()
+        )
     if not report["chapter_numbers"]:
         raise ValueError(
-            f"nenhum capítulo reconhecido em {pdf_path.name}; "
+            f"nenhum capítulo reconhecido em {source_path.name}; "
             "esta edição precisa de um extrator específico"
         )
     if not paragraphs:
-        raise ValueError(f"nenhum parágrafo extraído de {pdf_path.name}")
+        raise ValueError(f"nenhum parágrafo extraído de {source_path.name}")
 
     existing = load_paragraphs(paragraphs_path)
     prefix = f"{work_id}-"
@@ -86,17 +100,83 @@ def ingest_pdf(
     return len(paragraphs)
 
 
+def ingest_pdf(
+    pdf_path: Path,
+    *,
+    work_id: str,
+    title: str,
+    paragraphs_path: Path = PARAGRAPHS_PATH,
+    rebuild_db: bool = False,
+    rebuild_embeddings: bool = False,
+) -> int:
+    return _ingest_source(
+        pdf_path,
+        work_id=work_id,
+        title=title,
+        file_type="pdf",
+        paragraphs_path=paragraphs_path,
+        rebuild_db=rebuild_db,
+        rebuild_embeddings=rebuild_embeddings,
+    )
+
+
+def ingest_epub(
+    epub_path: Path,
+    *,
+    work_id: str,
+    title: str,
+    paragraphs_path: Path = PARAGRAPHS_PATH,
+    rebuild_db: bool = False,
+    rebuild_embeddings: bool = False,
+) -> int:
+    return _ingest_source(
+        epub_path,
+        work_id=work_id,
+        title=title,
+        file_type="epub",
+        paragraphs_path=paragraphs_path,
+        rebuild_db=rebuild_db,
+        rebuild_embeddings=rebuild_embeddings,
+    )
+
+
+def ingest_file(
+    source_path: Path,
+    *,
+    work_id: str,
+    title: str,
+    paragraphs_path: Path = PARAGRAPHS_PATH,
+    rebuild_db: bool = False,
+    rebuild_embeddings: bool = False,
+) -> int:
+    ingest = {".pdf": ingest_pdf, ".epub": ingest_epub}.get(
+        source_path.suffix.lower()
+    )
+    if ingest is None:
+        raise ValueError(
+            f"formato não suportado: {source_path.suffix} (use PDF ou EPUB)"
+        )
+    return ingest(
+        source_path,
+        work_id=work_id,
+        title=title,
+        paragraphs_path=paragraphs_path,
+        rebuild_db=rebuild_db,
+        rebuild_embeddings=rebuild_embeddings,
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pdf", type=Path, help="PDF local da obra")
+    parser.add_argument("source", type=Path, help="arquivo PDF ou EPUB da obra")
     parser.add_argument("--work-id", required=True, help="código único, ex.: QB")
     parser.add_argument("--title", required=True, help="título da obra")
     parser.add_argument("--rebuild-db", action="store_true")
     parser.add_argument("--rebuild-embeddings", action="store_true")
     args = parser.parse_args()
 
-    count = ingest_pdf(
-        args.pdf,
+    count = ingest_file(
+        args.source,
         work_id=args.work_id,
         title=args.title,
         rebuild_db=args.rebuild_db,

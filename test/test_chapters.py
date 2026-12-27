@@ -15,7 +15,9 @@ def load():
 
 
 def test_dom_casmurro_tem_148_capitulos():
-    chapters = sorted({p["chapter"] for p in load()})
+    chapters = sorted(
+        {p["chapter"] for p in load() if p["work"] == "Dom Casmurro"}
+    )
     assert chapters == list(range(1, 149))
 
 

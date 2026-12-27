@@ -114,12 +114,14 @@ def build_index(
     con = connect_vec(db_path)
     try:
         rows = con.execute(
-            "SELECT id, chapter_title, text FROM passages ORDER BY rowid"
+            "SELECT id, work, chapter_title, text FROM passages ORDER BY rowid"
         ).fetchall()
         if not rows:
             raise EmbeddingsUnavailable("tabela passages vazia (rode python src/db.py)")
 
-        inputs = [f"{r['chapter_title'] or ''}\n{r['text']}" for r in rows]
+        inputs = [
+            f"{r['work']}\n{r['chapter_title'] or ''}\n{r['text']}" for r in rows
+        ]
         vectors = embed_texts(inputs, model_name=model_name, cache_dir=cache_dir)
         dim = len(vectors[0])
 

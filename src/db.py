@@ -81,7 +81,9 @@ def build_passages(
 
     for p in paragraphs:
         if current and (
-            p["chapter"] != current[0]["chapter"] or size + len(p["text"]) > max_chars
+            p["work"] != current[0]["work"]
+            or p["chapter"] != current[0]["chapter"]
+            or size + len(p["text"]) > max_chars
         ):
             flush()
         current.append(p)
@@ -125,7 +127,7 @@ def build_database(json_path: Path, db_path: Path) -> tuple[int, int, bool]:
         with_stems = False
 
     for ps in passages:
-        title = ps["chapter_title"] or ""
+        title = " ".join(filter(None, (ps["work"], ps["chapter_title"])))
         con.execute(
             "INSERT INTO passages VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
             (

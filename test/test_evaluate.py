@@ -1,0 +1,79 @@
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+SRC = Path(__file__).resolve().parents[1] / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from evaluate import metrics, run_variant  # noqa: E402
+
+QUESTIONS = Path("eval/questions.json")
+PARAGRAPH_PATH = Path("data/processed/paragraphs.json")
+
+
+def test_metrics_represent_complete_top_ten():
+    result = metrics([1, None, 5], [1.0, 0.0, 0.5])
+    assert result["Hit@5"] == pytest.approx(2 / 3)
+    assert result["Hit@10"] == pytest.approx(2 / 3)
+    assert result["MRR"] == pytest.approx(0.4)
+    assert result["Recall@10"] == pytest.approx(0.5)
+
+
+def test_evaluation_matches_chapters_within_the_labeled_work(monkeypatch):
+    rows = [
+        {"work": "Quincas Borba", "chapter": 1},
+        {"work": "Dom Casmurro", "chapter": 1},
+    ]
+    monkeypatch.setattr("evaluate.search", lambda *args, **kwargs: rows)
+
+    ranks, recalls, _ = run_variant(
+        [{"question": "Quem?", "relevant_chapters": [1]}], "J"
+    )
+
+    assert ranks == [2]
+    assert recalls == [1.0]
+
+
+def test_evaluation_labels_are_unique_and_chapters_exist():
+    questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
+    paragraphs = json.loads(PARAGRAPH_PATH.read_text(encoding="utf-8"))
+    existing_by_work = {}
+    for paragraph in paragraphs:
+        existing_by_work.setdefault(paragraph["work"], set()).add(paragraph["chapter"])
+
+    labeled = [q for q in questions if q.get("relevant_chapters")]
+    assert labeled
+    assert len({q["question"] for q in labeled}) == len(labeled)
+
+    for question in labeled:
+        chapters = question["relevant_chapters"]
+        work = question.get("work", "Dom Casmurro")
+        assert len(chapters) == len(set(chapters)), question["question"]
+        assert set(chapters) <= existing_by_work.get(work, set()), (
+            question["question"],
+            sorted(set(chapters) - existing_by_work.get(work, set())),
+        )
+
+
+def test_detail_mode_runs_with_windows_legacy_console_encoding():
+    env = os.environ.copy()
+    env["PYTHONIOENCODING"] = "cp1252"
+    script = SRC / "evaluate.py"
+
+    result = subprocess.run(
+        [sys.executable, str(script), "--detail", "J"],
+        capture_output=True,
+        text=True,
+        encoding="cp1252",
+        env=env,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert "Detalhe da variante J" in result.stdout
+    assert " -> " in result.stdout

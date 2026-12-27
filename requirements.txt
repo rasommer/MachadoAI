@@ -17,3 +17,8 @@ PyYAML==6.0.4
 tabulate==0.10.0
 sqlite-vec==0.1.9
 fastembed==0.10.0
+snowballstemmer==3.2.1
+python-dotenv==1.2.4
+fastapi==0.168.5
+uvicorn==0.58.0
+python-multipart==0.0.37

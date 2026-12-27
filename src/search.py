@@ -91,12 +91,13 @@ class VariantUnavailable(Exception):
 
 def limit_per_chapter(rows, limit: int, max_per_chapter: int):
     """Mantém a ordem do ranking, mas aceita no máximo N passagens do mesmo capítulo."""
-    counts: dict[int, int] = {}
+    counts: dict[tuple[str, int], int] = {}
     kept = []
     for r in rows:
-        if counts.get(r["chapter"], 0) >= max_per_chapter:
+        key = (r["work"], r["chapter"])
+        if counts.get(key, 0) >= max_per_chapter:
             continue
-        counts[r["chapter"]] = counts.get(r["chapter"], 0) + 1
+        counts[key] = counts.get(key, 0) + 1
         kept.append(r)
         if len(kept) == limit:
             break

@@ -9,7 +9,13 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from embeddings import EmbeddingsUnavailable, connect_vec, index_info  # noqa: E402
-from search import VariantUnavailable, rrf_fuse, score_fuse, search  # noqa: E402
+from search import (  # noqa: E402
+    VariantUnavailable,
+    limit_per_chapter,
+    rrf_fuse,
+    score_fuse,
+    search,
+)
 
 DB = Path("data/processed/machado.db")
 
@@ -59,6 +65,19 @@ def test_score_fuse_handles_empty_side():
     out = score_fuse(bm25, [], limit=5)
     assert [r["id"] for r in out] == ["a", "b"]
     assert score_fuse([], [], limit=5) == []
+
+
+def test_limit_per_chapter_keeps_same_numbers_from_different_works():
+    rows = [
+        _row("DC-001-p01", 1, -3.0),
+        _row("QB-001-p01", 1, -2.0),
+        _row("DC-001-p02", 1, -1.0),
+    ]
+    rows[1]["work"] = "Quincas Borba"
+
+    out = limit_per_chapter(rows, limit=3, max_per_chapter=1)
+
+    assert [r["id"] for r in out] == ["DC-001-p01", "QB-001-p01"]
 
 
 def test_vector_variant_unavailable_without_index(tmp_path):

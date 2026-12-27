@@ -16,18 +16,21 @@ from textnorm import normalize
 
 PARAGRAPHS = Path("data/processed/paragraphs.json")
 QUESTIONS = Path("eval/questions.json")
+DEFAULT_WORK = "Dom Casmurro"
 
 
 def main():
     paragraphs = json.loads(PARAGRAPHS.read_text(encoding="utf-8"))
     titles, texts = {}, defaultdict(str)
     for p in paragraphs:
-        titles[p["chapter"]] = p["chapter_title"]
-        texts[p["chapter"]] += " " + normalize(p["text"])
-    texts = {c: f"{normalize(titles[c] or '')} {t}" for c, t in texts.items()}
+        key = (p["work"], p["chapter"])
+        titles[key] = p["chapter_title"]
+        texts[key] += " " + normalize(p["text"])
+    texts = {key: f"{normalize(titles[key] or '')} {text}" for key, text in texts.items()}
 
     suspects = 0
     for q in json.loads(QUESTIONS.read_text(encoding="utf-8")):
+        work = q.get("work", DEFAULT_WORK)
         labeled = q.get("relevant_chapters") or []
         keywords = [normalize(k) for k in q.get("keywords", [])]
         print(f"\n{q['question']}")
@@ -35,19 +38,22 @@ def main():
             print("   (sem gabarito)")
             continue
         for ch in labeled:
-            if ch not in texts:
+            key = (work, ch)
+            if key not in texts:
                 print(f"   cap. {ch}: NÃO EXISTE no livro extraído")
                 suspects += 1
                 continue
-            hits = [k for k in keywords if k in texts[ch]]
+            hits = [k for k in keywords if k in texts[key]]
             status = "ok" if hits or not keywords else "SUSPEITO"
             suspects += status == "SUSPEITO"
-            print(f"   cap. {ch:3d} ({titles[ch]}): {status} {hits if hits else ''}")
+            print(f"   cap. {ch:3d} ({titles[key]}): {status} {hits if hits else ''}")
         if keywords:
             missing = [
-                c
-                for c, t in sorted(texts.items())
-                if c not in labeled and any(k in t for k in keywords)
+                chapter
+                for (candidate_work, chapter), text in sorted(texts.items())
+                if candidate_work == work
+                and chapter not in labeled
+                and any(k in text for k in keywords)
             ]
             if missing:
                 shown = missing[:20]

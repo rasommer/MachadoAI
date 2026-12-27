@@ -5,6 +5,7 @@ Uso:  python src/evaluate.py              # tabela comparando todas as variantes
 Lê eval/questions.json:
   [{"question": "...", "relevant_chapters": [32, 43], "note": "opcional"}, ...]
 Perguntas com "relevant_chapters" vazio são ignoradas.
+O campo opcional "work" identifica a obra; por padrão, usa "Dom Casmurro".
 """
 
 import json
@@ -14,6 +15,7 @@ from pathlib import Path
 from search import VARIANTS, VariantUnavailable, search
 
 QUESTIONS_PATH = Path("eval/questions.json")
+DEFAULT_WORK = "Dom Casmurro"
 K = 10
 
 
@@ -22,12 +24,21 @@ def run_variant(questions, variant):
     ranks, recalls, detail = [], [], []
     for q in questions:
         rows = search(q["question"], limit=K, variant=variant)
-        relevant = set(q["relevant_chapters"])
+        relevant = {
+            (q.get("work", DEFAULT_WORK), chapter)
+            for chapter in q["relevant_chapters"]
+        }
         rank = next(
-            (i for i, r in enumerate(rows, 1) if r["chapter"] in relevant), None
+            (
+                i
+                for i, r in enumerate(rows, 1)
+                if (r["work"], r["chapter"]) in relevant
+            ),
+            None,
         )
         ranks.append(rank)
-        recalls.append(len({r["chapter"] for r in rows} & relevant) / len(relevant))
+        returned = {(r["work"], r["chapter"]) for r in rows}
+        recalls.append(len(returned & relevant) / len(relevant))
         detail.append([r["chapter"] for r in rows])
     return ranks, recalls, detail
 
@@ -89,7 +100,7 @@ def main():
             f"\nDetalhe da variante {detail_variant} (capítulos retornados, em ordem):"
         )
         for q, chapters in zip(labeled, details[detail_variant]):
-            print(f"  {q['question'][:60]:60s} → {chapters}")
+            print(f"  {q['question'][:60]:60s} -> {chapters}")
 
 
 if __name__ == "__main__":
