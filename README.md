@@ -1,72 +1,66 @@
 # MachadoAI
 
-Chat sobre as obras de Machado de Assis com busca textual/vetorial e provedor
-de LLM configurável.
+**English** | [Português (Brasil)](README.pt-BR.md)
 
-## Sobre o projeto
+An experimental chat interface for exploring the works of Machado de Assis
+with lexical and semantic search, source passages, and cited answers.
 
-Este projeto é um experimento desenvolvido por vibe coding.
+## Why Machado de Assis?
 
-## Obras e fontes
+Machado de Assis (1839–1908) is a central figure in Brazilian literature and
+one of its most influential authors. A founder and the first president of the
+Brazilian Academy of Letters, he left a body of work known for its irony,
+psychological insight, and narrators that challenge readers' interpretations.
+Novels such as *The Posthumous Memoirs of Brás Cubas*, *Dom Casmurro*, and
+*Quincas Borba* continue to raise questions about memory, power, class, desire,
+and the social conventions of their time.
 
-- `data/abl_catalog.json` registra os títulos e anos listados na bibliografia
-  da Academia Brasileira de Letras, sem URLs por obra.
-- Em `data/raw/<work-id>/` ficam os arquivos PDF ou EPUB dos livros, separados por obra.
-  Fichas bibliográficas e metadados não fazem parte do corpus.
-- Só versione arquivos de origem quando a licença ou autorização permitir sua
-  redistribuição. Os dados derivados em `data/processed/` não são versionados.
-- A impressão da bibliografia da ABL fica em `data/references/` apenas como
-  referência do projeto; não é ingerida como texto literário.
+## Project motivation and significance
 
-## Ingestão de um PDF ou EPUB
+MachadoAI grew out of a wish to make these works easier to navigate and study.
+Instead of manually searching for characters, episodes, or themes, readers can
+ask a question and inspect the passages and chapters retrieved. Combining
+lexical and semantic search also makes it possible to explore how different
+retrieval strategies find relevant passages in literary texts.
 
-Use um código curto e único para cada obra:
+The project brings literature together with digital tools and natural language
+processing. It aims to support reading and corpus exploration—not replace
+reading the complete works, academic research, or a critical edition. Answers
+depend on the ingested text and edition, retrieval results, and the selected
+language model.
 
-```powershell
-& ".venv\Scripts\python.exe" src/ingest_local.py `
-  data/raw/QB/Quincas_Borba.epub --work-id QB --title "Quincas Borba" `
-  --rebuild-embeddings
-```
+## Features
 
-O extrator de EPUB lê os documentos XHTML na ordem de leitura do arquivo e
-reconhece títulos de capítulo no formato `CAPÍTULO I`, `CAPÍTULO II` etc.
-O extrator de PDF reconhece o formato já usado pelo projeto. Se não reconhecer
-capítulos, interrompe a ingestão sem atualizar o corpus; algumas obras ou
-edições podem precisar de um extrator específico.
-`--rebuild-embeddings` também recria o banco SQLite a partir dos parágrafos.
+- Lexical (BM25), vector, and hybrid search; variant **L** combines stemming,
+  exact phrases, and embeddings, and is the current default.
+- Chat with a choice of one work or the entire corpus.
+- Citations linked to retrieved passages; the API rejects citation IDs that
+  are not among the returned sources.
+- Configurable language model provider: `stub` for testing, `openai`, or
+  `ollama`.
+- PDF and EPUB ingestion, with support for work-specific extractors.
+- Search-variant evaluation using Hit@5, Hit@10, MRR, and Recall@10.
 
-O fluxo compartilhado tenta primeiro um extrator específico da obra em
-`src/works/<work-id-em-minúsculas>.py` (por exemplo, `src/works/qb.py`).
-Esse módulo pode definir `extract_pdf` e/ou `extract_epub`, com os mesmos
-argumentos `source_path`, `work_id` e `work_title`, e deve retornar
-`(parágrafos, relatório)`. Se não houver uma implementação específica para
-aquele formato, o extrator genérico de PDF ou EPUB é usado. Todos devem produzir
-o formato comum de parágrafos para que indexação e busca permaneçam
-independentes da obra.
+## Sources and licenses
 
-## Avaliação da busca
+- `data/abl_catalog.json` records titles and years from the bibliography of
+  the Brazilian Academy of Letters. It is a catalog, not a list of download
+  URLs.
+- Store source files under `data/raw/<work-id>/`, separated by work.
+- Check the license or authorization for each digital edition before
+  redistributing it. A public-domain literary work does not automatically
+  make every digital edition redistributable.
+- Processed text and indexes under `data/processed/` are derived data and are
+  not tracked in version control.
 
-As perguntas de referência incluem a obra junto aos capítulos relevantes. Para
-comparar as variantes sem misturar os resultados entre livros:
+## Run locally
 
-```powershell
-& ".venv\Scripts\python.exe" src/evaluate.py --work "Dom Casmurro"
-& ".venv\Scripts\python.exe" src/evaluate.py --work "Quincas Borba"
-```
+Requirements: Python, Node.js/npm, and a literary source you are authorized to
+use. The commands below use Windows PowerShell from the repository root.
 
-Para executar a aplicação e os testes, consulte os scripts em `src/` e rode
-`& ".venv\Scripts\python.exe" -m pytest`.
-
-## Iniciar backend e frontend
-
-Antes de iniciar, prepare o corpus e o índice vetorial. Se ainda não fez isso,
-siga a seção [Ingestão de um PDF ou EPUB](#ingestão-de-um-pdf-ou-epub) com uma
-fonte cuja redistribuição seja permitida e use `--rebuild-embeddings`.
-
-Na primeira configuração, instale as dependências:
+### 1. Install dependencies
 
 ```powershell
-# Na raiz do projeto
 python -m venv .venv
 & ".venv\Scripts\python.exe" -m pip install -r requirements.txt
 
@@ -75,31 +69,78 @@ npm install
 Set-Location ..
 ```
 
-Inicie o backend em um terminal PowerShell, na raiz do projeto:
+### 2. Prepare the corpus
+
+Skip this step if the database and vector index are already prepared.
+Otherwise, place an authorized PDF or EPUB under `data/raw/` and ingest it.
+For example, for a *Quincas Borba* EPUB at
+`data/raw/QB/Quincas_Borba.epub`:
+
+```powershell
+& ".venv\Scripts\python.exe" src/ingest_local.py `
+  data/raw/QB/Quincas_Borba.epub --work-id QB --title "Quincas Borba" `
+  --rebuild-embeddings
+```
+
+`--rebuild-embeddings` also rebuilds the SQLite database. The default embedding
+model may be downloaded the first time the vector index is created.
+
+### 3. Start the backend and frontend
+
+In a PowerShell terminal at the repository root, start the backend:
 
 ```powershell
 $env:MACHADO_LLM_PROVIDER = "stub"
 & ".venv\Scripts\python.exe" src/server.py
 ```
 
-O provedor `stub` funciona sem chave de API e retorna respostas de teste.
-Mantenha esse terminal aberto.
-
-Em outro terminal, também na raiz, inicie o frontend:
+The `stub` provider requires no API key and returns test responses. Keep this
+terminal running. In a **second** terminal, also from the repository root,
+start the frontend:
 
 ```powershell
 Set-Location .\web
 npm run dev
 ```
 
-Abra <http://localhost:5173>. O Vite encaminha as chamadas `/api` ao backend
-em `http://127.0.0.1:8000`. Para encerrar, pressione `Ctrl+C` em cada terminal.
+Open <http://localhost:5173>. Vite proxies `/api` requests to the backend at
+`http://127.0.0.1:8000`. Press `Ctrl+C` in both terminals to stop the services.
 
-## Filtro por obra
+To use a real provider, copy `.env.example` to `.env` and configure the
+provider settings. Do not commit API keys.
 
-O chat permite selecionar uma obra específica ou pesquisar em todas. A API
-`GET /works` lista as obras disponíveis no banco. O campo opcional `work` em
-`POST /chat` filtra a recuperação; omitido ou `null`, mantém a busca no corpus
-inteiro. O backend local escuta em `127.0.0.1:8000` e aceita CORS somente das
-origens locais do Vite. Citações do LLM são conferidas contra os IDs
-recuperados; se houver um ID fora desse conjunto, a resposta é rejeitada.
+## Add a work
+
+Use a short, unique identifier for each work. The ingestion pipeline first
+tries a work-specific extractor at
+`src/works/<lowercase-work-id>.py`; if none is available, it uses the generic
+PDF or EPUB extractor. The EPUB extractor recognizes headings such as
+`CAPÍTULO I`; editions with a different structure may need a custom extractor.
+
+A custom extractor can define `extract_pdf` and/or `extract_epub`, accept
+`source_path`, `work_id`, and `work_title`, and return `(paragraphs, report)`.
+All extractors produce a common paragraph format so search remains independent
+of source format and work.
+
+## Evaluation and tests
+
+```powershell
+& ".venv\Scripts\python.exe" src/check_labels.py
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Dom Casmurro"
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Quincas Borba"
+& ".venv\Scripts\python.exe" -m pytest
+```
+
+Evaluation questions have relevant chapters checked against the text. Metrics
+compare work-and-chapter pairs; questions without answer labels are skipped.
+
+## Local API
+
+- `GET /health`: backend status and default search variant.
+- `GET /works`: works available in the database.
+- `GET /variants`: available search variants.
+- `POST /chat`: question, variant, result limit, summary mode, and optional
+  work filter.
+
+The backend listens on `127.0.0.1:8000` and restricts CORS to local Vite
+origins.
