@@ -3,7 +3,7 @@ import { BookOpen, Search, Bot, LayoutDashboard } from "lucide-react";
 export const VARIANTS: { code: string; label: string }[] = [
   { code: "A", label: "Parágrafos (baseline)" },
   { code: "B", label: "Passagens (sem título)" },
-   { code: "C", label: "+ Título do capítulo (padrão)" },
+   { code: "C", label: "+ Título do capítulo" },
    { code: "D", label: "+ Radicais (stemming)" },
    { code: "E", label: "+ Frases exatas" },
    { code: "F", label: "C + máx. 2 por capítulo" },
@@ -12,6 +12,7 @@ export const VARIANTS: { code: string; label: string }[] = [
    { code: "I", label: "Híbrida (BM25 + vetor, RRF)" },
    { code: "J", label: "Híbrida (BM25 + vetor, score)" },
    { code: "K", label: "Busca ampla (relaxada / ruído)" },
+   { code: "L", label: "Híbrida (radicais + frases + vetor, padrão)" },
 ];
 
 export const WORK_NAMES: Record<string, string> = {

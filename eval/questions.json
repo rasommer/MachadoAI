@@ -527,5 +527,68 @@
         "relevant_chapters": [201],
         "keywords": ["cão", "morto"],
         "label_source": "texto conferido: QB-201"
+    },
+    {
+        "question": "Que fruta Sofia envia a Rubião?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [32],
+        "keywords": ["morangos"],
+        "label_source": "texto conferido: QB-032"
+    },
+    {
+        "question": "O que Rubião faz ao ler o bilhete de Sofia?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [33],
+        "keywords": ["beijando o papel"],
+        "label_source": "texto conferido: QB-033"
+    },
+    {
+        "question": "Quem percebe a troca de olhares entre Rubião e Sofia?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [36, 37],
+        "keywords": ["D. Tonica"],
+        "label_source": "texto conferido: QB-036, QB-037"
+    },
+    {
+        "question": "Que saída Rubião considera para livrar-se da paixão por Sofia?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [80],
+        "keywords": ["casar", "paixão"],
+        "label_source": "texto conferido: QB-080"
+    },
+    {
+        "question": "O que Rubião imagina ao suspeitar de Sofia na Rua da Harmonia?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [90],
+        "keywords": ["Sofia", "Rua da Harmonia"],
+        "label_source": "texto conferido: QB-090"
+    },
+    {
+        "question": "O que Sofia descobre ao abrir o papel recebido por engano?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [105],
+        "keywords": ["circular", "rasgou"],
+        "label_source": "texto conferido: QB-105"
+    },
+    {
+        "question": "Onde Rubião é internado?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [185],
+        "keywords": ["casa de saúde"],
+        "label_source": "texto conferido: QB-185"
+    },
+    {
+        "question": "Que máxima Rubião repete durante o delírio em Barbacena?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [195, 198, 199],
+        "keywords": ["vencedor", "batatas"],
+        "label_source": "texto conferido: QB-195, QB-198, QB-199"
+    },
+    {
+        "question": "Quem acolhe Rubião depois que ele chega a Barbacena?",
+        "work": "Quincas Borba",
+        "relevant_chapters": [199],
+        "keywords": ["comadre", "agasalhou"],
+        "label_source": "texto conferido: QB-199"
     }
 ]

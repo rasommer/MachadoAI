@@ -107,7 +107,7 @@ needs_index = pytest.mark.skipif(
 
 
 @needs_index
-@pytest.mark.parametrize("variant", ["H", "I", "J"])
+@pytest.mark.parametrize("variant", ["H", "I", "J", "L"])
 def test_vector_and_hybrid_return_passages(variant):
     rows = search("olhos de ressaca", limit=5, variant=variant, db_path=str(DB))
     assert rows

@@ -10,7 +10,7 @@ export default function Chat() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [variant, setVariant] = useState("J");
+  const [variant, setVariant] = useState("L");
   const [work, setWork] = useState("");
   const [works, setWorks] = useState([]);
   const [worksLoading, setWorksLoading] = useState(true);

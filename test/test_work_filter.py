@@ -66,8 +66,9 @@ def test_search_without_work_filter_keeps_all_works(multi_work_db):
     assert {row["work"] for row in rows} == {"Dom Casmurro", "Quincas Borba"}
 
 
+@pytest.mark.parametrize("variant", ["J", "L"])
 def test_hybrid_search_passes_work_filter_to_vector_search(
-    multi_work_db, monkeypatch
+    multi_work_db, monkeypatch, variant
 ):
     def connect(db_path, needs_vec):
         con = sqlite3.connect(db_path)
@@ -93,7 +94,7 @@ def test_hybrid_search_passes_work_filter_to_vector_search(
     rows = search_module.search(
         "olhos de ressaca",
         limit=5,
-        variant="J",
+        variant=variant,
         db_path=str(multi_work_db),
         work="Quincas Borba",
     )

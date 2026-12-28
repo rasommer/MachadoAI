@@ -2,7 +2,7 @@ const API_BASE = import.meta.env.VITE_API_BASE || "/api";
 
 export async function chat({
   question,
-  variant = "J",
+  variant = "L",
   limit = 5,
   summarize = false,
   work = null,

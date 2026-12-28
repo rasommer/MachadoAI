@@ -8,7 +8,7 @@ export default function HeaderControls() {
         <MoreHorizontal className="w-5 h-5 text-slate-400 absolute left-3 top-3" />
         <select
           className="bg-white border border-slate-200 text-xs pl-9 pr-3 py-1.5 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none cursor-pointer"
-          defaultValue="J"
+          defaultValue="L"
         >
           {VARIANTS.map((v) => (
             <option key={v.code} value={v.code}>
@@ -19,7 +19,7 @@ export default function HeaderControls() {
       </div>
       <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-lg px-3 py-1.5">
         <BarChart2 className="w-4 h-4 text-slate-400" />
-        <span className="text-xs font-medium text-slate-700">Híbrida (score)</span>
+        <span className="text-xs font-medium text-slate-700">Híbrida (radicais + frases + vetor)</span>
       </div>
       <button className="text-slate-400 hover:text-slate-600 transition">
         <X className="w-5 h-5" />

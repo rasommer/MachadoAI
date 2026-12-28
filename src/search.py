@@ -4,9 +4,9 @@ import sys
 from textnorm import build_match_query, build_stem_query, normalize
 
 DB_PATH = "data/processed/machado.db"
-DEFAULT_VARIANT = "J"  # hibrida BM25 + vetor (score): melhor MRR e Recall@10 na avaliacao
+DEFAULT_VARIANT = "L"  # hibrida com radicais/frases + vetor: melhor resultado geral
 
-# Cada variante acrescenta UMA ideia à anterior, para podermos medir o efeito de cada uma.
+# Variantes isolam componentes; L combina sinais lexicais com embeddings.
 VARIANTS = {
     "A": dict(label="parágrafos (baseline)", index="paragraphs"),
     "B": dict(label="passagens (sem título)", index="passages_fts", title_weight=None),
@@ -61,6 +61,17 @@ VARIANTS = {
         bm25_weight=1.0,
         vector_weight=1.0,
         candidates=50,
+    ),
+    "L": dict(
+        label="híbrida (radicais + frases + vetor)",
+        index="hybrid",
+        lexical_index="passages_stem_fts",
+        title_weight=3.0,
+        stem=True,
+        phrases=True,
+        fusion="score",
+        bm25_weight=2.0,
+        vector_weight=1.0,
     ),
 }
 
@@ -230,7 +241,7 @@ def _vector_search(con, question: str, limit: int, work: str | None = None):
 def _lexical_passages_search(
     con, question: str, limit: int, cfg: dict, work: str | None = None
 ):
-    table = cfg["index"]
+    table = cfg.get("lexical_index", cfg["index"])
     if cfg.get("stem"):
         try:
             expr = build_stem_query(question, cfg.get("phrases", False))
@@ -270,7 +281,10 @@ def search(
 ):
     cfg = VARIANTS[variant]
     index = cfg["index"]
-    con = _connect(db_path, needs_vec=index in {"vector", "hybrid", "relaxed_hybrid"})
+    con = _connect(
+        db_path,
+        needs_vec=index in {"vector", "hybrid", "relaxed_hybrid"},
+    )
     try:
         if index == "paragraphs":
             return _paragraphs_search(con, question, limit, work)
@@ -278,7 +292,11 @@ def search(
             return _vector_search(con, question, limit, work)
         if index in {"hybrid", "relaxed_hybrid"}:
             candidates = cfg.get("candidates") or max(limit, 10)
-            if index == "relaxed_hybrid":
+            if cfg.get("stem"):
+                bm25 = _lexical_passages_search(
+                    con, question, candidates, cfg, work
+                )
+            elif index == "relaxed_hybrid":
                 expr = build_relaxed_match_query(question)
                 sql = SQL_PASSAGES.format(
                     table="passages_fts",

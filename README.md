@@ -57,6 +57,44 @@ comparar as variantes sem misturar os resultados entre livros:
 Para executar a aplicação e os testes, consulte os scripts em `src/` e rode
 `& ".venv\Scripts\python.exe" -m pytest`.
 
+## Iniciar backend e frontend
+
+Antes de iniciar, prepare o corpus e o índice vetorial. Se ainda não fez isso,
+siga a seção [Ingestão de um PDF ou EPUB](#ingestão-de-um-pdf-ou-epub) com uma
+fonte cuja redistribuição seja permitida e use `--rebuild-embeddings`.
+
+Na primeira configuração, instale as dependências:
+
+```powershell
+# Na raiz do projeto
+python -m venv .venv
+& ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+
+Set-Location .\web
+npm install
+Set-Location ..
+```
+
+Inicie o backend em um terminal PowerShell, na raiz do projeto:
+
+```powershell
+$env:MACHADO_LLM_PROVIDER = "stub"
+& ".venv\Scripts\python.exe" src/server.py
+```
+
+O provedor `stub` funciona sem chave de API e retorna respostas de teste.
+Mantenha esse terminal aberto.
+
+Em outro terminal, também na raiz, inicie o frontend:
+
+```powershell
+Set-Location .\web
+npm run dev
+```
+
+Abra <http://localhost:5173>. O Vite encaminha as chamadas `/api` ao backend
+em `http://127.0.0.1:8000`. Para encerrar, pressione `Ctrl+C` em cada terminal.
+
 ## Filtro por obra
 
 O chat permite selecionar uma obra específica ou pesquisar em todas. A API

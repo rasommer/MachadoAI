@@ -9,7 +9,7 @@ estruturas de dados, pipeline de busca, arquitetura e como reproduzir.
 
 | Arquivo | Status | Alteração técnica |
 |---|---|---|
-| `src/search.py` | Modificado | Variantes H (vetor), I (híbrida RRF), J (híbrida score), K (ampla/relaxada). Funções `build_relaxed_match_query`, `score_fuse`, `rrf_fuse`, `search()` com `relaxed_hybrid` e candidatos `max(limit, 10)`. Variantes A–G preservadas. |
+| `src/search.py` | Modificado | Variantes H (vetor), I (híbrida RRF), J (híbrida score), K (ampla/relaxada) e L (radicais/frases + vetor). L combina busca lexical com stemming e frases exatas com embeddings; passou a padrão após melhorar métricas nas duas obras. |
 | `src/embeddings.py` | Modificado | Índice vetorial com `sqlite-vec` + `fastembed`; inclui o nome da obra no texto vetorizado para distinguir livros no corpus conjunto. |
 | `src/llm.py` | Novo | Provedor de LLM configurável por env. `LLMConfig.from_env` (vars `MACHADO_LLM_*`), `load_dotenv` (não sobrescreve env), `LLMProvider` base, `StubProvider`, `OpenAICompatibleProvider`, `OllamaProvider`, registry `PROVIDERS`, `get_llm`. Apenas stdlib (`urllib`). |
 | `src/rag.py` | Modificado | `SUMMARY_SYSTEM_PROMPT`, `build_messages(question, rows, system_prompt=)`, `answer(..., summarize=False)`: modo amplo busca `limit >= 10` e usa prompt de síntese. |
@@ -21,7 +21,7 @@ estruturas de dados, pipeline de busca, arquitetura e como reproduzir.
 | `src/db.py` | Modificado | Monta passagens sem cruzar fronteiras de obra e indexa o nome da obra junto ao título do capítulo no FTS5. |
 | `src/evaluate.py` | Modificado | Avalia pares obra/capítulo (campo `work`, padrão Dom Casmurro), permite filtrar `--work` e usa saída compatível com console Windows em `--detail`. |
 | `src/check_labels.py` | Modificado | Confere gabaritos por obra para evitar colisões de número de capítulo no corpus conjunto. |
-| `eval/questions.json` | Modificado | Gabarito de Dom Casmurro revisado e acrescidas 20 perguntas sobre Quincas Borba, com obra e capítulos conferidos no texto. |
+| `eval/questions.json` | Modificado | Gabarito de Dom Casmurro revisado; 29 perguntas sobre Quincas Borba, com obra e capítulos conferidos no texto, incluindo 9 consultas curtas adicionadas na atualização de 28/12/2026. |
 | `data/abl_catalog.json` | Novo | Catálogo bibliográfico da ABL com 32 obras (título e ano), sem URLs de download. |
 | `requirements.txt` | Modificado | Convertido UTF-16 LE → UTF-8; adicionado `sqlite-vec==0.1.9`, `fastembed==0.10.0`. |
 | `.env.example` | Novo | Variáveis `MACHADO_LLM_PROVIDER=stub`, exemplos comentados openai/ollama. |
@@ -76,10 +76,11 @@ Formato de ID de passagem: `{work-id}-{capítulo}-p{posição}` ou `{work-id}-{c
 | I | Híbrida | BM25 + vetor, fusão RRF `k=60` |
 | J | Híbrida | BM25 + vetor, fusão por score normalizado (pesos 2:1) |
 | K | Ampla | BM25 relaxado (todas as palavras, OR) + vetor, candidatos 50, score 1:1 |
+| L | Híbrida | BM25 com stemming/frases exatas + vetor, score normalizado (pesos 2:1) |
 
 ### Fusão híbrida
 - **RRF (I)**: `score = Σ 1/(k + rank)` sobre as duas listas (BM25 + vetor), `k=60`, candidatos = `max(limit, 10)` por lado.
-- **Score normalizado (J/K)**: min-max dos scores de cada lista para `[0,1]`, soma ponderada (`w_bm25`, `w_vector`). BM25 usa `-score` (menor é melhor).
+- **Score normalizado (J/K/L)**: min-max dos scores de cada lista para `[0,1]`, soma ponderada (`w_bm25`, `w_vector`). BM25 usa `-score` (menor é melhor).
 
 ### Relaxamento (K)
 - `build_relaxed_match_query`: inclui stopwords e palavras curtas (`len > 0`), unidas por OR — maximiza recall/falsos positivos.
@@ -103,7 +104,7 @@ Variáveis de ambiente (carregadas de `.env` sem sobrescrever):
 | `MACHADO_EMBED_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | |
 | `MACHADO_EMBED_CACHE` | `data/processed/embed_cache` | |
 
-Padrão de busca: `DEFAULT_VARIANT="J"` (híbrida por score); as variantes híbridas exigem o índice vetorial.
+Padrão de busca: `DEFAULT_VARIANT="L"` (radicais/frases + vetor); as variantes híbridas exigem o índice vetorial.
 
 ---
 
@@ -113,38 +114,40 @@ Padrão de busca: `DEFAULT_VARIANT="J"` (híbrida por score); as variantes híbr
 
 | Variante | Hit@5 | Hit@10 | MRR | Recall@10 |
 |---|---|---|---|---|
-| A parágrafos (baseline) | 0.63 | 0.74 | 0.47 | 0.41 |
+| A parágrafos (baseline) | 0.63 | 0.74 | 0.47 | 0.42 |
 | B passagens (sem título) | 0.71 | 0.77 | 0.54 | 0.44 |
 | C + obra/título | 0.71 | 0.77 | 0.61 | 0.37 |
-| D + radicais | 0.77 | 0.80 | 0.64 | 0.37 |
-| E + frases exatas | 0.80 | 0.83 | 0.66 | 0.42 |
+| D + radicais | 0.77 | 0.80 | 0.64 | 0.38 |
+| E + frases exatas | 0.80 | 0.83 | 0.66 | 0.43 |
 | F C + máx. 2/cap | 0.71 | 0.77 | 0.61 | 0.39 |
-| G E + máx. 2/cap | 0.80 | 0.83 | 0.66 | 0.45 |
-| H vetor (embeddings) | 0.49 | 0.63 | 0.37 | 0.36 |
-| I híbrida (RRF) | 0.77 | 0.89 | 0.62 | 0.48 |
-| J híbrida (score) | 0.80 | 0.89 | 0.65 | 0.48 |
-| K busca ampla (ruído) | 0.69 | 0.83 | 0.57 | 0.45 |
+| G E + máx. 2/cap | 0.80 | 0.83 | 0.66 | 0.46 |
+| H vetor (embeddings) | 0.49 | 0.63 | 0.37 | 0.38 |
+| I híbrida (RRF) | 0.77 | 0.89 | 0.62 | 0.49 |
+| J híbrida (score) | 0.80 | 0.89 | 0.65 | 0.49 |
+| K busca ampla (ruído) | 0.69 | 0.83 | 0.57 | 0.46 |
+| L híbrida (radicais + frases + vetor) | 0.83 | 0.91 | 0.67 | 0.52 |
 
 - Avaliação executada com ambas as obras no índice; as métricas abaixo filtram por obra e comparam pares obra + capítulo.
 
-### Quincas Borba (20 perguntas conferidas no texto)
+### Quincas Borba (29 perguntas conferidas no texto)
 
 | Variante | Hit@5 | Hit@10 | MRR | Recall@10 |
 |---|---|---|---|---|
-| A parágrafos (baseline) | 0.50 | 0.60 | 0.39 | 0.52 |
-| B passagens (sem título) | 0.60 | 0.65 | 0.51 | 0.54 |
-| C + obra/título | 0.60 | 0.65 | 0.51 | 0.54 |
-| D + radicais | 0.60 | 0.65 | 0.50 | 0.60 |
-| E + frases exatas | 0.60 | 0.65 | 0.54 | 0.57 |
-| F C + máx. 2/cap | 0.60 | 0.65 | 0.51 | 0.54 |
-| G E + máx. 2/cap | 0.60 | 0.65 | 0.54 | 0.57 |
-| H vetor (embeddings) | 0.55 | 0.55 | 0.42 | 0.51 |
-| I híbrida (RRF) | 0.65 | 0.70 | 0.50 | 0.61 |
-| J híbrida (score) | 0.65 | 0.70 | 0.52 | 0.61 |
-| K busca ampla (ruído) | 0.70 | 0.70 | 0.54 | 0.63 |
+| A parágrafos (baseline) | 0.38 | 0.52 | 0.29 | 0.45 |
+| B passagens (sem título) | 0.48 | 0.52 | 0.37 | 0.44 |
+| C + obra/título | 0.48 | 0.52 | 0.37 | 0.44 |
+| D + radicais | 0.55 | 0.62 | 0.40 | 0.55 |
+| E + frases exatas | 0.52 | 0.62 | 0.45 | 0.53 |
+| F C + máx. 2/cap | 0.48 | 0.52 | 0.37 | 0.44 |
+| G E + máx. 2/cap | 0.52 | 0.62 | 0.45 | 0.53 |
+| H vetor (embeddings) | 0.52 | 0.52 | 0.37 | 0.47 |
+| I híbrida (RRF) | 0.52 | 0.66 | 0.38 | 0.55 |
+| J híbrida (score) | 0.59 | 0.66 | 0.40 | 0.55 |
+| K busca ampla (ruído) | 0.59 | 0.62 | 0.45 | 0.53 |
+| L híbrida (radicais + frases + vetor) | 0.59 | 0.66 | 0.49 | 0.56 |
 
-- Os 20 gabaritos de Quincas Borba têm capítulos existentes e todos os capítulos rotulados contêm ao menos uma palavra-chave de conferência.
-- `pytest` 64/64 passando.
+- Os 29 gabaritos de Quincas Borba têm capítulos existentes e todos os capítulos rotulados contêm ao menos uma palavra-chave de conferência.
+- `pytest` 67/67 passando.
 
 ---
 
@@ -176,14 +179,25 @@ $env:MACHADO_LLM_PROVIDER='stub'
 
 ### Estado atual — 28/12/2026
 
-- Branch ativa: `main`; o worktree está limpo.
-- 64 testes automatizados passam.
+- Branch ativa: `main`.
+- 67 testes automatizados passam.
 - A implementação atual está pronta para Dom Casmurro e Quincas Borba, com
   ingestão de PDF/EPUB, separação por obra, busca textual/vetorial, chat,
   provedores de LLM e validação de citações.
 - Foram executadas as avaliações individuais das duas obras:
-  - Dom Casmurro: variante J com Hit@10 `0.89`, MRR `0.65` e Recall@10 `0.48`.
-  - Quincas Borba: variante K com Hit@10 `0.70`, MRR `0.54` e Recall@10 `0.63`.
+  - Dom Casmurro: variante L com Hit@10 `0.91`, MRR `0.67` e Recall@10 `0.52`.
+  - Quincas Borba: 29 perguntas rotuladas; variante L com Hit@10 `0.66`,
+    MRR `0.49` e Recall@10 `0.56`.
+- Foram adicionadas 9 perguntas curtas e variadas de Quincas Borba; as 29
+  perguntas agora cobrem mais eventos do livro. A métrica caiu em relação ao
+  conjunto antigo de 20 porque o conjunto foi ampliado com consultas que as
+  variantes atuais ainda não recuperam bem; use estes resultados como nova
+  linha de base, não como comparação direta com a avaliação anterior.
+- A variante L combina BM25 com stemming/frases exatas e busca vetorial. Em
+  comparação com J na avaliação atual, elevou Hit@10 de Dom Casmurro de `0.89`
+  para `0.91` e o MRR de Quincas Borba de `0.40` para `0.49`; tornou-se a busca
+  padrão no backend e na interface. A máxima de Barbacena foi marcada nos
+  capítulos 195, 198 e 199, onde aparece no texto.
 - Os 16 capítulos suspeitos encontrados inicialmente no gabarito foram
   revisados. Foram removidos rótulos sem relação direta (DC-119, DC-123 e
   DC-134 em perguntas curtas), ampliadas palavras-chave de contexto e adicionado
@@ -192,11 +206,12 @@ $env:MACHADO_LLM_PROVIDER='stub'
 
 ### Próximas etapas
 
-Concluído nesta etapa: revisão dos capítulos suspeitos apontados por
-`src/check_labels.py` e correção dos rótulos em `eval/questions.json`.
+Concluído: revisão dos capítulos suspeitos e ampliação do conjunto de avaliação
+de Quincas Borba de 20 para 29 perguntas curtas, com gabaritos conferidos.
 
-1. Adicionar perguntas curtas e diversos formatos de consulta ao gabarito,
-   principalmente para os casos de Quincas Borba com baixo recall.
+1. Investigar as quatro perguntas novas de Quincas Borba que ainda não aparecem
+   no top 10 da variante L e melhorar a busca sem ajustar os gabaritos apenas
+   para favorecer uma variante.
 2. Baixar ou obter PDFs/EPUBs redistribuíveis das obras selecionadas na
    bibliografia e adicioná-los a `data/raw/<work-id>/` somente quando a licença
    permitir redistribuição.

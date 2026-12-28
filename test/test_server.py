@@ -13,6 +13,13 @@ import server  # noqa: E402
 from rag import CitationValidationError  # noqa: E402
 
 
+def test_variant_catalog_exposes_the_default_hybrid_variant():
+    variants = server.list_variants()
+
+    assert server.health()["default_variant"] == "L"
+    assert any(variant.code == "L" for variant in variants)
+
+
 def _create_corpus_db(db_path):
     con = sqlite3.connect(db_path)
     con.execute("CREATE TABLE paragraphs (work TEXT NOT NULL)")
