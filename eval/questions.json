@@ -66,7 +66,9 @@
         ],
         "keywords": [
             "seminário",
-            "promessa"
+            "promessa",
+            "glória",
+            "santa"
         ],
         "label_source": "gemini (não verificado)"
     },
@@ -140,7 +142,9 @@
             126
         ],
         "keywords": [
-            "dissimul"
+            "dissimul",
+            "mentira",
+            "mistério"
         ],
         "label_source": "gemini (não verificado)"
     },
@@ -172,7 +176,9 @@
         ],
         "keywords": [
             "quintal",
-            "muro"
+            "muro",
+            "penteado",
+            "mãos"
         ],
         "label_source": "gemini; revisão parcial no texto: DC-051"
     },
@@ -183,7 +189,11 @@
             51
         ],
         "keywords": [
-            "poço"
+            "poço",
+            "juramento",
+            "contrato",
+            "selou",
+            "casar"
         ],
         "label_source": "gemini (não verificado)"
     },
@@ -266,7 +276,10 @@
         ],
         "keywords": [
             "otelo",
-            "veneno"
+            "veneno",
+            "morte",
+            "café",
+            "impulso"
         ],
         "label_source": "gemini (não verificado)"
     },
@@ -279,14 +292,16 @@
             148
         ],
         "keywords": [
-            "ezequiel"
+            "ezequiel",
+            "resto",
+            "subúrbios"
         ],
         "label_source": "gemini (não verificado)"
     },
     {
         "question": "Quem narra Dom Casmurro?",
         "relevant_chapters": [1],
-        "keywords": ["bentinho", "narrador"],
+        "keywords": ["bentinho", "narrador", "dom casmurro"],
         "label_source": "usuário (curto)"
     },
     {
@@ -315,7 +330,7 @@
     },
     {
         "question": "Onde é enterrado Escobar?",
-        "relevant_chapters": [121, 122, 123],
+        "relevant_chapters": [121, 122],
         "keywords": ["escobar", "enterro"],
         "label_source": "usuário (curto)"
     },
@@ -334,12 +349,12 @@
     {
         "question": "Onde acontece o juramento do poço?",
         "relevant_chapters": [48, 51],
-        "keywords": ["poço", "juramento"],
+        "keywords": ["poço", "juramento", "juramos", "contrato", "selou"],
         "label_source": "usuário (curto)"
     },
     {
         "question": "Onde Bentinho vê Capitu no teatro?",
-        "relevant_chapters": [134, 135],
+        "relevant_chapters": [135],
         "keywords": ["otelo", "teatro"],
         "label_source": "usuário (curto)"
     },
@@ -351,7 +366,7 @@
     },
     {
         "question": "Quem é Sancha?",
-        "relevant_chapters": [117, 118, 119],
+        "relevant_chapters": [117, 118],
         "keywords": ["sancha"],
         "label_source": "usuário (curto)"
     },
@@ -370,7 +385,7 @@
     {
         "question": "Qual é o último capítulo de Dom Casmurro?",
         "relevant_chapters": [148],
-        "keywords": ["último", "fim"],
+        "keywords": ["último", "fim", "história", "resto", "subúrbios"],
         "label_source": "usuário (curto)"
     },
     {

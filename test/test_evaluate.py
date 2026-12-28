@@ -11,6 +11,7 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from evaluate import filter_labeled_questions, metrics, run_variant  # noqa: E402
+from textnorm import normalize  # noqa: E402
 
 QUESTIONS = Path("eval/questions.json")
 PARAGRAPH_PATH = Path("data/processed/paragraphs.json")
@@ -71,6 +72,35 @@ def test_evaluation_labels_are_unique_and_chapters_exist():
             question["question"],
             sorted(set(chapters) - existing_by_work.get(work, set())),
         )
+
+
+def test_labeled_chapters_have_at_least_one_declared_keyword():
+    questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
+    paragraphs = json.loads(PARAGRAPH_PATH.read_text(encoding="utf-8"))
+
+    text_by_chapter = {}
+    title_by_chapter = {}
+    for paragraph in paragraphs:
+        key = (paragraph["work"], paragraph["chapter"])
+        title_by_chapter[key] = paragraph.get("chapter_title") or ""
+        text_by_chapter[key] = (
+            text_by_chapter.get(key, "") + " " + paragraph["text"]
+        )
+
+    for question in questions:
+        if not question.get("relevant_chapters"):
+            continue
+        work = question.get("work", "Dom Casmurro")
+        keywords = [normalize(keyword) for keyword in question.get("keywords", [])]
+        for chapter in question["relevant_chapters"]:
+            key = (work, chapter)
+            chapter_text = normalize(
+                title_by_chapter[key] + " " + text_by_chapter[key]
+            )
+            assert not keywords or any(keyword in chapter_text for keyword in keywords), (
+                question["question"],
+                chapter,
+            )
 
 
 def test_detail_mode_runs_with_windows_legacy_console_encoding():

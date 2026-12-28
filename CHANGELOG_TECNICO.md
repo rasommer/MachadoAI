@@ -144,7 +144,7 @@ Padrão de busca: `DEFAULT_VARIANT="J"` (híbrida por score); as variantes híbr
 | K busca ampla (ruído) | 0.70 | 0.70 | 0.54 | 0.63 |
 
 - Os 20 gabaritos de Quincas Borba têm capítulos existentes e todos os capítulos rotulados contêm ao menos uma palavra-chave de conferência.
-- `pytest` 44/44 passando.
+- `pytest` 64/64 passando.
 
 ---
 
@@ -174,9 +174,36 @@ $env:MACHADO_LLM_PROVIDER='stub'
 
 ## 7. Próximos passos pendentes
 
-- Baixar PDFs redistribuíveis das obras selecionadas na bibliografia e adicioná-los a `data/raw/<work-id>/`.
-- Adaptar a extração quando uma edição não tiver títulos de capítulo reconhecíveis pelo parser atual.
-- Adicionar mais perguntas curtas ao gabarito se necessário.
+### Estado atual — 28/12/2026
+
+- Branch ativa: `main`; o worktree está limpo.
+- 64 testes automatizados passam.
+- A implementação atual está pronta para Dom Casmurro e Quincas Borba, com
+  ingestão de PDF/EPUB, separação por obra, busca textual/vetorial, chat,
+  provedores de LLM e validação de citações.
+- Foram executadas as avaliações individuais das duas obras:
+  - Dom Casmurro: variante J com Hit@10 `0.89`, MRR `0.65` e Recall@10 `0.48`.
+  - Quincas Borba: variante K com Hit@10 `0.70`, MRR `0.54` e Recall@10 `0.63`.
+- Os 16 capítulos suspeitos encontrados inicialmente no gabarito foram
+  revisados. Foram removidos rótulos sem relação direta (DC-119, DC-123 e
+  DC-134 em perguntas curtas), ampliadas palavras-chave de contexto e adicionado
+  um teste automático de coerência. `src/check_labels.py` terminou com
+  0 capítulos suspeitos.
+
+### Próximas etapas
+
+Concluído nesta etapa: revisão dos capítulos suspeitos apontados por
+`src/check_labels.py` e correção dos rótulos em `eval/questions.json`.
+
+1. Adicionar perguntas curtas e diversos formatos de consulta ao gabarito,
+   principalmente para os casos de Quincas Borba com baixo recall.
+2. Baixar ou obter PDFs/EPUBs redistribuíveis das obras selecionadas na
+   bibliografia e adicioná-los a `data/raw/<work-id>/` somente quando a licença
+   permitir redistribuição.
+3. Adaptar ou criar extratores específicos em `src/works/` quando uma nova
+   edição não tiver títulos de capítulo reconhecíveis pelo parser atual.
+4. Reexecutar `pytest`, `src/check_labels.py` e a avaliação por obra após cada
+   expansão do corpus.
 
 ## Atualização do fluxo de fontes
 
