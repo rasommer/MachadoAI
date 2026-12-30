@@ -48,6 +48,8 @@ do modelo de linguagem escolhido.
   Entradas podem incluir `corpus_status` e `notes` para acompanhar fontes
   incompletas ou outras pendências sem remover a referência bibliográfica.
 - Coloque os arquivos de origem em `data/raw/<work-id>/`, separados por obra.
+- Os PDFs de origem versionados usam Git LFS; instale o Git LFS para baixar os
+  arquivos ao clonar o repositório.
 - Verifique a licença ou autorização da edição digital antes de redistribuí-la.
   O fato de uma obra estar em domínio público não garante que qualquer edição
   digital possa ser redistribuída.

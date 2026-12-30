@@ -49,6 +49,8 @@ language model.
   sources and other ingestion blockers without removing the bibliographic
   reference.
 - Store source files under `data/raw/<work-id>/`, separated by work.
+- Versioned source PDFs use Git LFS; install Git LFS to fetch the files when
+  cloning the repository.
 - Check the license or authorization for each digital edition before
   redistributing it. A public-domain literary work does not automatically
   make every digital edition redistributable.
