@@ -45,12 +45,29 @@ do modelo de linguagem escolhido.
 
 - `data/abl_catalog.json` registra títulos e anos da bibliografia da Academia
   Brasileira de Letras; é um catálogo, não uma lista de URLs de download.
+  Entradas podem incluir `corpus_status` e `notes` para acompanhar fontes
+  incompletas ou outras pendências sem remover a referência bibliográfica.
 - Coloque os arquivos de origem em `data/raw/<work-id>/`, separados por obra.
 - Verifique a licença ou autorização da edição digital antes de redistribuí-la.
   O fato de uma obra estar em domínio público não garante que qualquer edição
   digital possa ser redistribuída.
 - O texto processado e os índices em `data/processed/` são derivados e não são
   versionados.
+
+### Obras ainda fora do corpus
+
+O catálogo da ABL mantém referências bibliográficas mesmo quando não há uma
+fonte adequada para ingestão. No momento, estas obras estão marcadas como
+`blocked` em `data/abl_catalog.json`:
+
+- *Crítica* (1910), *Outras relíquias* (1910) e *Crônicas* (1937): as únicas
+  cópias localizadas no Wikisource estão incompletas.
+- *Crítica literária* (1937): ainda não foi confirmada uma cópia digital
+  completa e aberta; a edição da W. M. Jackson parece estar disponível
+  principalmente em acervos físicos e sebos.
+
+Elas permanecem no catálogo, mas fora do corpus até encontrarmos fontes
+completas adequadas. Consulte o campo `notes` para o estado mais recente.
 
 ## Iniciar localmente
 
@@ -112,12 +129,14 @@ Use um identificador curto e exclusivo para cada obra. O pipeline tenta primeiro
 um extrator específico em `src/works/<work-id-em-minúsculas>.py` e, se não
 houver um, usa o extrator genérico de PDF ou EPUB. O extrator de EPUB reconhece
 cabeçalhos como `CAPÍTULO I`; edições com outra estrutura podem exigir um
-extrator específico.
+extrator específico. A edição em PDF de *Memórias Póstumas de Brás Cubas* usa
+capítulos numerados e é tratada pelo extrator `MPBC`.
 
 Extratores específicos podem definir `extract_pdf` e/ou `extract_epub`, receber
 `source_path`, `work_id` e `work_title`, e retornar `(parágrafos, relatório)`.
-Os parágrafos seguem um formato comum para que a busca não dependa do formato
-original ou da obra.
+O contrato tipado está em `src/schemas.py`; cada parágrafo contém `id`, `work`,
+`chapter`, `chapter_title`, `position` e `text`. A auditoria da contagem de
+capítulos é usada somente quando a edição tem um índice conhecido.
 
 ## Avaliação e testes
 

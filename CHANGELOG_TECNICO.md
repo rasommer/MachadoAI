@@ -204,21 +204,39 @@ $env:MACHADO_LLM_PROVIDER='stub'
   um teste automático de coerência. `src/check_labels.py` terminou com
   0 capítulos suspeitos.
 
+### Diagnóstico — consultas de Quincas Borba — 28/12/2026
+
+- Investigadas as perguntas sobre a saída para a paixão de Rubião (cap. 80), a
+  circular aberta por Sofia (105), a internação de Rubião (185) e quem o acolhe
+  em Barbacena (199). Os capítulos e passagens correspondentes existem no
+  corpus; não foi identificada falha de ingestão.
+- Com a formulação original, variante L e filtro de obra, os capítulos-alvo
+  aparecem nos rankings completos, mas fora do top 10: posições 89, 16, 32 e
+  36, respectivamente. Ampliar a busca de candidatos até 100 não resolveu.
+- Consultas reformuladas com vocabulário presente nos trechos recuperaram os
+  alvos no top 10: “casar para fugir de Sofia” (80), “circular” (105),
+  “recolhido a uma casa de saúde” (185) e “comadre ... agasalhou” (199).
+- Diagnóstico: lacuna de correspondência semântica/vocabular entre a pergunta e
+  o texto, não rótulos incorretos. Os rótulos foram mantidos. Não foi adotada
+  expansão manual baseada nos termos do gabarito, pois isso contaminaria a
+  avaliação e não provaria uma melhoria geral.
+
 ### Próximas etapas
 
-Concluído: revisão dos capítulos suspeitos e ampliação do conjunto de avaliação
-de Quincas Borba de 20 para 29 perguntas curtas, com gabaritos conferidos.
+Concluído: revisão dos capítulos suspeitos, ampliação do conjunto de avaliação
+de Quincas Borba de 20 para 29 perguntas curtas e investigação dos quatro casos
+que não chegavam ao top 10 da variante L.
 
-1. Investigar as quatro perguntas novas de Quincas Borba que ainda não aparecem
-   no top 10 da variante L e melhorar a busca sem ajustar os gabaritos apenas
-   para favorecer uma variante.
+1. Projetar e avaliar uma estratégia geral de reformulação/expansão de consulta
+   usando apenas a pergunta do usuário; comparar com a busca original em ambas
+   as obras, sem alimentar a recuperação com palavras do gabarito.
 2. Baixar ou obter PDFs/EPUBs redistribuíveis das obras selecionadas na
    bibliografia e adicioná-los a `data/raw/<work-id>/` somente quando a licença
    permitir redistribuição.
 3. Adaptar ou criar extratores específicos em `src/works/` quando uma nova
    edição não tiver títulos de capítulo reconhecíveis pelo parser atual.
 4. Reexecutar `pytest`, `src/check_labels.py` e a avaliação por obra após cada
-   expansão do corpus.
+   mudança de busca ou expansão do corpus.
 
 ## Atualização do fluxo de fontes
 

@@ -5,7 +5,9 @@ from __future__ import annotations
 from collections.abc import Callable
 from importlib import import_module
 
-Extractor = Callable[..., tuple[list[dict], dict]]
+from schemas import ExtractionReport, Paragraph
+
+Extractor = Callable[..., tuple[list[Paragraph], ExtractionReport]]
 
 
 def get_extractor(work_id: str, file_type: str) -> Extractor | None:

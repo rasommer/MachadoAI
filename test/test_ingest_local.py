@@ -1,6 +1,7 @@
 import json
 import sys
 import zipfile
+from collections import Counter
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -10,8 +11,9 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+import extract  # noqa: E402
 import ingest_local  # noqa: E402
-from extract import build_paragraphs  # noqa: E402
+from extract import build_paragraphs, print_report  # noqa: E402
 from extract_epub import extract_epub  # noqa: E402
 from db import build_passages  # noqa: E402
 
@@ -173,10 +175,6 @@ def test_ingest_pdf_replaces_same_work_and_preserves_others(tmp_path, monkeypatc
             return_value=(
                 extracted,
                 {"chapter_numbers": [1]},
-                [],
-                {},
-                [],
-                {},
             )
         ),
     )
@@ -200,7 +198,7 @@ def test_ingest_pdf_rejects_pdf_without_recognized_chapters(tmp_path, monkeypatc
     monkeypatch.setattr(
         ingest_local,
         "extract_pdf",
-        Mock(return_value=([], {"chapter_numbers": []}, [], {}, [], {})),
+        Mock(return_value=([], {"chapter_numbers": []})),
     )
 
     with pytest.raises(ValueError, match="nenhum capítulo reconhecido"):
@@ -210,3 +208,48 @@ def test_ingest_pdf_rejects_pdf_without_recognized_chapters(tmp_path, monkeypatc
             title="Quincas Borba",
             paragraphs_path=tmp_path / "paragraphs.json",
         )
+
+
+def test_generic_pdf_extractor_returns_the_common_contract(monkeypatch, tmp_path):
+    paragraphs = [{"id": "QB-001-p01", "text": "Texto."}]
+    report = {"chapter_numbers": [1]}
+    details = (paragraphs, report, [], Counter(), [], {})
+    monkeypatch.setattr(
+        extract, "extract_pdf_with_details", lambda *args, **kwargs: details
+    )
+
+    assert extract.extract_pdf(
+        tmp_path / "book.pdf", work_id="QB", work_title="Quincas Borba"
+    ) == (paragraphs, report)
+
+
+def test_pdf_audit_does_not_assume_an_expected_chapter_count(capsys):
+    report = {
+        "front_matter": [],
+        "merged_lowercase": 0,
+        "merged_page_break": 0,
+        "chapter_numbers": [1, 3],
+        "tail": [],
+    }
+    info = {"pitch": 10, "gap_histogram": [], "x0_top": []}
+
+    print_report(1, Counter(), report, [], [], info)
+
+    output = capsys.readouterr().out
+    assert "capítulos encontrados: 2" in output
+    assert "faltando:" not in output
+
+
+def test_pdf_audit_checks_gaps_when_expected_count_is_known(capsys):
+    report = {
+        "front_matter": [],
+        "merged_lowercase": 0,
+        "merged_page_break": 0,
+        "chapter_numbers": [1, 3],
+        "tail": [],
+    }
+    info = {"pitch": 10, "gap_histogram": [], "x0_top": []}
+
+    print_report(1, Counter(), report, [], [], info, expected_chapters=3)
+
+    assert "faltando: [2]" in capsys.readouterr().out

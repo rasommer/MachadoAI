@@ -45,13 +45,31 @@ language model.
 
 - `data/abl_catalog.json` records titles and years from the bibliography of
   the Brazilian Academy of Letters. It is a catalog, not a list of download
-  URLs.
+  URLs. Entries may include `corpus_status` and `notes` to track incomplete
+  sources and other ingestion blockers without removing the bibliographic
+  reference.
 - Store source files under `data/raw/<work-id>/`, separated by work.
 - Check the license or authorization for each digital edition before
   redistributing it. A public-domain literary work does not automatically
   make every digital edition redistributable.
 - Processed text and indexes under `data/processed/` are derived data and are
   not tracked in version control.
+
+### Works not yet included in the corpus
+
+The ABL catalog keeps bibliographic references even when no suitable source is
+available for ingestion. These works are currently marked `blocked` in
+`data/abl_catalog.json`:
+
+- *Crítica* (1910), *Outras relíquias* (1910), and *Crônicas* (1937): the only
+  copies located on Wikisource are incomplete.
+- *Crítica literária* (1937): no complete, openly available digital copy has
+  been confirmed; the W. M. Jackson edition appears to be available mainly
+  through physical collections and used-book stores.
+
+They remain in the catalog but are excluded from the corpus until suitable
+complete sources are found. See each entry's `notes` field for its latest
+status.
 
 ## Run locally
 

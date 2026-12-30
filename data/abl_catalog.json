@@ -105,11 +105,15 @@
   },
   {
     "title": "Crítica",
-    "year": 1910
+    "year": 1910,
+    "corpus_status": "blocked",
+    "notes": "A única fonte localizada é uma cópia incompleta do Wikisource; manter fora do corpus até encontrar uma edição completa."
   },
   {
     "title": "Outras relíquias",
-    "year": 1910
+    "year": 1910,
+    "corpus_status": "blocked",
+    "notes": "A única fonte localizada é uma cópia incompleta do Wikisource; manter fora do corpus até encontrar uma edição completa."
   },
   {
     "title": "Correspondência",
@@ -117,11 +121,15 @@
   },
   {
     "title": "Crônicas",
-    "year": 1937
+    "year": 1937,
+    "corpus_status": "blocked",
+    "notes": "A única fonte localizada é uma cópia incompleta do Wikisource; manter fora do corpus até encontrar uma edição completa."
   },
   {
     "title": "Crítica literária",
-    "year": 1937
+    "year": 1937,
+    "corpus_status": "blocked",
+    "notes": "Ainda não foi localizada uma cópia digital completa e aberta para ingestão; a edição de 1937 da coleção W. M. Jackson parece estar disponível sobretudo em acervos físicos e sebos."
   },
   {
     "title": "Casa velha",

@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
 from extract import CHAPTER_RE, build_paragraphs
+from schemas import ExtractionReport, Paragraph
 
 
 def _local_name(tag: str) -> str:
@@ -23,7 +24,7 @@ def extract_epub(
     epub_path: Path,
     work_id: str,
     work_title: str,
-) -> tuple[list[dict], dict]:
+) -> tuple[list[Paragraph], ExtractionReport]:
     """Lê os documentos XHTML na ordem do spine e usa cabeçalhos de capítulo."""
     with zipfile.ZipFile(epub_path) as archive:
         names = set(archive.namelist())

@@ -9,6 +9,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from schemas import ExtractionReport, Paragraph, PdfReadInfo
+
 WORK_ID = "DC"
 WORK_TITLE = "Dom Casmurro"
 EXPECTED_CHAPTERS = 148
@@ -55,7 +57,7 @@ def join_lines(text: str, hyphen_examples: list | None = None) -> str:
     return " ".join(out.split())
 
 
-def read_lines(pdf_path: Path) -> list[list[tuple]]:
+def read_lines(pdf_path: Path, *, sort: bool = True) -> list[list[tuple]]:
     """Cada página vira uma lista de linhas (x0, y0, texto), na ordem de leitura."""
     import pymupdf  # importado aqui para o resto do módulo poder ser testado sem PDF
 
@@ -63,7 +65,7 @@ def read_lines(pdf_path: Path) -> list[list[tuple]]:
     with pymupdf.open(pdf_path) as doc:
         for page in doc:
             lines = []
-            for block in page.get_text("dict", sort=True)["blocks"]:
+            for block in page.get_text("dict", sort=sort)["blocks"]:
                 if block["type"] != 0:  # 0 = texto; ignora imagens
                     continue
                 for line in block["lines"]:
@@ -124,7 +126,7 @@ def group_page(
 
 def read_pages(
     pdf_path: Path, hyphen_examples: list | None = None
-) -> tuple[list[list[str]], dict]:
+) -> tuple[list[list[str]], PdfReadInfo]:
     pages_lines = read_lines(pdf_path)
     pitch, gap_histogram = estimate_pitch(pages_lines)
     pages = [group_page(lines, pitch, hyphen_examples) for lines in pages_lines]
@@ -171,15 +173,15 @@ def build_paragraphs(
     pages: list[list[str]],
     work_id: str = WORK_ID,
     work_title: str = WORK_TITLE,
-) -> tuple[list[dict], dict]:
-    report = {
+) -> tuple[list[Paragraph], ExtractionReport]:
+    report: ExtractionReport = {
         "front_matter": [],
         "merged_lowercase": 0,
         "merged_page_break": 0,
         "chapter_numbers": [],
         "tail": [],
     }
-    paragraphs: list[dict] = []
+    paragraphs: list[Paragraph] = []
     chapter = None
     title = None
     awaiting_title = False
@@ -188,14 +190,14 @@ def build_paragraphs(
     def close_chapter():
         for pos, text in enumerate(chapter_paras, start=1):
             paragraphs.append(
-                {
-                    "id": f"{work_id}-{chapter:03d}-p{pos:02d}",
-                    "work": work_title,
-                    "chapter": chapter,
-                    "chapter_title": title,
-                    "position": pos,
-                    "text": text,
-                }
+                Paragraph(
+                    id=f"{work_id}-{chapter:03d}-p{pos:02d}",
+                    work=work_title,
+                    chapter=chapter,
+                    chapter_title=title,
+                    position=pos,
+                    text=text,
+                )
             )
 
     for page in pages:
@@ -241,11 +243,18 @@ def build_paragraphs(
     return paragraphs, report
 
 
-def extract_pdf(
+def extract_pdf_with_details(
     pdf_path: Path,
     work_id: str = WORK_ID,
     work_title: str = WORK_TITLE,
-) -> tuple[list[dict], dict, list[list[str]], Counter, list, dict]:
+) -> tuple[
+    list[Paragraph],
+    ExtractionReport,
+    list[list[str]],
+    Counter,
+    list[str],
+    PdfReadInfo,
+]:
     hyphen_examples: list = []
     pages, info = read_pages(pdf_path, hyphen_examples)
     pages_clean, removed = remove_headers_footers(pages)
@@ -255,9 +264,27 @@ def extract_pdf(
     return paragraphs, report, pages_clean, removed, hyphen_examples, info
 
 
-def print_report(n_pages, removed, report, paragraphs, hyphen_examples, info):
+def extract_pdf(
+    pdf_path: Path,
+    work_id: str = WORK_ID,
+    work_title: str = WORK_TITLE,
+) -> tuple[list[Paragraph], ExtractionReport]:
+    paragraphs, report, *_ = extract_pdf_with_details(
+        pdf_path, work_id=work_id, work_title=work_title
+    )
+    return paragraphs, report
+
+
+def print_report(
+    n_pages: int,
+    removed: Counter[str],
+    report: ExtractionReport,
+    paragraphs: list[Paragraph],
+    hyphen_examples: list[str],
+    info: PdfReadInfo,
+    expected_chapters: int | None = None,
+):
     nums = report["chapter_numbers"]
-    expected = set(range(1, EXPECTED_CHAPTERS + 1))
     lengths = sorted(len(p["text"]) for p in paragraphs)
     per_chapter = Counter(p["chapter"] for p in paragraphs)
     print(f"\npáginas: {n_pages}")
@@ -273,8 +300,14 @@ def print_report(n_pages, removed, report, paragraphs, hyphen_examples, info):
     print(f"\nblocos antes do 1º capítulo (descartados): {len(report['front_matter'])}")
     for t in report["front_matter"][:4]:
         print("   ", t[:110])
-    print(f"\ncapítulos encontrados: {len(nums)} (esperado {EXPECTED_CHAPTERS})")
-    print("   faltando:", sorted(expected - set(nums)) or "nenhum")
+    if expected_chapters is None:
+        print(f"\ncapítulos encontrados: {len(nums)}")
+    else:
+        print(
+            f"\ncapítulos encontrados: {len(nums)} (esperado {expected_chapters})"
+        )
+        missing = sorted(set(range(1, expected_chapters + 1)) - set(nums))
+        print("   faltando:", missing or "nenhum")
     print(
         "   repetidos:",
         sorted(n for n, c in Counter(nums).items() if c > 1) or "nenhum",
@@ -312,8 +345,8 @@ def print_report(n_pages, removed, report, paragraphs, hyphen_examples, info):
 
 def main():
     pdf_path = Path(sys.argv[1])
-    paragraphs, report, pages_clean, removed, hyphen_examples, info = extract_pdf(
-        pdf_path
+    paragraphs, report, pages_clean, removed, hyphen_examples, info = (
+        extract_pdf_with_details(pdf_path)
     )
 
     out = Path("data/processed/paragraphs.json")
@@ -321,7 +354,13 @@ def main():
         json.dumps(paragraphs, ensure_ascii=False, indent=1), encoding="utf-8"
     )
     print_report(
-        len(pages_clean), removed, report, paragraphs, hyphen_examples, info
+        len(pages_clean),
+        removed,
+        report,
+        paragraphs,
+        hyphen_examples,
+        info,
+        expected_chapters=EXPECTED_CHAPTERS,
     )
     print(f"\nsalvo em {out}")
 

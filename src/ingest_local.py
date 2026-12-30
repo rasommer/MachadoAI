@@ -64,7 +64,7 @@ def _ingest_source(
             source_path, work_id=work_id, work_title=title.strip()
         )
     elif file_type == "pdf":
-        paragraphs, report, *_ = extract_pdf(
+        paragraphs, report = extract_pdf(
             source_path, work_id=work_id, work_title=title.strip()
         )
     else:
