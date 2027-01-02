@@ -1,0 +1,75 @@
+{
+  "info": {
+    "id": "ses_d5088532cffeYUXz5ro4h324qc",
+    "projectID": "349e224295c88b78b621114a8fa03aa637a1f90a",
+    "agent": "build",
+    "model": {
+      "id": "gemini-helium",
+      "providerID": "google",
+      "variant": "default"
+    },
+    "cost": 0.013578,
+    "tokens": {
+      "input": 8942,
+      "output": 10,
+      "reasoning": 12,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "time": {
+      "created": 1798240185555,
+      "updated": 1798240228984
+    },
+    "title": "Test message",
+    "location": {
+      "directory": "C:\\Users\\ralph\\develop\\MachadoAI"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_2af7839e0001JDn1qxC4Fl5lC3",
+      "time": {
+        "created": 1798240221679
+      },
+      "text": "test",
+      "type": "user"
+    },
+    {
+      "id": "msg_2af783bbd001IS99POzC4oAC6m",
+      "time": {
+        "created": 1798240222141,
+        "completed": 1798240228981
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Hello! How can I help you today?"
+        }
+      ],
+      "snapshot": {
+        "start": "fa28a6b541d23d3172e13733f8e7e14f84dd9ad5",
+        "end": "fa28a6b541d23d3172e13733f8e7e14f84dd9ad5"
+      },
+      "finish": "stop",
+      "cost": 0.013578,
+      "tokens": {
+        "input": 8942,
+        "output": 10,
+        "reasoning": 12,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "info": {
+    "id": "ses_d50462751ffe6uS630fsaiob0q",
+    "projectID": "349e224295c88b78b621114a8fa03aa637a1f90a",
+    "agent": "plan",
+    "model": {
+      "id": "gemini-helium",
+      "providerID": "google",
+      "variant": "default"
+    },
+    "cost": 0.06493005,
+    "tokens": {
+      "input": 32112,
+      "output": 349,
+      "reasoning": 1010,
+      "cache": {
+        "read": 87594,
+        "write": 0
+      }
+    },
+    "time": {
+      "created": 1798244522158,
+      "updated": 1798244554654
+    },
+    "title": "Validação das questões de Dom Casmurro",
+    "location": {
+      "directory": "C:\\Users\\ralph\\develop\\MachadoAI"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_2afb9d8b9001mcMVzDBL5a1qP4",
+      "time": {
+        "created": 1798244522169
+      },
+      "text": "@data\\raw\\  @eval/questions.json \nverifique as questões com o livro dom casmurro. \n\n[Attachment unavailable after migration: data\\ (application/x-directory)]\n\n[Attachment unavailable after migration: eval/questions.json (text/plain)]",
+      "type": "user"
+    },
+    {
+      "id": "msg_2afb9d8b9001ymC5EzEdD9QMWI",
+      "time": {
+        "created": 1798244522169
+      },
+      "text": "Called the Read tool with the following input: {\"filePath\":\"C:\\\\Users\\\\ralph\\\\develop\\\\MachadoAI\\\\data\\\\\"}\n\n<path>C:\\Users\\ralph\\develop\\MachadoAI\\data</path>\n<type>directory</type>\n<entries>\nerrata.json\nprocessed/\nraw/\n\n(3 entries)\n</entries>\n\nCalled the Read tool with the following input: {\"filePath\":\"C:\\\\Users\\\\ralph\\\\develop\\\\MachadoAI\\\\eval\\\\questions.json\"}\n\n<path>C:\\Users\\ralph\\develop\\MachadoAI\\eval\\questions.json</path>\n<type>file</type>\n<content>\n1: [\n2:     {\n3:         \"question\": \"Onde aparece a expressão olhos de ressaca?\",\n4:         \"relevant_chapters\": [\n5:             32,\n6:             43,\n7:             132,\n8:             148\n9:         ],\n10:         \"keywords\": [\n11:             \"ressaca\"\n12:         ],\n13:         \"label_source\": \"busca real, lista parcial\"\n14:     },\n15:     {\n16:         \"question\": \"De onde vem o apelido Dom Casmurro?\",\n17:         \"relevant_chapters\": [\n18:             1\n19:         ],\n20:         \"keywords\": [\n21:             \"casmurro\"\n22:         ],\n23:         \"label_source\": \"capítulo 1, 'Do título'\"\n24:     },\n25:     {\n26:         \"question\": \"Quem é José Dias e qual é o papel dele na casa e na vida de Bentinho?\",\n27:         \"relevant_chapters\": [\n28:             3,\n29:             4,\n30:             5,\n31:             24,\n32:             61,\n33:             143\n34:         ],\n35:         \"keywords\": [\n36:             \"josé dias\"\n37:         ],\n38:         \"label_source\": \"texto conferido: DC-003, DC-004, DC-005, DC-024, DC-061, DC-143\"\n39:     },\n40:     {\n41:         \"question\": \"Como era Tio Cosme e qual era a relação dele com Bentinho e com a família?\",\n42:         \"relevant_chapters\": [\n43:             3,\n44:             6,\n45:             35,\n46:             98,\n47:             108\n48:         ],\n49:         \"keywords\": [\n50:             \"cosme\"\n51:         ],\n52:         \"label_source\": \"gemini (não verificado)\"\n53:     },\n54:     {\n55:         \"question\": \"Como D. Glória é retratada e por que ela insiste tanto em colocar Bentinho no seminário?\",\n56:         \"relevant_chapters\": [\n57:             3,\n58:             7,\n59:             11,\n60:             41,\n61:             80,\n62:             142\n63:         ],\n64:         \"keywords\": [\n65:             \"seminário\",\n66:             \"promessa\"\n67:         ],\n68:         \"label_source\": \"gemini (não verificado)\"\n69:     },\n70:     {\n71:         \"question\": \"Quem é Escobar e como começa a amizade dele com Bentinho no seminário?\",\n72:         \"relevant_chapters\": [\n73:             56,\n74:             71,\n75:             78,\n76:             93,\n77:             94\n78:         ],\n79:         \"keywords\": [\n80:             \"escobar\"\n81:         ],\n82:         \"label_source\": \"gemini (não verificado)\"\n83:     },\n84:     {\n85:         \"question\": \"Como morre Escobar e qual é o clima no enterro?\",\n86:         \"relevant_chapters\": [\n87:             121,\n88:             122,\n89:             123,\n90:             124\n91:         ],\n92:         \"keywords\": [\n93:             \"escobar\",\n94:             \"enterro\",\n95:             \"defunto\"\n96:         ],\n97:         \"label_source\": \"gemini (não verificado)\"\n98:     },\n99:     {\n100:         \"question\": \"O que acontece no velório de Escobar quando Capitu olha para o caixão?\",\n101:         \"relevant_chapters\": [\n102:             123\n103:         ],\n104:         \"keywords\": [\n105:             \"caixão\",\n106:             \"cadáver\",\n107:             \"defunto\"\n108:         ],\n109:         \"label_source\": \"texto conferido: DC-123-p01-p02\"\n110:     },\n111:     {\n112:         \"question\": \"Como surge e como se desenvolve o ciúme de Bentinho ao longo do romance?\",\n113:         \"relevant_chapters\": [\n114:             62,\n115:             73,\n116:             106,\n117:             107,\n118:             113,\n119:             135,\n120:             138,\n121:             140,\n122:             148\n123:         ],\n124:         \"keywords\": [\n125:             \"ciúme\"\n126:         ],\n127:         \"label_source\": \"gemini; revisão parcial no texto: DC-106, DC-138, DC-140\"\n128:     },\n129:     {\n130:         \"question\": \"De que maneira a dissimulação aparece na história, tanto em Capitu quanto nos outros personagens?\",\n131:         \"relevant_chapters\": [\n132:             25,\n133:             34,\n134:             38,\n135:             65,\n136:             83,\n137:             126\n138:         ],\n139:         \"keywords\": [\n140:             \"dissimul\"\n141:         ],\n142:         \"label_source\": \"gemini (não verificado)\"\n143:     },\n144:     {\n145:         \"question\": \"Por que os olhos de Capitu são comparados a 'olhos de cigana oblíqua e dissimulada' e a 'olhos de ressaca'?\",\n146:         \"relevant_chapters\": [\n147:             25,\n148:             32,\n149:             43,\n150:             123,\n151:             132,\n152:             148\n153:         ],\n154:         \"keywords\": [\n155:             \"ressaca\",\n156:             \"cigana\"\n157:         ],\n158:         \"label_source\": \"gemini; revisão parcial no texto: DC-043, DC-132\"\n159:     },\n160:     {\n161:         \"question\": \"Como Bentinho e Capitu se declaram e selam o namoro ainda adolescentes no quintal?\",\n162:         \"relevant_chapters\": [\n163:             13,\n164:             14,\n165:             15,\n166:             33,\n167:             37,\n168:             51\n169:         ],\n170:         \"keywords\": [\n171:             \"quintal\",\n172:             \"muro\"\n173:         ],\n174:         \"label_source\": \"gemini; revisão parcial no texto: DC-051\"\n175:     },\n176:     {\n177:         \"question\": \"O que é o juramento do poço e o que ele representa para Bentinho e Capitu?\",\n178:         \"relevant_chapters\": [\n179:             48,\n180:             51\n181:         ],\n182:         \"keywords\": [\n183:             \"poço\"\n184:         ],\n185:         \"label_source\": \"gemini (não verificado)\"\n186:     },\n187:     {\n188:         \"question\": \"Como Bentinho tenta escapar do seminário e qual é a ideia do 'substituto'?\",\n189:         \"relevant_chapters\": [\n190:             18,\n191:             25,\n192:             26,\n193:             50,\n194:             95,\n195:             96,\n196:             97\n197:         ],\n198:         \"keywords\": [\n199:             \"seminário\",\n200:             \"substitu\"\n201:         ],\n202:         \"label_source\": \"gemini (não verificado)\"\n203:     },\n204:     {\n205:         \"question\": \"Qual é a teoria de que 'a vida é uma ópera' apresentada pelo velho tenor Marcolini?\",\n206:         \"relevant_chapters\": [\n207:             8,\n208:             9,\n209:             10\n210:         ],\n211:         \"keywords\": [\n212:             \"marcolini\",\n213:             \"ópera\",\n214:             \"tenor\"\n215:         ],\n216:         \"label_source\": \"gemini (não verificado)\"\n217:     },\n218:     {\n219:         \"question\": \"Por que Bentinho constrói no Engenho Novo uma casa igual à da Rua de Mata-cavalos?\",\n220:         \"relevant_chapters\": [\n221:             2,\n222:             64,\n223:             144\n224:         ],\n225:         \"keywords\": [\n226:             \"engenho novo\",\n227:             \"mata-cavalos\"\n228:         ],\n229:         \"label_source\": \"gemini (não verificado)\"\n230:     },\n231:     {\n232:         \"question\": \"Qual é o episódio do 'tratado' no seminário depois que Bentinho vê uma mulher cair na rua?\",\n233:         \"relevant_chapters\": [\n234:             58\n235:         ],\n236:         \"keywords\": [\n237:             \"tratado\"\n238:         ],\n239:         \"label_source\": \"gemini; DC-058 conferido; DC-057 removido (capítulo introdutório)\"\n240:     },\n241:     {\n242:         \"question\": \"Como nasce Ezequiel e por que a semelhança dele com Escobar abala tanto Bentinho?\",\n243:         \"relevant_chapters\": [\n244:             108,\n245:             109,\n246:             131,\n247:             132,\n248:             139\n249:         ],\n250:         \"keywords\": [\n251:             \"ezequiel\"\n252:         ],\n253:         \"label_source\": \"gemini (não verificado)\"\n254:     },\n255:     {\n256:         \"question\": \"O que acontece na cena em que Bentinho vai ao teatro assistir a Otelo e volta para casa com veneno?\",\n257:         \"relevant_chapters\": [\n258:             134,\n259:             135,\n260:             136,\n261:             137\n262:         ],\n263:         \"keywords\": [\n264:             \"otelo\",\n265:             \"veneno\"\n266:         ],\n267:         \"label_source\": \"gemini (não verificado)\"\n268:     },\n269:     {\n270:         \"question\": \"Como termina a história de Ezequiel e qual é a conclusão de Bentinho no último capítulo?\",\n271:         \"relevant_chapters\": [\n272:             141,\n273:             145,\n274:             146,\n275:             148\n276:         ],\n277:         \"keywords\": [\n278:             \"ezequiel\"\n279:         ],\n280:         \"label_source\": \"gemini (não verificado)\"\n281:     }\n282: ]\n\n(End of file - total 282 lines)\n</content>",
+      "type": "synthetic"
+    },
+    {
+      "id": "msg_2afb9d8ea002qsb0xAD104wvg1",
+      "time": {
+        "created": 1798244522218,
+        "completed": 1798244527849
+      },
+      "type": "assistant",
+      "agent": "plan",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "tool",
+          "id": "QkiDk5wjSICuRRGf",
+          "name": "read",
+          "native": {
+            "google": {
+              "thoughtSignature": "ErsFCrgFAVjVB3vpb0ZSIGkOCGqWACH6GEumi7plUyG/qbHCKAYsEtcng31o8zBRqP1JIyjjOl2QX3VkCn881VwKxcbQbU8k5esVcNpAUTNJpzI5vGUz5vS53/yBPROii6YSWnHhHmJ2mHr3PqfT2bh7bVOnd+6iNMzIRaw0g2Cz6DqAVvunKvNfKBiwW+M4o3r3qsvbBu0rerxrSprqPPWdH7Pe5rY7hh6EUmRbSB6A3armZUDsESDIrli37Nxc33uFFztRLBlDDCXypuSWK0k4J2pL8UKCUAeLr9/L2N+n+Bu8jmqEDlMiK+reEgVO3mNOugwO84pkYdMZgvU28rWqeJrgv0blaw7Hd+PNTZEpH/o4tyfdHAsozZplaFaKEsvB4BZgjNnn1OS3o0ox3jZ8Ix5bCSTBqqmFfBPFh+N5F+cYWbPBm0fSEuYNn2XAXLomFE4Cn97CKYFqbmkgip/4PV9+de79zkr93GPhyZp4mGS0We0ifNDyGsof5tEMLqtmBBokVqyrQd9IGZI0jR/p8e11nG+ZGcH6vrkOCyz2Hgxt3whg0MUJfvfjQR8DkHQXWdgF2/9h+sLg0teV4wyZJP+PQgclW7Axc+JvLTlfb55K3jI6z7yF9iTT+tFo90J5Vk+U1vNM+YdWG/hxHV5aBO93qAUyc3bBRYaeX5WjK1SAcXKOhBNSyshxaxGTmPFmCDd3uwk3dZeEYkO28rGwypTTbuMSFk00l6fGpVp8WqsBwQ52J9le5GkqQofC0qt6S8t766sm9AyRibB2GL3Juy+MzY3yfVBmidwI4TWqFZU4fZYZvRagNmlFRBYcRZsz3OiB9js+9CP/WlbF0juIfQ6l5CZXRHOvcXipPCAamJ6QdWb+fKvQe86j0IBA1+TrUv/4VWCYpBkfxcHc5+wcrVMCc6hOkgN2Ki/t"
+            }
+          },
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\ralph\\develop\\MachadoAI\\data\\raw"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "<path>C:\\Users\\ralph\\develop\\MachadoAI\\data\\raw</path>\n<type>directory</type>\n<entries>\ndomCasmurro.pdf\ndomCasmurroFicha.pdf\n\n(2 entries)\n</entries>"
+              }
+            ],
+            "metadata": {
+              "preview": "domCasmurro.pdf\ndomCasmurroFicha.pdf",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "directory",
+                "path": "C:\\Users\\ralph\\develop\\MachadoAI\\data\\raw",
+                "entries": [
+                  "domCasmurro.pdf",
+                  "domCasmurroFicha.pdf"
+                ],
+                "offset": 1,
+                "totalEntries": 2,
+                "truncated": false
+              }
+            }
+          },
+          "time": {
+            "created": 1798244527373,
+            "completed": 1798244527377
+          }
+        },
+        {
+          "type": "tool",
+          "id": "E1W2k620Wuc9GTdv",
+          "name": "read",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\ralph\\develop\\MachadoAI\\data\\processed"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "<path>C:\\Users\\ralph\\develop\\MachadoAI\\data\\processed</path>\n<type>directory</type>\n<entries>\ncapitulos.txt\ndomCasmurro.markitdown.md\ndomCasmurro.txt\ndomCasmurroFicha.txt\nmachado.db\nparagraphs.json\nparagraphs.sample.json\n\n(7 entries)\n</entries>"
+              }
+            ],
+            "metadata": {
+              "preview": "capitulos.txt\ndomCasmurro.markitdown.md\ndomCasmurro.txt\ndomCasmurroFicha.txt\nmachado.db\nparagraphs.json\nparagraphs.sample.json",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "directory",
+                "path": "C:\\Users\\ralph\\develop\\MachadoAI\\data\\processed",
+                "entries": [
+                  "capitulos.txt",
+                  "domCasmurro.markitdown.md",
+                  "domCasmurro.txt",
+                  "domCasmurroFicha.txt",
+                  "machado.db",
+                  "paragraphs.json",
+                  "paragraphs.sample.json"
+                ],
+                "offset": 1,
+                "totalEntries": 7,
+                "truncated": false
+              }
+            }
+          },
+          "time": {
+            "created": 1798244527452,
+            "completed": 1798244527454
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "801bbf35a8cdf3f62d5ed681f41fbd991509a8f2",
+        "end": "801bbf35a8cdf3f62d5ed681f41fbd991509a8f2"
+      },
+      "finish": "tool-calls",
+      "cost": 0.0201045,
+      "tokens": {
+        "input": 12498,
+        "output": 64,
+        "reasoning": 117,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_2afb9eeea002luY2N4OAHx8QfL",
+      "time": {
+        "created": 1798244527850,
+        "completed": 1798244530704
+      },
+      "type": "assistant",
+      "agent": "plan",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "tool",
+          "id": "Vc3ztfVWA2peP0wq",
+          "name": "read",
+          "native": {
+            "google": {
+              "thoughtSignature": "EtoGCtcGAVjVB3uIChIYrabSQME95SB8Rd0KH3sctLkyUjqUTeLCvref51Pk9iVY4ySLLE18E4cG+GLIx22PoF/7Vo+XraBou02RQvo7bdWfvZ/ti4orox3/bfc/o52fUhAgYsbCAhUV89ite1MrDqJjnT0p97NUbhnNyKSlTIxGlegKOE946fSZWe1o6mPqZruG7gWna7Meeef2AJXufiokDYwJlzIwoUiWJAv1pfrPnhm2Fo5kGCLML1sczydCkaXBs2X1FBme9uhI0nO3dnjuBJdZb1R0GFFICh0WG/OLr3uBWvYc9aN9DCX88+1Yvea19UrDxR04HRN7TUCZkOXTBgcN42MyGPtfTD55INtjr7u9jCTKBLmJ37kV4TjB8Qv0YhgmFbmFIcx6Tbsdpm+8SK0J9eyK4qtSYMAC79HlpSgoctj63IAfQsCccM3iNeAS7uMu2GRHlXoGwVATey0Zzz8Wzjee4GijVOoWBKKGYggxGwfLHabRZZ94FNzXD+gY8e/Tqc+ur33bYMi33dgCkivRaEWa+2URsIRd075wZnI5bvD+SUgziud4vEetYQ5EwNGBKwknIIrkVVZ+vaGrzA6aWXbdZ7cwYfQPXPa2Gh+mVPcVpJ6k0FhPRdOUMnbr/K5juK/cpIZppY2BSoEM6F+qcrNbu6tZzdHSXXk6agLLgS2hnBErLVwvWJSDWYkn01NYtA8Am7g18TZcIjypwGlPrxYb0LXdjY42MydAJSYAJmcEr610OBLeErCB3QUabzbIOjfTzx5W5hoIhhXE/BqW00yESBPghJHs1njId7up4Q6/uZe9Pk6FA/Pk/kKe4a70NfbHe/asF5VLB46DXy6gRZbzQXRYqeharX1scgUWj1z1UYj4L10K5hreJHHLSfg22mpk6LA4ibeK/dJx92+l0mxFwwPFBm3ZyJ+vig+WrQJWTBg97XTxfqxdqFS8vLFpihTw6O/FEgk6QtqDsemk6C2QIEtK71GWK24HeICP75ZX7WDi+/bbuSMG4Muj80xz+JNyCuVUvEof3WFkmRQNYIp47rwn0HRG5bCXjjkzxBq6CWRy5FUPhFvoMRnJRMJfC2refm/8pauYmOLh/015XOFtVMqVxEqGxlOuF/VKJHmsyikbRoCV"
+            }
+          },
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\ralph\\develop\\MachadoAI\\data\\errata.json"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "<path>C:\\Users\\ralph\\develop\\MachadoAI\\data\\errata.json</path>\n<type>file</type>\n<content>\n1: [\n2:   {\n3:     \"id\": \"DC-029-p05\",\n4:     \"texto_original\": \"vencê-1as\",\n5:     \"correcao_sugerida\": \"vencê-las\"\n6:   },\n7:   {\n8:     \"id\": \"DC-030-p12\",\n9:     \"texto_original\": \"senti-me me cansado\",\n10:     \"correcao_sugerida\": \"senti-me cansado\"\n11:   },\n12:   {\n13:     \"id\": \"DC-009-p15\",\n14:     \"texto_original\": \"se possa acha obra\",\n15:     \"correcao_sugerida\": \"se possa achar obra\"\n16:   },\n17:   {\n18:     \"id\": \"DC-034-p07\",\n19:     \"texto_original\": \"as maneira da filha\",\n20:     \"correcao_sugerida\": \"as maneiras da filha\"\n21:   }\n22: ]\n\n(End of file - total 22 lines)\n</content>"
+              }
+            ],
+            "metadata": {
+              "preview": "[\n  {\n    \"id\": \"DC-029-p05\",\n    \"texto_original\": \"vencê-1as\",\n    \"correcao_sugerida\": \"vencê-las\"\n  },\n  {\n    \"id\": \"DC-030-p12\",\n    \"texto_original\": \"senti-me me cansado\",\n    \"correcao_sugerida\": \"senti-me cansado\"\n  },\n  {\n    \"id\": \"DC-009-p15\",\n    \"texto_original\": \"se possa acha obra\",\n    \"correcao_sugerida\": \"se possa achar obra\"\n  },\n  {\n    \"id\": \"DC-034-p07\",\n    \"texto_original\": \"as maneira da filha\",\n    \"correcao_sugerida\": \"as maneiras da filha\"",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\ralph\\develop\\MachadoAI\\data\\errata.json",
+                "text": "[\n  {\n    \"id\": \"DC-029-p05\",\n    \"texto_original\": \"vencê-1as\",\n    \"correcao_sugerida\": \"vencê-las\"\n  },\n  {\n    \"id\": \"DC-030-p12\",\n    \"texto_original\": \"senti-me me cansado\",\n    \"correcao_sugerida\": \"senti-me cansado\"\n  },\n  {\n    \"id\": \"DC-009-p15\",\n    \"texto_original\": \"se possa acha obra\",\n    \"correcao_sugerida\": \"se possa achar obra\"\n  },\n  {\n    \"id\": \"DC-034-p07\",\n    \"texto_original\": \"as maneira da filha\",\n    \"correcao_sugerida\": \"as maneiras da filha\"\n  }\n]",
+                "lineStart": 1,
+                "lineEnd": 22,
+                "totalLines": 22,
+                "truncated": false
+              }
+            }
+          },
+          "time": {
+            "created": 1798244530075,
+            "completed": 1798244530081
+          }
+        },
+        {
+          "type": "tool",
+          "id": "SN0trC3GjSsT0RYR",
+          "name": "read",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\capitulos.txt"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "<path>C:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\capitulos.txt</path>\n<type>file</type>\n<content>\n1: 1. DO TÍTULO\n2: 2. DO LIVRO\n3: 3. A DENÚNCIA\n4: 4. UM DEVER AMARÍSSIMO!\n5: 5. O AGREGADO\n6: 6. TIO COSME\n7: 7. D. GLÓRIA\n8: 8. É TEMPO\n9: 9. A ÓPERA\n10: 10. ACEITO A TEORIA\n11: 11. A PROMESSA\n12: 12. NA VARANDA\n13: 13. CAPITU\n14: 14. A INSCRIÇÃO\n15: 15. OUTRA VOZ REPENTINA\n16: 16. O ADMINISTRADOR INTERINO\n17: 17. OS VERMES\n18: 18. UM PLANO\n19: 19. SEM FALTA\n20: 20. MIL PADRE-NOSSOS E MIL AVE-MARIAS\n21: 21. PRIMA JUSTINA\n22: 22. SENSAÇÕES ALHEIAS\n23: 23. PRAZO DADO\n24: 24. DE MÃE E DE SERVO\n25: 25. NO PASSEIO PÚBLICO\n26: 26. AS LEIS SÃO BELAS\n27: 27. AO PORTÃO\n28: 28. NA RUA\n29: 29. O IMPERADOR\n30: 30. O SANTÍSSIMO\n31: 31. AS CURIOSIDADES DE CAPITU\n32: 32. OLHOS DE RESSACA\n33: 33. O PENTEADO\n34: 34. SOU HOMEM!\n35: 35. O PROTONOTÁRIO APOSTÓLICO\n36: 36. IDÉIA SEM PERNAS E IDÉIA SEM BRAÇOS\n37: 37. A ALMA É CHEIA DE MISTÉRIOS\n38: 38. QUE SUSTO, MEU DEUS!\n39: 39. A VOCAÇÃO\n40: 40. UMA ÉGUA\n41: 41. A AUDIÊNCIA SECRETA\n42: 42. CAPITU REFLETINDO\n43: 43. VOCÊ TEM MEDO?\n44: 44. O PRIMEIRO FILHO\n45: 45. ABANE A CABEÇA, LEITOR\n46: 46. AS PAZES\n47: 47. \"A SENHORA SAIU”\n48: 48. JURAMENTO DO POÇO\n49: 49. UMA VELA AOS SÁBADOS\n50: 50. UM MEIO-TERMO\n51: 51. ENTRE LUZ E FUSCO\n52: 52. O VELHO PÁDUA\n53: 53. A CAMINHO!\n54: 54. PANEGÍRICO DE SANTA MÔNICA\n55: 55. UM SONETO\n56: 56. UM SEMINARISTA\n57: 57. DE PREPARAÇÃO\n58: 58. O TRATADO\n59: 59. CONVIVAS DE BOA MEMÓRIA\n60: 60. QUERIDO OPÚSCULO\n61: 61. A VACA DE HOMERO\n62: 62. UMA PONTA DE IAGO\n63: 63. METADES DE UM SONHO\n64: 64. UMA IDÉIA E UM ESCRÚPULO\n65: 65. A DISSIMULAÇÃO\n66: 66. INTIMIDADE\n67: 67. UM PECADO\n68: 68. ADIEMOS A VIRTUDE\n69: 69. A MISSA\n70: 70. DEPOIS DA MISSA\n71: 71. VISITA DE ESCOBAR\n72: 72. UMA REFORMA DRAMÁTICA\n73: 73. O CONTRA-REGRA\n74: 74. A PRESILHA\n75: 75. O DESESPERO\n76: 76. EXPLICAÇÃO\n77: 77. PRAZER DAS DORES VELHAS\n78: 78. SEGREDO POR SEGREDO\n79: 79. VAMOS AO CAPÍTULO\n80: 80. VENHAMOS AO CAPÍTULO\n81: 81. UMA PALAVRA\n82: 82. O CANAPÉ\n83: 83. O RETRATO\n84: 84. CHAMADO\n85: 85. O DEFUNTO\n86: 86. AMAI, RAPAZES!\n87: 87. A SEGE\n88: 88. UM PRETEXTO HONESTO\n89: 89. A RECUSA\n90: 90. A POLÊMICA\n91: 91. ACHADO QUE CONSOLA\n92: 92. O DIABO NÃO É TÃO FEIO COMO SE PINTA\n93: 93. UM AMIGO POR UM DEFUNTO\n94: 94. IDÉIAS ARITMÉTICAS\n95: 95. O PAPA\n96: 96. UM SUBSTITUTO\n97: 97. A SAÍDA\n98: 98. CINCO ANOS\n99: 99. O FILHO É A CARA DO PAI\n100: 100. \"TU SERÁS FELIZ, BENTINHO”\n101: 101. NO CÉU\n102: 102. DE CASADA\n103: 103. A FELICIDADE TEM BOA ALMA\n104: 104. AS PIRÂMIDES\n105: 105. OS BRAÇOS\n106: 106. DEZ LIBRAS ESTERLINAS\n107: 107. CIÚMES DO MAR\n108: 108. UM FILHO\n109: 109. UM FILHO ÚNICO\n110: 110. RASGOS DA INFÂNCIA\n111: 111. CONTADO DEPRESSA\n112: 112. AS IMITAÇÕES DE EZEQUIEL\n113: 113. EMBARGOS DE TERCEIRO\n114: 114. EM QUE SE EXPLICA O EXPLICADO\n115: 115. DÚVIDAS SOBRE DÚVIDAS\n116: 116. FILHO DO HOMEM\n117: 117. AMIGOS PRÓXIMOS\n118: 118. A MÃO DE SANCHA\n119: 119. NÃO FAÇA ISSO, QUERIDA!\n120: 120. OS AUTOS\n121: 121. A CATÁSTROFE\n122: 122. O ENTERRO\n123: 123. OLHOS DE RESSACA\n124: 124. O DISCURSO\n125: 125. UMA COMPARAÇÃO\n126: 126. CISMANDO\n127: 127. O BARBEIRO\n128: 128. PUNHADO DE SUCESSOS\n129: 129. A D. SANCHA\n130: 130. UM DIA...\n131: 131. ANTERIOR AO ANTERIOR\n132: 132. O DEBUXO E O COLORIDO\n133: 133. UMA IDÉIA\n134: 134. O DIA DE SÁBADO\n135: 135. OTELO\n136: 136. A XÍCARA DE CAFÉ\n137: 137. SEGUNDO IMPULSO\n138: 138. CAPITU QUE ENTRA\n139: 139. A FOTOGRAFIA\n140: 140. VOLTA DA IGREJA\n141: 141. A SOLUÇÃO\n142: 142. UMA SANTA\n143: 143. O ÚLTIMO SUPERLATIVO\n144: 144. UMA PERGUNTA TARDIA\n145: 145. O REGRESSO\n146: 146. NÃO HOUVE LEPRA\n147: 147. A EXPOSIÇÃO RETROSPECTIVA\n148: 148. E BEM, E O RESTO?\n\n(End of file - total 148 lines)\n</content>"
+              }
+            ],
+            "metadata": {
+              "preview": "1. DO TÍTULO\n2. DO LIVRO\n3. A DENÚNCIA\n4. UM DEVER AMARÍSSIMO!\n5. O AGREGADO\n6. TIO COSME\n7. D. GLÓRIA\n8. É TEMPO\n9. A ÓPERA\n10. ACEITO A TEORIA\n11. A PROMESSA\n12. NA VARANDA\n13. CAPITU\n14. A INSCRIÇÃO\n15. OUTRA VOZ REPENTINA\n16. O ADMINISTRADOR INTERINO\n17. OS VERMES\n18. UM PLANO\n19. SEM FALTA\n20. MIL PADRE-NOSSOS E MIL AVE-MARIAS",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\capitulos.txt",
+                "text": "1. DO TÍTULO\n2. DO LIVRO\n3. A DENÚNCIA\n4. UM DEVER AMARÍSSIMO!\n5. O AGREGADO\n6. TIO COSME\n7. D. GLÓRIA\n8. É TEMPO\n9. A ÓPERA\n10. ACEITO A TEORIA\n11. A PROMESSA\n12. NA VARANDA\n13. CAPITU\n14. A INSCRIÇÃO\n15. OUTRA VOZ REPENTINA\n16. O ADMINISTRADOR INTERINO\n17. OS VERMES\n18. UM PLANO\n19. SEM FALTA\n20. MIL PADRE-NOSSOS E MIL AVE-MARIAS\n21. PRIMA JUSTINA\n22. SENSAÇÕES ALHEIAS\n23. PRAZO DADO\n24. DE MÃE E DE SERVO\n25. NO PASSEIO PÚBLICO\n26. AS LEIS SÃO BELAS\n27. AO PORTÃO\n28. NA RUA\n29. O IMPERADOR\n30. O SANTÍSSIMO\n31. AS CURIOSIDADES DE CAPITU\n32. OLHOS DE RESSACA\n33. O PENTEADO\n34. SOU HOMEM!\n35. O PROTONOTÁRIO APOSTÓLICO\n36. IDÉIA SEM PERNAS E IDÉIA SEM BRAÇOS\n37. A ALMA É CHEIA DE MISTÉRIOS\n38. QUE SUSTO, MEU DEUS!\n39. A VOCAÇÃO\n40. UMA ÉGUA\n41. A AUDIÊNCIA SECRETA\n42. CAPITU REFLETINDO\n43. VOCÊ TEM MEDO?\n44. O PRIMEIRO FILHO\n45. ABANE A CABEÇA, LEITOR\n46. AS PAZES\n47. \"A SENHORA SAIU”\n48. JURAMENTO DO POÇO\n49. UMA VELA AOS SÁBADOS\n50. UM MEIO-TERMO\n51. ENTRE LUZ E FUSCO\n52. O VELHO PÁDUA\n53. A CAMINHO!\n54. PANEGÍRICO DE SANTA MÔNICA\n55. UM SONETO\n56. UM SEMINARISTA\n57. DE PREPARAÇÃO\n58. O TRATADO\n59. CONVIVAS DE BOA MEMÓRIA\n60. QUERIDO OPÚSCULO\n61. A VACA DE HOMERO\n62. UMA PONTA DE IAGO\n63. METADES DE UM SONHO\n64. UMA IDÉIA E UM ESCRÚPULO\n65. A DISSIMULAÇÃO\n66. INTIMIDADE\n67. UM PECADO\n68. ADIEMOS A VIRTUDE\n69. A MISSA\n70. DEPOIS DA MISSA\n71. VISITA DE ESCOBAR\n72. UMA REFORMA DRAMÁTICA\n73. O CONTRA-REGRA\n74. A PRESILHA\n75. O DESESPERO\n76. EXPLICAÇÃO\n77. PRAZER DAS DORES VELHAS\n78. SEGREDO POR SEGREDO\n79. VAMOS AO CAPÍTULO\n80. VENHAMOS AO CAPÍTULO\n81. UMA PALAVRA\n82. O CANAPÉ\n83. O RETRATO\n84. CHAMADO\n85. O DEFUNTO\n86. AMAI, RAPAZES!\n87. A SEGE\n88. UM PRETEXTO HONESTO\n89. A RECUSA\n90. A POLÊMICA\n91. ACHADO QUE CONSOLA\n92. O DIABO NÃO É TÃO FEIO COMO SE PINTA\n93. UM AMIGO POR UM DEFUNTO\n94. IDÉIAS ARITMÉTICAS\n95. O PAPA\n96. UM SUBSTITUTO\n97. A SAÍDA\n98. CINCO ANOS\n99. O FILHO É A CARA DO PAI\n100. \"TU SERÁS FELIZ, BENTINHO”\n101. NO CÉU\n102. DE CASADA\n103. A FELICIDADE TEM BOA ALMA\n104. AS PIRÂMIDES\n105. OS BRAÇOS\n106. DEZ LIBRAS ESTERLINAS\n107. CIÚMES DO MAR\n108. UM FILHO\n109. UM FILHO ÚNICO\n110. RASGOS DA INFÂNCIA\n111. CONTADO DEPRESSA\n112. AS IMITAÇÕES DE EZEQUIEL\n113. EMBARGOS DE TERCEIRO\n114. EM QUE SE EXPLICA O EXPLICADO\n115. DÚVIDAS SOBRE DÚVIDAS\n116. FILHO DO HOMEM\n117. AMIGOS PRÓXIMOS\n118. A MÃO DE SANCHA\n119. NÃO FAÇA ISSO, QUERIDA!\n120. OS AUTOS\n121. A CATÁSTROFE\n122. O ENTERRO\n123. OLHOS DE RESSACA\n124. O DISCURSO\n125. UMA COMPARAÇÃO\n126. CISMANDO\n127. O BARBEIRO\n128. PUNHADO DE SUCESSOS\n129. A D. SANCHA\n130. UM DIA...\n131. ANTERIOR AO ANTERIOR\n132. O DEBUXO E O COLORIDO\n133. UMA IDÉIA\n134. O DIA DE SÁBADO\n135. OTELO\n136. A XÍCARA DE CAFÉ\n137. SEGUNDO IMPULSO\n138. CAPITU QUE ENTRA\n139. A FOTOGRAFIA\n140. VOLTA DA IGREJA\n141. A SOLUÇÃO\n142. UMA SANTA\n143. O ÚLTIMO SUPERLATIVO\n144. UMA PERGUNTA TARDIA\n145. O REGRESSO\n146. NÃO HOUVE LEPRA\n147. A EXPOSIÇÃO RETROSPECTIVA\n148. E BEM, E O RESTO?",
+                "lineStart": 1,
+                "lineEnd": 148,
+                "totalLines": 148,
+                "truncated": false
+              }
+            }
+          },
+          "time": {
+            "created": 1798244530140,
+            "completed": 1798244530146
+          }
+        },
+        {
+          "type": "tool",
+          "id": "W6NPwa3O2jQspjJ9",
+          "name": "glob",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "*"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "C:\\Users\\ralph\\develop\\MachadoAI\\test\\__pycache__\\test_chapters.cpython-312-pytest-9.2.0.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\test\\test_chapters.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\__pycache__\\textnorm.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\__pycache__\\search.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\__pycache__\\make_errata.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\__pycache__\\extract.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\textnorm.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\search.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\make_errata.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\inspect_pdf.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\extract.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\evaluate.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\db.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\compare_extraction.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\check_labels.py\nC:\\Users\\ralph\\develop\\MachadoAI\\requirements.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\README.md\nC:\\Users\\ralph\\develop\\MachadoAI\\eval\\questions.json\nC:\\Users\\ralph\\develop\\MachadoAI\\.gitignore\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\py.test.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pypdfium2.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\deactivate.bat\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\markitdown.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\markdownify.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\magika.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\idna.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\f2py.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\dumppdf.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pdf2txt.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\onnxruntime_test.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\numpy-config.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\normalizer.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pip.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pdfplumber.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pymupdf-config.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pip3.12.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pygmentize.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pip3.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pymupdf.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\activate\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\python.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\pyvenv.cfg\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pytest.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\Activate.ps1\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\activate.bat\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\cffi-gen-src.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pythonw.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\tabulate.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\__pycache__\\pdf2txt.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\__pycache__\\dumppdf.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\errata.json\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\raw\\domCasmurroFicha.pdf\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\raw\\domCasmurro.pdf\nC:\\Users\\ralph\\develop\\MachadoAI\\.pytest_cache\\CACHEDIR.TAG\nC:\\Users\\ralph\\develop\\MachadoAI\\.pytest_cache\\.gitignore\nC:\\Users\\ralph\\develop\\MachadoAI\\.pytest_cache\\README.md\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\paragraphs.sample.json\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\paragraphs.json\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\machado.db\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\domCasmurroFicha.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\domCasmurro.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\domCasmurro.markitdown.md\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\capitulos.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\beautifulsoup4-4.15.0.dist-info\\WHEEL\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\beautifulsoup4-4.15.0.dist-info\\RECORD\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\beautifulsoup4-4.15.0.dist-info\\METADATA\nC:\\Users\\ralph\\develop\\MachadoAI\\.pytest_cache\\v\\cache\\nodeids\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\beautifulsoup4-4.15.0.dist-info\\INSTALLER\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\__pycache__\\typing_extensions.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\__pycache__\\py.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\beautifulsoup4-4.15.0.dist-info\\licenses\\LICENSE\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\beautifulsoup4-4.15.0.dist-info\\licenses\\AUTHORS\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\_expired_attrs_2_0.pyi\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\_array_api_info.pyi\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\_expired_attrs_2_0.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\_distributor_init.pyi\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\_distributor_init.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\_array_api_info.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\version.pyi\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\version.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\_configtool.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\_configtool.pyi\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\dtypes.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pymupdf-2.2.dist-info\\WHEEL\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pymupdf-2.2.dist-info\\REQUESTED\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pymupdf-2.2.dist-info\\RECORD\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pymupdf-2.2.dist-info\\README.md\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pymupdf-2.2.dist-info\\METADATA\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\_yaml\\__pycache__\\__init__.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\_yaml\\__init__.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\__pycache__\\__init__.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\__pycache__\\__config__.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\__pycache__\\_pytesttester.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\__pycache__\\_globals.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\__pycache__\\_expired_attrs_2_0.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\__pycache__\\_distributor_init.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\__pycache__\\_configtool.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\__pycache__\\_array_api_info.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\__pycache__\\version.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\numpy\\__pycache__\\matlib.cpython-312.pyc\n\n(Results are truncated: showing first 100 results. Consider using a more specific path or pattern.)"
+              }
+            ],
+            "metadata": {
+              "count": 100,
+              "truncated": true
+            }
+          },
+          "time": {
+            "created": 1798244530212,
+            "completed": 1798244530374
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "801bbf35a8cdf3f62d5ed681f41fbd991509a8f2",
+        "end": "801bbf35a8cdf3f62d5ed681f41fbd991509a8f2"
+      },
+      "finish": "tool-calls",
+      "cost": 0.006333075,
+      "tokens": {
+        "input": 2430,
+        "output": 89,
+        "reasoning": 165,
+        "cache": {
+          "read": 10441,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_2afb9fa11002rKwxRMmOqIKUr4",
+      "time": {
+        "created": 1798244530705,
+        "completed": 1798244532994
+      },
+      "type": "assistant",
+      "agent": "plan",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "tool",
+          "id": "E0loOu0KM9LBsCmP",
+          "name": "read",
+          "native": {
+            "google": {
+              "thoughtSignature": "EsMDCsADAVjVB3snJXoouXdRZ3syUmVaSGniSLJThnE6tqPvPFcjvhsNFJToThZVDVqnG/dKBLVNUmDR+GOAN/jtjvYqJteG1r9MlBiANRbs/qonds01Qf+CkXM6Iz5HLq5Q0MsQ73hf7JIjCObYkm4IdFjeDcOZr6p/kNLYjnOrVTGbfXlKcQ+zS8OE1utvYHq+H3z1dKB1+uzs/JRr7puzONz84/CqYyiqrgW1pOOXDN/1VpFgZGKIZO+bYbjef7ZddKNQept9VqvF46NcEF7TaJ/jbRpRMRfXIihgEDzGuw1bXN9K0ADU9HMveeqr4RkRdTqqMhbr17l0af145fVBoZZM9t/Z0GNHav9o8C0D6ofMlZ08Uaa0Tw+7ibYDBaU8pZj5B4if/Z2cGZa8bzkYWV9VTx1taCmrOM1dkpCxKeRiVwLBxTTxsLy2hnK5MgMHwKKZRTi45uG4xhzs3xxFMXR3xO2ohS9+xhj5vXe8GtITYDSv/vTbtKNn4sLCdVASKn9H4mKg4TQvFq5aL7pgbSGgM+uunAGHBL5VNAsZc6OB1vtIl4ULCprsomh79CySgCUG+qC7ctuUXfwUR8aCKE43Ng=="
+            }
+          },
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\ralph\\develop\\MachadoAI\\src\\check_labels.py"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "<path>C:\\Users\\ralph\\develop\\MachadoAI\\src\\check_labels.py</path>\n<type>file</type>\n<content>\n1: \"\"\"Confere o gabarito de eval/questions.json contra o texto real do livro.\n2: \n3: Para cada pergunta com \"keywords\", mostra:\n4:   - cada capítulo do gabarito, com o título e se contém alguma palavra-chave (\"ok\" ou \"SUSPEITO\");\n5:   - capítulos que contêm as palavras-chave mas NÃO estão no gabarito (candidatos que faltam).\n6: Isso não prova que o gabarito está certo, mas pega números de capítulo errados.\n7: \n8: Uso:  python src/check_labels.py\n9: \"\"\"\n10: \n11: import json\n12: from collections import defaultdict\n13: from pathlib import Path\n14: \n15: from textnorm import normalize\n16: \n17: PARAGRAPHS = Path(\"data/processed/paragraphs.json\")\n18: QUESTIONS = Path(\"eval/questions.json\")\n19: \n20: \n21: def main():\n22:     paragraphs = json.loads(PARAGRAPHS.read_text(encoding=\"utf-8\"))\n23:     titles, texts = {}, defaultdict(str)\n24:     for p in paragraphs:\n25:         titles[p[\"chapter\"]] = p[\"chapter_title\"]\n26:         texts[p[\"chapter\"]] += \" \" + normalize(p[\"text\"])\n27:     texts = {c: f\"{normalize(titles[c] or '')} {t}\" for c, t in texts.items()}\n28: \n29:     suspects = 0\n30:     for q in json.loads(QUESTIONS.read_text(encoding=\"utf-8\")):\n31:         labeled = q.get(\"relevant_chapters\") or []\n32:         keywords = [normalize(k) for k in q.get(\"keywords\", [])]\n33:         print(f\"\\n{q['question']}\")\n34:         if not labeled:\n35:             print(\"   (sem gabarito)\")\n36:             continue\n37:         for ch in labeled:\n38:             if ch not in texts:\n39:                 print(f\"   cap. {ch}: NÃO EXISTE no livro extraído\")\n40:                 suspects += 1\n41:                 continue\n42:             hits = [k for k in keywords if k in texts[ch]]\n43:             status = \"ok\" if hits or not keywords else \"SUSPEITO\"\n44:             suspects += status == \"SUSPEITO\"\n45:             print(f\"   cap. {ch:3d} ({titles[ch]}): {status} {hits if hits else ''}\")\n46:         if keywords:\n47:             missing = [\n48:                 c\n49:                 for c, t in sorted(texts.items())\n50:                 if c not in labeled and any(k in t for k in keywords)\n51:             ]\n52:             if missing:\n53:                 shown = missing[:20]\n54:                 more = f\" (+{len(missing) - 20})\" if len(missing) > 20 else \"\"\n55:                 print(\n56:                     f\"   contêm a palavra-chave mas não estão no gabarito: {shown}{more}\"\n57:                 )\n58:     print(f\"\\nTotal de capítulos suspeitos: {suspects}\")\n59: \n60: \n61: if __name__ == \"__main__\":\n62:     main()\n\n(End of file - total 62 lines)\n</content>"
+              }
+            ],
+            "metadata": {
+              "preview": "\"\"\"Confere o gabarito de eval/questions.json contra o texto real do livro.\n\nPara cada pergunta com \"keywords\", mostra:\n  - cada capítulo do gabarito, com o título e se contém alguma palavra-chave (\"ok\" ou \"SUSPEITO\");\n  - capítulos que contêm as palavras-chave mas NÃO estão no gabarito (candidatos que faltam).\nIsso não prova que o gabarito está certo, mas pega números de capítulo errados.\n\nUso:  python src/check_labels.py\n\"\"\"\n\nimport json\nfrom collections import defaultdict\nfrom pathlib import Path\n\nfrom textnorm import normalize\n\nPARAGRAPHS = Path(\"data/processed/paragraphs.json\")\nQUESTIONS = Path(\"eval/questions.json\")\n\n",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\ralph\\develop\\MachadoAI\\src\\check_labels.py",
+                "text": "\"\"\"Confere o gabarito de eval/questions.json contra o texto real do livro.\n\nPara cada pergunta com \"keywords\", mostra:\n  - cada capítulo do gabarito, com o título e se contém alguma palavra-chave (\"ok\" ou \"SUSPEITO\");\n  - capítulos que contêm as palavras-chave mas NÃO estão no gabarito (candidatos que faltam).\nIsso não prova que o gabarito está certo, mas pega números de capítulo errados.\n\nUso:  python src/check_labels.py\n\"\"\"\n\nimport json\nfrom collections import defaultdict\nfrom pathlib import Path\n\nfrom textnorm import normalize\n\nPARAGRAPHS = Path(\"data/processed/paragraphs.json\")\nQUESTIONS = Path(\"eval/questions.json\")\n\n\ndef main():\n    paragraphs = json.loads(PARAGRAPHS.read_text(encoding=\"utf-8\"))\n    titles, texts = {}, defaultdict(str)\n    for p in paragraphs:\n        titles[p[\"chapter\"]] = p[\"chapter_title\"]\n        texts[p[\"chapter\"]] += \" \" + normalize(p[\"text\"])\n    texts = {c: f\"{normalize(titles[c] or '')} {t}\" for c, t in texts.items()}\n\n    suspects = 0\n    for q in json.loads(QUESTIONS.read_text(encoding=\"utf-8\")):\n        labeled = q.get(\"relevant_chapters\") or []\n        keywords = [normalize(k) for k in q.get(\"keywords\", [])]\n        print(f\"\\n{q['question']}\")\n        if not labeled:\n            print(\"   (sem gabarito)\")\n            continue\n        for ch in labeled:\n            if ch not in texts:\n                print(f\"   cap. {ch}: NÃO EXISTE no livro extraído\")\n                suspects += 1\n                continue\n            hits = [k for k in keywords if k in texts[ch]]\n            status = \"ok\" if hits or not keywords else \"SUSPEITO\"\n            suspects += status == \"SUSPEITO\"\n            print(f\"   cap. {ch:3d} ({titles[ch]}): {status} {hits if hits else ''}\")\n        if keywords:\n            missing = [\n                c\n                for c, t in sorted(texts.items())\n                if c not in labeled and any(k in t for k in keywords)\n            ]\n            if missing:\n                shown = missing[:20]\n                more = f\" (+{len(missing) - 20})\" if len(missing) > 20 else \"\"\n                print(\n                    f\"   contêm a palavra-chave mas não estão no gabarito: {shown}{more}\"\n                )\n    print(f\"\\nTotal de capítulos suspeitos: {suspects}\")\n\n\nif __name__ == \"__main__\":\n    main()",
+                "lineStart": 1,
+                "lineEnd": 62,
+                "totalLines": 62,
+                "truncated": false
+              }
+            }
+          },
+          "time": {
+            "created": 1798244532396,
+            "completed": 1798244532401
+          }
+        },
+        {
+          "type": "tool",
+          "id": "ThBW8MULqVjNyQDG",
+          "name": "read",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\ralph\\develop\\MachadoAI\\src\\evaluate.py"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "<path>C:\\Users\\ralph\\develop\\MachadoAI\\src\\evaluate.py</path>\n<type>file</type>\n<content>\n1: \"\"\"Compara as variantes de busca no nível do capítulo (Hit@5, Hit@10, MRR e Recall@10).\n2: \n3: Uso:  python src/evaluate.py              # tabela comparando todas as variantes\n4:       python src/evaluate.py --detail E   # mostra também, por pergunta, o que a variante E retornou\n5: Lê eval/questions.json:\n6:   [{\"question\": \"...\", \"relevant_chapters\": [32, 43], \"note\": \"opcional\"}, ...]\n7: Perguntas com \"relevant_chapters\" vazio são ignoradas.\n8: \"\"\"\n9: \n10: import json\n11: import sys\n12: from pathlib import Path\n13: \n14: from search import VARIANTS, VariantUnavailable, search\n15: \n16: QUESTIONS_PATH = Path(\"eval/questions.json\")\n17: K = 10\n18: \n19: \n20: def run_variant(questions, variant):\n21:     \"\"\"Devolve (ranks, recalls, linhas): rank do 1º capítulo relevante (ou None) por pergunta.\"\"\"\n22:     ranks, recalls, detail = [], [], []\n23:     for q in questions:\n24:         rows = search(q[\"question\"], limit=K, variant=variant)\n25:         relevant = set(q[\"relevant_chapters\"])\n26:         rank = next(\n27:             (i for i, r in enumerate(rows, 1) if r[\"chapter\"] in relevant), None\n28:         )\n29:         ranks.append(rank)\n30:         recalls.append(len({r[\"chapter\"] for r in rows} & relevant) / len(relevant))\n31:         detail.append([r[\"chapter\"] for r in rows])\n32:     return ranks, recalls, detail\n33: \n34: \n35: def metrics(ranks, recalls):\n36:     n = len(ranks)\n37:     return {\n38:         \"Hit@5\": sum(1 for r in ranks if r and r <= 5) / n,\n39:         \"Hit@10\": sum(1 for r in ranks if r) / n,\n40:         \"MRR\": sum(1 / r for r in ranks if r) / n,\n41:         \"Recall@10\": sum(recalls) / n,\n42:     }\n43: \n44: \n45: def main():\n46:     args = sys.argv[1:]\n47:     detail_variant = (\n48:         args[1].upper() if len(args) >= 2 and args[0] == \"--detail\" else None\n49:     )\n50: \n51:     items = json.loads(QUESTIONS_PATH.read_text(encoding=\"utf-8\"))\n52:     labeled = [q for q in items if q.get(\"relevant_chapters\")]\n53:     if not labeled:\n54:         print(\"Nenhuma pergunta com relevant_chapters preenchido.\")\n55:         return\n56: \n57:     results, details = {}, {}\n58:     for key in VARIANTS:\n59:         try:\n60:             ranks, recalls, det = run_variant(labeled, key)\n61:         except VariantUnavailable as e:\n62:             print(f\"(variante {key} ignorada: {e})\")\n63:             continue\n64:         results[key] = (ranks, metrics(ranks, recalls))\n65:         details[key] = det\n66: \n67:     keys = list(results)\n68:     print(\n69:         \"\\nPosição do 1º capítulo relevante por pergunta ('-' = não apareceu nos 10 primeiros):\"\n70:     )\n71:     print(\"  #  \" + \"  \".join(f\"{k:>2}\" for k in keys) + \"   pergunta\")\n72:     for i, q in enumerate(labeled):\n73:         cells = \"  \".join(f\"{(results[k][0][i] or '-')!s:>2}\" for k in keys)\n74:         print(f\"{i + 1:3d}  {cells}   {q['question'][:62]}\")\n75: \n76:     print(f\"\\n{'variante':38s} {'Hit@5':>6} {'Hit@10':>7} {'MRR':>6} {'Recall@10':>10}\")\n77:     for k in keys:\n78:         m = results[k][1]\n79:         print(\n80:             f\"{k + ' ' + VARIANTS[k]['label']:38s} {m['Hit@5']:6.2f} {m['Hit@10']:7.2f} \"\n81:             f\"{m['MRR']:6.2f} {m['Recall@10']:10.2f}\"\n82:         )\n83:     print(\n84:         f\"\\n({len(labeled)} perguntas avaliadas, {len(items) - len(labeled)} sem gabarito)\"\n85:     )\n86: \n87:     if detail_variant in details:\n88:         print(\n89:             f\"\\nDetalhe da variante {detail_variant} (capítulos retornados, em ordem):\"\n90:         )\n91:         for q, chapters in zip(labeled, details[detail_variant]):\n92:             print(f\"  {q['question'][:60]:60s} → {chapters}\")\n93: \n94: \n95: if __name__ == \"__main__\":\n96:     main()\n\n(End of file - total 96 lines)\n</content>"
+              }
+            ],
+            "metadata": {
+              "preview": "\"\"\"Compara as variantes de busca no nível do capítulo (Hit@5, Hit@10, MRR e Recall@10).\n\nUso:  python src/evaluate.py              # tabela comparando todas as variantes\n      python src/evaluate.py --detail E   # mostra também, por pergunta, o que a variante E retornou\nLê eval/questions.json:\n  [{\"question\": \"...\", \"relevant_chapters\": [32, 43], \"note\": \"opcional\"}, ...]\nPerguntas com \"relevant_chapters\" vazio são ignoradas.\n\"\"\"\n\nimport json\nimport sys\nfrom pathlib import Path\n\nfrom search import VARIANTS, VariantUnavailable, search\n\nQUESTIONS_PATH = Path(\"eval/questions.json\")\nK = 10\n\n\ndef run_variant(questions, variant):",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\ralph\\develop\\MachadoAI\\src\\evaluate.py",
+                "text": "\"\"\"Compara as variantes de busca no nível do capítulo (Hit@5, Hit@10, MRR e Recall@10).\n\nUso:  python src/evaluate.py              # tabela comparando todas as variantes\n      python src/evaluate.py --detail E   # mostra também, por pergunta, o que a variante E retornou\nLê eval/questions.json:\n  [{\"question\": \"...\", \"relevant_chapters\": [32, 43], \"note\": \"opcional\"}, ...]\nPerguntas com \"relevant_chapters\" vazio são ignoradas.\n\"\"\"\n\nimport json\nimport sys\nfrom pathlib import Path\n\nfrom search import VARIANTS, VariantUnavailable, search\n\nQUESTIONS_PATH = Path(\"eval/questions.json\")\nK = 10\n\n\ndef run_variant(questions, variant):\n    \"\"\"Devolve (ranks, recalls, linhas): rank do 1º capítulo relevante (ou None) por pergunta.\"\"\"\n    ranks, recalls, detail = [], [], []\n    for q in questions:\n        rows = search(q[\"question\"], limit=K, variant=variant)\n        relevant = set(q[\"relevant_chapters\"])\n        rank = next(\n            (i for i, r in enumerate(rows, 1) if r[\"chapter\"] in relevant), None\n        )\n        ranks.append(rank)\n        recalls.append(len({r[\"chapter\"] for r in rows} & relevant) / len(relevant))\n        detail.append([r[\"chapter\"] for r in rows])\n    return ranks, recalls, detail\n\n\ndef metrics(ranks, recalls):\n    n = len(ranks)\n    return {\n        \"Hit@5\": sum(1 for r in ranks if r and r <= 5) / n,\n        \"Hit@10\": sum(1 for r in ranks if r) / n,\n        \"MRR\": sum(1 / r for r in ranks if r) / n,\n        \"Recall@10\": sum(recalls) / n,\n    }\n\n\ndef main():\n    args = sys.argv[1:]\n    detail_variant = (\n        args[1].upper() if len(args) >= 2 and args[0] == \"--detail\" else None\n    )\n\n    items = json.loads(QUESTIONS_PATH.read_text(encoding=\"utf-8\"))\n    labeled = [q for q in items if q.get(\"relevant_chapters\")]\n    if not labeled:\n        print(\"Nenhuma pergunta com relevant_chapters preenchido.\")\n        return\n\n    results, details = {}, {}\n    for key in VARIANTS:\n        try:\n            ranks, recalls, det = run_variant(labeled, key)\n        except VariantUnavailable as e:\n            print(f\"(variante {key} ignorada: {e})\")\n            continue\n        results[key] = (ranks, metrics(ranks, recalls))\n        details[key] = det\n\n    keys = list(results)\n    print(\n        \"\\nPosição do 1º capítulo relevante por pergunta ('-' = não apareceu nos 10 primeiros):\"\n    )\n    print(\"  #  \" + \"  \".join(f\"{k:>2}\" for k in keys) + \"   pergunta\")\n    for i, q in enumerate(labeled):\n        cells = \"  \".join(f\"{(results[k][0][i] or '-')!s:>2}\" for k in keys)\n        print(f\"{i + 1:3d}  {cells}   {q['question'][:62]}\")\n\n    print(f\"\\n{'variante':38s} {'Hit@5':>6} {'Hit@10':>7} {'MRR':>6} {'Recall@10':>10}\")\n    for k in keys:\n        m = results[k][1]\n        print(\n            f\"{k + ' ' + VARIANTS[k]['label']:38s} {m['Hit@5']:6.2f} {m['Hit@10']:7.2f} \"\n            f\"{m['MRR']:6.2f} {m['Recall@10']:10.2f}\"\n        )\n    print(\n        f\"\\n({len(labeled)} perguntas avaliadas, {len(items) - len(labeled)} sem gabarito)\"\n    )\n\n    if detail_variant in details:\n        print(\n            f\"\\nDetalhe da variante {detail_variant} (capítulos retornados, em ordem):\"\n        )\n        for q, chapters in zip(labeled, details[detail_variant]):\n            print(f\"  {q['question'][:60]:60s} → {chapters}\")\n\n\nif __name__ == \"__main__\":\n    main()",
+                "lineStart": 1,
+                "lineEnd": 96,
+                "totalLines": 96,
+                "truncated": false
+              }
+            }
+          },
+          "time": {
+            "created": 1798244532532,
+            "completed": 1798244532537
+          }
+        },
+        {
+          "type": "tool",
+          "id": "DnMemRNfTj8YaF8K",
+          "name": "read",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\ralph\\develop\\MachadoAI\\README.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "<path>C:\\Users\\ralph\\develop\\MachadoAI\\README.md</path>\n<type>file</type>\n<content>\n1: # MachadoAI\n\n(End of file - total 1 lines)\n</content>"
+              }
+            ],
+            "metadata": {
+              "preview": "# MachadoAI",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\ralph\\develop\\MachadoAI\\README.md",
+                "text": "# MachadoAI",
+                "lineStart": 1,
+                "lineEnd": 1,
+                "totalLines": 1,
+                "truncated": false
+              }
+            }
+          },
+          "time": {
+            "created": 1798244532602,
+            "completed": 1798244532606
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "801bbf35a8cdf3f62d5ed681f41fbd991509a8f2",
+        "end": "801bbf35a8cdf3f62d5ed681f41fbd991509a8f2"
+      },
+      "finish": "tool-calls",
+      "cost": 0.010503675,
+      "tokens": {
+        "input": 5524,
+        "output": 102,
+        "reasoning": 65,
+        "cache": {
+          "read": 12869,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_2afba0304002pnhRZWrgsEjzJZ",
+      "time": {
+        "created": 1798244532996,
+        "completed": 1798244537116
+      },
+      "type": "assistant",
+      "agent": "plan",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "tool",
+          "id": "UkMJrEhwzxfBpfr7",
+          "name": "bash",
+          "native": {
+            "google": {
+              "thoughtSignature": "EswECskEAVjVB3t46vWx4tf3b98ZqT3SwY2qpBRS5q4IoECPM7iDRC6IUKDjLZJnXnKQRAqNdngzGpCKEZYegU5FK2UKLEk1LlgiePht9Zs9Bk2KVRxyf2KCoJi6hXNcG9ZjYvK6tUiqYePO8p+hQaTA00/r9ZB2DB5zZ8Yfa4YDh/Lojx0rfeYdrTRJ3QLh6UTxm6eGS1Wp4PfG6lKUUrUfGkMHkV2lSEC7AgffRR00v23zPYq8CA1NIzVWbUzejwni4ryC4cEThWYeciLjOHXBEHsKT1tgKnLrLUxXHaE5omRhVZoG3nCtUcwyqZnMJ28R8kRbyoogmI25dkWuQoVq78i5bO7YD33BveHR+N/Ct8ZUiTXLKbgKeU2pPYBBBKxknPn+4NE3KUvFYwzRR9UH7VZ0251+R72/g0vJ9/IwB1Mfvt4BqMPUuZwt58mEOrQjcnyfN7p1KNziBZJK8bNhSNsPoqIJUxa5yXq5W1hBf7qztbJrElIFxnXaRt9D29ZdW3aZ0dHwNNa41xvqf8pogajc27O5poXXZQXAEWPE5qc9cdE4Zdrj8g1CzkzMiP2dCd3c6181bNqG84N8nxTmJ0MCEF3SnQKXnxCTWrkuONGKPrfRJGeaiu498aNr6rfYk6igBJt7yce4/j4mgDUJdSOiisAH4E+02gs9udRRBJMUs2NJFK636Q70hV53xzFrMF78cV50mqrSXC/srdUBqh+W/93nI4Pg8AWDBc+zhBCKZCS0glxyhFsBGG6yQb55dwJa8kJsu7OnkoXp"
+            }
+          },
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "& \".venv\\Scripts\\python.exe\" \"src\\check_labels.py\""
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "\r\nOnde aparece a express�o olhos de ressaca?\r\n   cap.  32 (OLHOS DE RESSACA): ok ['ressaca']\r\n   cap.  43 (VOC� TEM MEDO?): ok ['ressaca']\r\n   cap. 132 (O DEBUXO E O COLORIDO): ok ['ressaca']\r\n   cap. 148 (E BEM, E O RESTO?): ok ['ressaca']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [33, 50, 118, 123]\r\n\r\nDe onde vem o apelido Dom Casmurro?\r\n   cap.   1 (DO T�TULO): ok ['casmurro']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [56, 145]\r\n\r\nQuem � Jos� Dias e qual � o papel dele na casa e na vida de Bentinho?\r\n   cap.   3 (A DEN�NCIA): ok ['jose dias']\r\n   cap.   4 (UM DEVER AMAR�SSIMO!): ok ['jose dias']\r\n   cap.   5 (O AGREGADO): ok ['jose dias']\r\n   cap.  24 (DE M�E E DE SERVO): ok ['jose dias']\r\n   cap.  61 (A VACA DE HOMERO): ok ['jose dias']\r\n   cap. 143 (O �LTIMO SUPERLATIVO): ok ['jose dias']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [6, 10, 12, 15, 16, 18, 20, 21, 22, 23, 25, 26, 27, 28, 30, 31, 32, 34, 35, 39] (+35)\r\n\r\nComo era Tio Cosme e qual era a rela��o dele com Bentinho e com a fam�lia?\r\n   cap.   3 (A DEN�NCIA): ok ['cosme']\r\n   cap.   6 (TIO COSME): ok ['cosme']\r\n   cap.  35 (O PROTONOT�RIO APOST�LICO): ok ['cosme']\r\n   cap.  98 (CINCO ANOS): ok ['cosme']\r\n   cap. 108 (UM FILHO): ok ['cosme']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [5, 11, 18, 21, 25, 26, 31, 39, 53, 61, 63, 65, 66, 67, 71, 74, 80, 93, 99, 104] (+3)\r\n\r\nComo D. Gl�ria � retratada e por que ela insiste tanto em colocar Bentinho no semin�rio?\r\n   cap.   3 (A DEN�NCIA): ok ['seminario', 'promessa']\r\n   cap.   7 (D. GL�RIA): SUSPEITO \r\n   cap.  11 (A PROMESSA): ok ['seminario', 'promessa']\r\n   cap.  41 (A AUDI�NCIA SECRETA): ok ['seminario', 'promessa']\r\n   cap.  80 (VENHAMOS AO CAP�TULO): ok ['seminario', 'promessa']\r\n   cap. 142 (UMA SANTA): SUSPEITO \r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [13, 18, 20, 21, 25, 26, 27, 31, 34, 35, 37, 39, 42, 44, 47, 48, 50, 51, 53, 54] (+28)\r\n\r\nQuem � Escobar e como come�a a amizade dele com Bentinho no semin�rio?\r\n   cap.  56 (UM SEMINARISTA): ok ['escobar']\r\n   cap.  71 (VISITA DE ESCOBAR): ok ['escobar']\r\n   cap.  78 (SEGREDO POR SEGREDO): ok ['escobar']\r\n   cap.  93 (UM AMIGO POR UM DEFUNTO): ok ['escobar']\r\n   cap.  94 (ID�IAS ARITM�TICAS): ok ['escobar']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [60, 65, 79, 95, 96, 98, 100, 104, 105, 106, 107, 108, 110, 112, 113, 115, 116, 117, 118, 120] (+11)\r\n\r\nComo morre Escobar e qual � o clima no enterro?\r\n   cap. 121 (A CAT�STROFE): ok ['escobar']\r\n   cap. 122 (O ENTERRO): ok ['escobar', 'enterro']\r\n   cap. 123 (OLHOS DE RESSACA): ok ['defunto']\r\n   cap. 124 (O DISCURSO): ok ['enterro', 'defunto']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [56, 60, 65, 67, 71, 78, 79, 84, 85, 86, 87, 88, 89, 90, 92, 93, 94, 95, 96, 98] (+26)\r\n\r\nO que acontece no vel�rio de Escobar quando Capitu olha para o caix�o?\r\n   cap. 123 (OLHOS DE RESSACA): ok ['cadaver', 'defunto']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [67, 84, 85, 86, 90, 93, 99, 117, 121, 124, 125, 131, 138, 145]\r\n\r\nComo surge e como se desenvolve o ci�me de Bentinho ao longo do romance?\r\n   cap.  62 (UMA PONTA DE IAGO): ok ['ciume']\r\n   cap.  73 (O CONTRA-REGRA): ok ['ciume']\r\n   cap. 106 (DEZ LIBRAS ESTERLINAS): ok ['ciume']\r\n   cap. 107 (CI�MES DO MAR): ok ['ciume']\r\n   cap. 113 (EMBARGOS DE TERCEIRO): ok ['ciume']\r\n   cap. 135 (OTELO): ok ['ciume']\r\n   cap. 138 (CAPITU QUE ENTRA): ok ['ciume']\r\n   cap. 140 (VOLTA DA IGREJA): ok ['ciume']\r\n   cap. 148 (E BEM, E O RESTO?): ok ['ciume']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [22, 72, 115]\r\n\r\nDe que maneira a dissimula��o aparece na hist�ria, tanto em Capitu quanto nos outros personagens?\r\n   cap.  25 (NO PASSEIO P�BLICO): ok ['dissimul']\r\n   cap.  34 (SOU HOMEM!): ok ['dissimul']\r\n   cap.  38 (QUE SUSTO, MEU DEUS!): SUSPEITO \r\n   cap.  65 (A DISSIMULA��O): ok ['dissimul']\r\n   cap.  83 (O RETRATO): SUSPEITO \r\n   cap. 126 (CISMANDO): ok ['dissimul']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [32, 36, 42, 44, 76, 90, 128, 132, 148]\r\n\r\nPor que os olhos de Capitu s�o comparados a 'olhos de cigana obl�qua e dissimulada' e a 'olhos de ressaca'?\r\n   cap.  25 (NO PASSEIO P�BLICO): ok ['cigana']\r\n   cap.  32 (OLHOS DE RESSACA): ok ['ressaca', 'cigana']\r\n   cap.  43 (VOC� TEM MEDO?): ok ['ressaca']\r\n   cap. 123 (OLHOS DE RESSACA): ok ['ressaca']\r\n   cap. 132 (O DEBUXO E O COLORIDO): ok ['ressaca']\r\n   cap. 148 (E BEM, E O RESTO?): ok ['ressaca', 'cigana']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [33, 50, 118]\r\n\r\nComo Bentinho e Capitu se declaram e selam o namoro ainda adolescentes no quintal?\r\n   cap.  13 (CAPITU): ok ['quintal', 'muro']\r\n   cap.  14 (A INSCRI��O): ok ['muro']\r\n   cap.  15 (OUTRA VOZ REPENTINA): ok ['quintal', 'muro']\r\n   cap.  33 (O PENTEADO): SUSPEITO \r\n   cap.  37 (A ALMA � CHEIA DE MIST�RIOS): SUSPEITO \r\n   cap.  51 (ENTRE LUZ E FUSCO): ok ['quintal']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [1, 12, 16, 30, 32, 34, 39, 43, 44, 56, 65, 82, 95, 117, 138, 144]\r\n\r\nO que � o juramento do po�o e o que ele representa para Bentinho e Capitu?\r\n   cap.  48 (JURAMENTO DO PO�O): ok ['poco']\r\n   cap.  51 (ENTRE LUZ E FUSCO): SUSPEITO \r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [2, 13, 16, 43, 115, 144]\r\n\r\nComo Bentinho tenta escapar do semin�rio e qual � a ideia do 'substituto'?\r\n   cap.  18 (UM PLANO): ok ['seminario']\r\n   cap.  25 (NO PASSEIO P�BLICO): ok ['seminario']\r\n   cap.  26 (AS LEIS S�O BELAS): ok ['seminario']\r\n   cap.  50 (UM MEIO-TERMO): ok ['seminario']\r\n   cap.  95 (O PAPA): ok ['seminario']\r\n   cap.  96 (UM SUBSTITUTO): ok ['seminario', 'substitu']\r\n   cap.  97 (A SA�DA): ok ['seminario']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [3, 11, 13, 16, 20, 21, 27, 30, 31, 34, 35, 37, 39, 41, 42, 44, 47, 48, 51, 53] (+27)\r\n\r\nQual � a teoria de que 'a vida � uma �pera' apresentada pelo velho tenor Marcolini?\r\n   cap.   8 (� TEMPO): ok ['opera', 'tenor']\r\n   cap.   9 (A �PERA): ok ['marcolini', 'opera', 'tenor']\r\n   cap.  10 (ACEITO A TEORIA): ok ['marcolini', 'tenor']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [94, 101, 113]\r\n\r\nPor que Bentinho constr�i no Engenho Novo uma casa igual � da Rua de Mata-cavalos?\r\n   cap.   2 (DO LIVRO): ok ['engenho novo', 'mata cavalos']\r\n   cap.  64 (UMA ID�IA E UM ESCR�PULO): ok ['engenho novo', 'mata cavalos']\r\n   cap. 144 (UMA PERGUNTA TARDIA): ok ['engenho novo', 'mata cavalos']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [1, 3, 7, 40, 44, 67, 68, 84, 87, 91, 92, 93, 102, 104, 110, 114, 116, 117, 130, 148]\r\n\r\nQual � o epis�dio do 'tratado' no semin�rio depois que Bentinho v� uma mulher cair na rua?\r\n   cap.  58 (O TRATADO): ok ['tratado']\r\n\r\nComo nasce Ezequiel e por que a semelhan�a dele com Escobar abala tanto Bentinho?\r\n   cap. 108 (UM FILHO): ok ['ezequiel']\r\n   cap. 109 (UM FILHO �NICO): ok ['ezequiel']\r\n   cap. 131 (ANTERIOR AO ANTERIOR): ok ['ezequiel']\r\n   cap. 132 (O DEBUXO E O COLORIDO): ok ['ezequiel']\r\n   cap. 139 (A FOTOGRAFIA): ok ['ezequiel']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [56, 110, 111, 112, 115, 116, 117, 136, 137, 138, 140, 141, 143, 145, 146]\r\n\r\nO que acontece na cena em que Bentinho vai ao teatro assistir a Otelo e volta para casa com veneno?\r\n   cap. 134 (O DIA DE S�BADO): SUSPEITO \r\n   cap. 135 (OTELO): ok ['otelo', 'veneno']\r\n   cap. 136 (A X�CARA DE CAF�): ok ['veneno']\r\n   cap. 137 (SEGUNDO IMPULSO): SUSPEITO \r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [72, 111]\r\n\r\nComo termina a hist�ria de Ezequiel e qual � a conclus�o de Bentinho no �ltimo cap�tulo?\r\n   cap. 141 (A SOLU��O): ok ['ezequiel']\r\n   cap. 145 (O REGRESSO): ok ['ezequiel']\r\n   cap. 146 (N�O HOUVE LEPRA): ok ['ezequiel']\r\n   cap. 148 (E BEM, E O RESTO?): SUSPEITO \r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [56, 108, 109, 110, 111, 112, 115, 116, 117, 131, 132, 136, 137, 138, 139, 140, 143]\r\n\r\nTotal de cap�tulos suspeitos: 10\r\n"
+              }
+            ],
+            "metadata": {
+              "output": "\r\nOnde aparece a express�o olhos de ressaca?\r\n   cap.  32 (OLHOS DE RESSACA): ok ['ressaca']\r\n   cap.  43 (VOC� TEM MEDO?): ok ['ressaca']\r\n   cap. 132 (O DEBUXO E O COLORIDO): ok ['ressaca']\r\n   cap. 148 (E BEM, E O RESTO?): ok ['ressaca']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [33, 50, 118, 123]\r\n\r\nDe onde vem o apelido Dom Casmurro?\r\n   cap.   1 (DO T�TULO): ok ['casmurro']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [56, 145]\r\n\r\nQuem � Jos� Dias e qual � o papel dele na casa e na vida de Bentinho?\r\n   cap.   3 (A DEN�NCIA): ok ['jose dias']\r\n   cap.   4 (UM DEVER AMAR�SSIMO!): ok ['jose dias']\r\n   cap.   5 (O AGREGADO): ok ['jose dias']\r\n   cap.  24 (DE M�E E DE SERVO): ok ['jose dias']\r\n   cap.  61 (A VACA DE HOMERO): ok ['jose dias']\r\n   cap. 143 (O �LTIMO SUPERLATIVO): ok ['jose dias']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [6, 10, 12, 15, 16, 18, 20, 21, 22, 23, 25, 26, 27, 28, 30, 31, 32, 34, 35, 39] (+35)\r\n\r\nComo era Tio Cosme e qual era a rela��o dele com Bentinho e com a fam�lia?\r\n   cap.   3 (A DEN�NCIA): ok ['cosme']\r\n   cap.   6 (TIO COSME): ok ['cosme']\r\n   cap.  35 (O PROTONOT�RIO APOST�LICO): ok ['cosme']\r\n   cap.  98 (CINCO ANOS): ok ['cosme']\r\n   cap. 108 (UM FILHO): ok ['cosme']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [5, 11, 18, 21, 25, 26, 31, 39, 53, 61, 63, 65, 66, 67, 71, 74, 80, 93, 99, 104] (+3)\r\n\r\nComo D. Gl�ria � retratada e por que ela insiste tanto em colocar Bentinho no semin�rio?\r\n   cap.   3 (A DEN�NCIA): ok ['seminario', 'promessa']\r\n   cap.   7 (D. GL�RIA): SUSPEITO \r\n   cap.  11 (A PROMESSA): ok ['seminario', 'promessa']\r\n   cap.  41 (A AUDI�NCIA SECRETA): ok ['seminario', 'promessa']\r\n   cap.  80 (VENHAMOS AO CAP�TULO): ok ['seminario', 'promessa']\r\n   cap. 142 (UMA SANTA): SUSPEITO \r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [13, 18, 20, 21, 25, 26, 27, 31, 34, 35, 37, 39, 42, 44, 47, 48, 50, 51, 53, 54] (+28)\r\n\r\nQuem � Escobar e como come�a a amizade dele com Bentinho no semin�rio?\r\n   cap.  56 (UM SEMINARISTA): ok ['escobar']\r\n   cap.  71 (VISITA DE ESCOBAR): ok ['escobar']\r\n   cap.  78 (SEGREDO POR SEGREDO): ok ['escobar']\r\n   cap.  93 (UM AMIGO POR UM DEFUNTO): ok ['escobar']\r\n   cap.  94 (ID�IAS ARITM�TICAS): ok ['escobar']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [60, 65, 79, 95, 96, 98, 100, 104, 105, 106, 107, 108, 110, 112, 113, 115, 116, 117, 118, 120] (+11)\r\n\r\nComo morre Escobar e qual � o clima no enterro?\r\n   cap. 121 (A CAT�STROFE): ok ['escobar']\r\n   cap. 122 (O ENTERRO): ok ['escobar', 'enterro']\r\n   cap. 123 (OLHOS DE RESSACA): ok ['defunto']\r\n   cap. 124 (O DISCURSO): ok ['enterro', 'defunto']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [56, 60, 65, 67, 71, 78, 79, 84, 85, 86, 87, 88, 89, 90, 92, 93, 94, 95, 96, 98] (+26)\r\n\r\nO que acontece no vel�rio de Escobar quando Capitu olha para o caix�o?\r\n   cap. 123 (OLHOS DE RESSACA): ok ['cadaver', 'defunto']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [67, 84, 85, 86, 90, 93, 99, 117, 121, 124, 125, 131, 138, 145]\r\n\r\nComo surge e como se desenvolve o ci�me de Bentinho ao longo do romance?\r\n   cap.  62 (UMA PONTA DE IAGO): ok ['ciume']\r\n   cap.  73 (O CONTRA-REGRA): ok ['ciume']\r\n   cap. 106 (DEZ LIBRAS ESTERLINAS): ok ['ciume']\r\n   cap. 107 (CI�MES DO MAR): ok ['ciume']\r\n   cap. 113 (EMBARGOS DE TERCEIRO): ok ['ciume']\r\n   cap. 135 (OTELO): ok ['ciume']\r\n   cap. 138 (CAPITU QUE ENTRA): ok ['ciume']\r\n   cap. 140 (VOLTA DA IGREJA): ok ['ciume']\r\n   cap. 148 (E BEM, E O RESTO?): ok ['ciume']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [22, 72, 115]\r\n\r\nDe que maneira a dissimula��o aparece na hist�ria, tanto em Capitu quanto nos outros personagens?\r\n   cap.  25 (NO PASSEIO P�BLICO): ok ['dissimul']\r\n   cap.  34 (SOU HOMEM!): ok ['dissimul']\r\n   cap.  38 (QUE SUSTO, MEU DEUS!): SUSPEITO \r\n   cap.  65 (A DISSIMULA��O): ok ['dissimul']\r\n   cap.  83 (O RETRATO): SUSPEITO \r\n   cap. 126 (CISMANDO): ok ['dissimul']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [32, 36, 42, 44, 76, 90, 128, 132, 148]\r\n\r\nPor que os olhos de Capitu s�o comparados a 'olhos de cigana obl�qua e dissimulada' e a 'olhos de ressaca'?\r\n   cap.  25 (NO PASSEIO P�BLICO): ok ['cigana']\r\n   cap.  32 (OLHOS DE RESSACA): ok ['ressaca', 'cigana']\r\n   cap.  43 (VOC� TEM MEDO?): ok ['ressaca']\r\n   cap. 123 (OLHOS DE RESSACA): ok ['ressaca']\r\n   cap. 132 (O DEBUXO E O COLORIDO): ok ['ressaca']\r\n   cap. 148 (E BEM, E O RESTO?): ok ['ressaca', 'cigana']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [33, 50, 118]\r\n\r\nComo Bentinho e Capitu se declaram e selam o namoro ainda adolescentes no quintal?\r\n   cap.  13 (CAPITU): ok ['quintal', 'muro']\r\n   cap.  14 (A INSCRI��O): ok ['muro']\r\n   cap.  15 (OUTRA VOZ REPENTINA): ok ['quintal', 'muro']\r\n   cap.  33 (O PENTEADO): SUSPEITO \r\n   cap.  37 (A ALMA � CHEIA DE MIST�RIOS): SUSPEITO \r\n   cap.  51 (ENTRE LUZ E FUSCO): ok ['quintal']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [1, 12, 16, 30, 32, 34, 39, 43, 44, 56, 65, 82, 95, 117, 138, 144]\r\n\r\nO que � o juramento do po�o e o que ele representa para Bentinho e Capitu?\r\n   cap.  48 (JURAMENTO DO PO�O): ok ['poco']\r\n   cap.  51 (ENTRE LUZ E FUSCO): SUSPEITO \r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [2, 13, 16, 43, 115, 144]\r\n\r\nComo Bentinho tenta escapar do semin�rio e qual � a ideia do 'substituto'?\r\n   cap.  18 (UM PLANO): ok ['seminario']\r\n   cap.  25 (NO PASSEIO P�BLICO): ok ['seminario']\r\n   cap.  26 (AS LEIS S�O BELAS): ok ['seminario']\r\n   cap.  50 (UM MEIO-TERMO): ok ['seminario']\r\n   cap.  95 (O PAPA): ok ['seminario']\r\n   cap.  96 (UM SUBSTITUTO): ok ['seminario', 'substitu']\r\n   cap.  97 (A SA�DA): ok ['seminario']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [3, 11, 13, 16, 20, 21, 27, 30, 31, 34, 35, 37, 39, 41, 42, 44, 47, 48, 51, 53] (+27)\r\n\r\nQual � a teoria de que 'a vida � uma �pera' apresentada pelo velho tenor Marcolini?\r\n   cap.   8 (� TEMPO): ok ['opera', 'tenor']\r\n   cap.   9 (A �PERA): ok ['marcolini', 'opera', 'tenor']\r\n   cap.  10 (ACEITO A TEORIA): ok ['marcolini', 'tenor']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [94, 101, 113]\r\n\r\nPor que Bentinho constr�i no Engenho Novo uma casa igual � da Rua de Mata-cavalos?\r\n   cap.   2 (DO LIVRO): ok ['engenho novo', 'mata cavalos']\r\n   cap.  64 (UMA ID�IA E UM ESCR�PULO): ok ['engenho novo', 'mata cavalos']\r\n   cap. 144 (UMA PERGUNTA TARDIA): ok ['engenho novo', 'mata cavalos']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [1, 3, 7, 40, 44, 67, 68, 84, 87, 91, 92, 93, 102, 104, 110, 114, 116, 117, 130, 148]\r\n\r\nQual � o epis�dio do 'tratado' no semin�rio depois que Bentinho v� uma mulher cair na rua?\r\n   cap.  58 (O TRATADO): ok ['tratado']\r\n\r\nComo nasce Ezequiel e por que a semelhan�a dele com Escobar abala tanto Bentinho?\r\n   cap. 108 (UM FILHO): ok ['ezequiel']\r\n   cap. 109 (UM FILHO �NICO): ok ['ezequiel']\r\n   cap. 131 (ANTERIOR AO ANTERIOR): ok ['ezequiel']\r\n   cap. 132 (O DEBUXO E O COLORIDO): ok ['ezequiel']\r\n   cap. 139 (A FOTOGRAFIA): ok ['ezequiel']\r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [56, 110, 111, 112, 115, 116, 117, 136, 137, 138, 140, 141, 143, 145, 146]\r\n\r\nO que acontece na cena em que Bentinho vai ao teatro assistir a Otelo e volta para casa com veneno?\r\n   cap. 134 (O DIA DE S�BADO): SUSPEITO \r\n   cap. 135 (OTELO): ok ['otelo', 'veneno']\r\n   cap. 136 (A X�CARA DE CAF�): ok ['veneno']\r\n   cap. 137 (SEGUNDO IMPULSO): SUSPEITO \r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [72, 111]\r\n\r\nComo termina a hist�ria de Ezequiel e qual � a conclus�o de Bentinho no �ltimo cap�tulo?\r\n   cap. 141 (A SOLU��O): ok ['ezequiel']\r\n   cap. 145 (O REGRESSO): ok ['ezequiel']\r\n   cap. 146 (N�O HOUVE LEPRA): ok ['ezequiel']\r\n   cap. 148 (E BEM, E O RESTO?): SUSPEITO \r\n   cont�m a palavra-chave mas n�o est�o no gabarito: [56, 108, 109, 110, 111, 112, 115, 116, 117, 131, 132, 136, 137, 138, 139, 140, 143]\r\n\r\nTotal de cap�tulos suspeitos: 10\r\n",
+              "exit": 0,
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1798244536376,
+            "completed": 1798244536762
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "801bbf35a8cdf3f62d5ed681f41fbd991509a8f2",
+        "end": "801bbf35a8cdf3f62d5ed681f41fbd991509a8f2"
+      },
+      "finish": "tool-calls",
+      "cost": 0.006222825,
+      "tokens": {
+        "input": 2614,
+        "output": 35,
+        "reasoning": 88,
+        "cache": {
+          "read": 18391,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_2afba131e002Hi5g0DQLdPlGMs",
+      "time": {
+        "created": 1798244537118,
+        "completed": 1798244544074
+      },
+      "type": "assistant",
+      "agent": "plan",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "**Examining individual novel chapters**\n\nI realize that relying solely on automated checks is insufficient. My focus has shifted to directly reading and verifying the text across all relevant chapters of Dom Casmurro for every single question to ensure absolute accuracy in my assessment.\n\n**Audit question details and chapters**\n\nI am now thoroughly scrutinizing each question's exact wording against the text to spot factual discrepancies, validate every assigned chapter for true relevance, catch potential false positives, and ensure the underlying paragraph data accurately mirrors the primary source material before finalizing my evaluations.\n\n",
+          "time": {
+            "created": 1798244539405,
+            "completed": 1798244543741
+          }
+        },
+        {
+          "type": "tool",
+          "id": "203hKjmqkgi4DTGm",
+          "name": "read",
+          "native": {
+            "google": {
+              "thoughtSignature": "EpUSCpISAVjVB3umz9Dx+4Z7w2T4BHXSfLdg6vB4oRJUWMVqxVSwAKmQYabBPGXRaUZjucIorWX76aCielG6CYKedvTsi4Er4DCDp5+1kmnAyosJsBbj5ZwDn+mVUp8ob9Sa+hOoFOdUHvVv9+VYdUR/jOc+n9co+GzAVQsxS0svilm0Sgvgq05wmwbdB8ClBkgpUrvMgL3x5ELaLLEs5C6UCJJTLB8EjJDJnX0dpPkfXeQASwx5oUQuyza7lJnyVXcXnzWGpavfQXVJB6bdWCMoRYcfnzml/UIAAUgI2Sqy/BVHeD9jhlbOY5Jjxf4WKZyO26J1SoOojFnKC9sn+bE/WuUnvRxRjGlIXkk6P9YHAJsVDWb9sJvgEmuyTefL26gY7lkE92OAWsDl9YS+fIkDZqF8lrOtn1YDkICGj22C8Xq+QzR+Irq7vaTRBkJ7T5+iMtHKvLp5NoOakGuxVCIQtLkuoXHeCpg4+9UT8StUTuQ38PP9vhoShTRKQdOryUlMo/5NzeoBRCIcN9idnh/9FH/I33g+eUlJl4uo9p7ITSqM7AszGoJbfJDqmWaq78o9fixGQAz7sUs5QEKSA7/LJmCcEV5pJ05iqZ26pSrJM+BTF7ZgTt0n85376wl03gK4GrBbvq5qmbSocSt6Y8cjWvP7/80/U7CXPtykECgTSzIEqyfNS1gu6VN7SXAoGcPADieBHuVYIe1+0dHXTSo5ToD8FDouduiTzGbFM41FiEefUEsxQT7gzFn2sNbhIxbEL93Lr7peeZiFNj4UHj00+TCEhOmHTdiSQLNmSPqF0r1t7Mhy4itkqEId4jNYVG0kNUj9i4L8+z11Sh9mU0vEtB3QCNpcoDQjegflAxjhSsvHm4CPgm1Mm8k+ubjECpxV54Z0J6pbK/WNuHG671UqpLfK1bbPPBR76G985w59dJnG6e2Td3fglsxzVE/YTDP/fIOKUfnf+JG4DJ1VPJcF2bOGZf48IZI08WoVd5TxMqVRS5uwp1dK34DusH1B4jA4Q0sUf06Yt48PUq7LBEFOcb2sNBkZjD67vdrk16Dfb3Q6DClj3vuFT+qNzBBnxy1S0Ll4TsO9yCp5LPcrZV3kTKr08oNZcF1NL+LfT2+/dXsmUEiXSrSp0juf0VwTF0MPacJJaI9KoZ1T1K0jJpEy9pkiyZR5hK/EEMP0WlRZNw0kwkwGvLr8fhcjl7Vw3WRancH+DsE15g7LMHyH/3vuzke5iR2CyLfyhNMpDwTzD3aQZUEf+bj9xQQPCMrTNqWIL2ZkpWasOYZE7xvS6hcuqh6k5LlOLunUcfln+USWbUSMzTRmNmiiaznn/o69Drfz66ZvXbM9nPze20hLXW42TjqYmnoJP+2oSS1y6I7jhFkNVkf/wwOOVPVULavSHrjWxpr6ZX8R8LbIe6XI8mjb4ClvFx9f1PLG2URsraIJGQplV0VjZerWDZt6Fbde19cC1uFlNbTKkJrjFBX6gLYsJFv/XWpOvmBPj/46dtQA1b/WERPZH/rlGB9/IuI8Rnt4B90pi1/xCo5VsppZl7XRTyoj05d3FSpUKqLn2pvweNzNh0uL3nDuQI3JXM3OrNYrZOImydOsLfTwu3x/7At/ATeyBbyESv3WpsYZOmvKQGuzTbYOIltJqNud7+DF6y7bo/NSDkALZTpuj6x63ClKwZt12/+it0FpSU7MLkXjCO5uTF3cv6AShPBErog0xN8VpZgNgYOIq8qm79eq1vMrZ1xyJ6OYDrDmslMrEea32Ysy1lrbko1spT+uAJPcRgcSaEh4ncvejemOOBc+Y2HvUbjStY5ypJGbz5/o8e8MfL4cjHAIVsoHU+SSA+Cqm2vkJndFJz6dSZapgQ/LWNphX6E6eLYlWXCucGb2fO63z28eAzWp2dBVEaovuNTurexScDqx7yRrtkLuD9YK1Hz1mqTfTEDD5csIz1y//22SOoospaMgApl+wC/54wXnEqMHFKiQ45cugIi23gMZTAMPQ/c06DOyPnCC6/jJvOAPlDVgyxp3Arxk2AJUuS8CY/AfYC/Jrh4Ma+7w7LoYCxQEopgEw4+7DwCEZKWgx8xoSVoixo6m8LIEdAYQSLgkGXnTY3OLlgeMv8voJjaMr66hb0xd6Te0e+GNMzY45bLh2tLuN6fXR6lQsJoEnNVNCq1YvXc2vcn+NDy+z9M7yjtWEAgkgPDuM7p77NYMK1fdkFNKc6DR4dYGtBmGiKx64h/GT6Gb8PT1JqfnTgBzJs6nYNaGmHml+oM86IsEHmF9nEMnLuE73N+2oUrKQ9xGTx3mLj7Q3wbQafpLqyj9UA61AeXHbkRFy36Nvx0RT/uIpai0S6GjuA9gnHPA8SmOOBLvIbpa5swYdOJS8xtW/UNiuuXEU9eS8CtCl8xg3z2+LaOnqlGSwIvygI33Ia0oZCupbuJOgXys/kQ4xCAKMYGIUsFHhl26LZwkNUUzJD6umhcCIAewhQXqW3CT1D1ULnfWG388fVB6Alr7f608QhAcaq8jC9up8pICfT+93JnN15Cy01qQHRYN5UljqIYHws3tVvJiTMi91ssJ6GNt97FNznannyP7t1KtS5nOYW6tT+eoOG0UIOBSBTQhP+sIQ3v116cWFjlwlLlPaxCVM8iLzF3Rfy39KU4kG6Pkvax3YIoINMhWU+bUes8oFWuKkak3X6kjQ4PlShBdBSGZpGEAv2o2PtAyq9eAmydPFlubQJgt2la+9pQGspf5VV7pbAnM5mz+k0ZInFw2s7yFl1p5P1avd08TE+ZYtSB8pMscxVIoCISQXF0qUwp8Jbq6/GgZjKVxjGM8HZzYwI1Y9giROrtkULYPKk8SjMhWP2z+V0MD125CMBIYBhYGbAfdso1V4NgOpCjwPqvbg8dBpeFG3QFt1qyWHlUuYxgI7DonrHkKdtY6ltzeIwlOa9/FekVXe8T3Nc1Ulx6cwRuJq1idalCuv1UGACuzvhww3pVdmT0AeAs8jvfnTZ6+LLQ6pZgX3Bmd1RhkNfaAkoasp0Wam29w15elRVI2k/0rJwk5nCCuCoBm2wBvhMh2WzQgmks0/NI8tGhH9APJiFzMp90AGjEbYj9W"
+            }
+          },
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\ralph\\develop\\MachadoAI\\src\\extract.py"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "<path>C:\\Users\\ralph\\develop\\MachadoAI\\src\\extract.py</path>\n<type>file</type>\n<content>\n1: \"\"\"Extrai os parágrafos do PDF de Dom Casmurro e gera data/processed/paragraphs.json.\n2: \n3: Uso:  python src/extract.py data/raw/domCasmurro.pdf\n4: \"\"\"\n5: \n6: import json\n7: import re\n8: import sys\n9: from collections import Counter\n10: from pathlib import Path\n11: \n12: WORK_ID = \"DC\"\n13: WORK_TITLE = \"Dom Casmurro\"\n14: EXPECTED_CHAPTERS = 148\n15: GAP_FACTOR = 1.35  # espaço entre linhas > pitch * GAP_FACTOR => novo parágrafo\n16: \n17: # \"CAPÍTULO PRIMEIRO\", \"CAPÍTULO II\", ... (com ou sem o título na mesma linha)\n18: CHAPTER_RE = re.compile(\n19:     r\"^CAP[ÍI]TULO\\s+(PRIMEIRO|[IVXLCDM]+)\\b\\s*(.*)$\", re.IGNORECASE\n20: )\n21: PAGE_NUMBER_RE = re.compile(r\"^[-–—\\s]*\\d{1,4}[-–—\\s]*$\")\n22: TERMINAL = tuple('.!?…:;\"”»’)—–')\n23: ROMAN = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n24: \n25: \n26: def roman_to_int(s: str) -> int:\n27:     s = s.upper()\n28:     total = 0\n29:     for i, ch in enumerate(s):\n30:         value = ROMAN[ch]\n31:         if i + 1 < len(s) and ROMAN[s[i + 1]] > value:\n32:             total -= value\n33:         else:\n34:             total += value\n35:     return total\n36: \n37: \n38: def join_lines(text: str, hyphen_examples: list | None = None) -> str:\n39:     \"\"\"Junta as linhas de um bloco num parágrafo único.\n40: \n41:     Linha terminando em hífen + próxima começando em minúscula: junta SEM espaço e\n42:     MANTÉM o hífen (\"cumprimentou-\" + \"me\" -> \"cumprimentou-me\").\n43:     \"\"\"\n44:     out = \"\"\n45:     for line in text.split(\"\\n\"):\n46:         line = line.strip()\n47:         if not line:\n48:             continue\n49:         if out.endswith(\"-\") and line[:1].islower():\n50:             if hyphen_examples is not None:\n51:                 hyphen_examples.append(out[-15:] + line[:10])\n52:             out += line\n53:         else:\n54:             out += (\" \" if out else \"\") + line\n55:     return \" \".join(out.split())\n56: \n57: \n58: def read_lines(pdf_path: Path) -> list[list[tuple]]:\n59:     \"\"\"Cada página vira uma lista de linhas (x0, y0, texto), na ordem de leitura.\"\"\"\n60:     import pymupdf  # importado aqui para o resto do módulo poder ser testado sem PDF\n61: \n62:     pages = []\n63:     with pymupdf.open(pdf_path) as doc:\n64:         for page in doc:\n65:             lines = []\n66:             for block in page.get_text(\"dict\", sort=True)[\"blocks\"]:\n67:                 if block[\"type\"] != 0:  # 0 = texto; ignora imagens\n68:                     continue\n69:                 for line in block[\"lines\"]:\n70:                     text = \"\".join(span[\"text\"] for span in line[\"spans\"]).strip()\n71:                     if text:\n72:                         x0, y0 = line[\"bbox\"][0], line[\"bbox\"][1]\n73:                         lines.append((x0, y0, text))\n74:             pages.append(lines)\n75:     return pages\n76: \n77: \n78: def estimate_pitch(pages_lines: list[list[tuple]]) -> tuple[float, list]:\n79:     \"\"\"Distância vertical mais comum entre linhas consecutivas (= linhas do mesmo parágrafo).\"\"\"\n80:     counts: Counter = Counter()\n81:     for lines in pages_lines:\n82:         for (_, y_a, _), (_, y_b, _) in zip(lines, lines[1:]):\n83:             d = y_b - y_a\n84:             if 0 < d < 60:\n85:                 counts[round(d * 2) / 2] += 1\n86:     if not counts:\n87:         return 14.0, []\n88:     return counts.most_common(1)[0][0], counts.most_common(6)\n89: \n90: \n91: def is_heading(text: str) -> bool:\n92:     return len(text) <= 100 and bool(CHAPTER_RE.match(text))\n93: \n94: \n95: def group_page(\n96:     lines: list[tuple], pitch: float, hyphen_examples: list | None = None\n97: ) -> list[str]:\n98:     \"\"\"Agrupa as linhas de uma página em parágrafos pelo espaço vertical entre elas.\n99: \n100:     Títulos de capítulo (\"CAPÍTULO II\") e a linha de título logo depois formam blocos próprios.\n101:     \"\"\"\n102:     blocks: list[list[str]] = []\n103:     current: list[str] = []\n104:     prev_y = None\n105:     force_break = False\n106:     after_heading = False\n107: \n108:     for _, y0, text in lines:\n109:         heading = is_heading(text)\n110:         big_gap = prev_y is not None and (y0 - prev_y) > pitch * GAP_FACTOR\n111:         if current and (heading or force_break or big_gap):\n112:             blocks.append(current)\n113:             current = []\n114:         current.append(text)\n115:         inline_title = heading and bool(CHAPTER_RE.match(text).group(2).strip())\n116:         title_line = after_heading and looks_like_title(text)\n117:         force_break = heading or title_line\n118:         after_heading = heading and not inline_title\n119:         prev_y = y0\n120:     if current:\n121:         blocks.append(current)\n122:     return [join_lines(\"\\n\".join(b), hyphen_examples) for b in blocks]\n123: \n124: \n125: def read_pages(\n126:     pdf_path: Path, hyphen_examples: list | None = None\n127: ) -> tuple[list[list[str]], dict]:\n128:     pages_lines = read_lines(pdf_path)\n129:     pitch, gap_histogram = estimate_pitch(pages_lines)\n130:     pages = [group_page(lines, pitch, hyphen_examples) for lines in pages_lines]\n131:     x0_counts = Counter(round(x0) for lines in pages_lines for x0, _, _ in lines)\n132:     info = {\n133:         \"pitch\": pitch,\n134:         \"gap_histogram\": gap_histogram,\n135:         \"x0_top\": x0_counts.most_common(5),\n136:     }\n137:     return pages, info\n138: \n139: \n140: def remove_headers_footers(pages: list[list[str]]) -> tuple[list[list[str]], Counter]:\n141:     \"\"\"Remove números de página e blocos curtos que se repetem em muitas páginas.\"\"\"\n142:     page_counts: Counter = Counter()\n143:     for texts in pages:\n144:         for t in {\" \".join(t.lower().split()) for t in texts}:\n145:             page_counts[t] += 1\n146:     threshold = max(3, int(0.25 * len(pages)))\n147: \n148:     removed: Counter = Counter()\n149:     cleaned = []\n150:     for texts in pages:\n151:         kept = []\n152:         for t in texts:\n153:             key = \" \".join(t.lower().split())\n154:             is_number = bool(PAGE_NUMBER_RE.match(t))\n155:             is_repeated = len(t) <= 80 and page_counts[key] >= threshold\n156:             if is_number:\n157:                 removed[\"(número de página)\"] += 1\n158:             elif is_repeated:\n159:                 removed[t] += 1\n160:             else:\n161:                 kept.append(t)\n162:         cleaned.append(kept)\n163:     return cleaned, removed\n164: \n165: \n166: def looks_like_title(text: str) -> bool:\n167:     return len(text) <= 80 and (text.isupper() or not text.endswith(TERMINAL))\n168: \n169: \n170: def build_paragraphs(pages: list[list[str]]) -> tuple[list[dict], dict]:\n171:     report = {\n172:         \"front_matter\": [],\n173:         \"merged_lowercase\": 0,\n174:         \"merged_page_break\": 0,\n175:         \"chapter_numbers\": [],\n176:         \"tail\": [],\n177:     }\n178:     paragraphs: list[dict] = []\n179:     chapter = None\n180:     title = None\n181:     awaiting_title = False\n182:     chapter_paras: list[str] = []\n183: \n184:     def close_chapter():\n185:         for pos, text in enumerate(chapter_paras, start=1):\n186:             paragraphs.append(\n187:                 {\n188:                     \"id\": f\"{WORK_ID}-{chapter:03d}-p{pos:02d}\",\n189:                     \"work\": WORK_TITLE,\n190:                     \"chapter\": chapter,\n191:                     \"chapter_title\": title,\n192:                     \"position\": pos,\n193:                     \"text\": text,\n194:                 }\n195:             )\n196: \n197:     for page in pages:\n198:         for i, text in enumerate(page):\n199:             m = CHAPTER_RE.match(text) if len(text) <= 100 else None\n200:             if m:\n201:                 if chapter is not None:\n202:                     close_chapter()\n203:                 word = m.group(1).upper()\n204:                 chapter = 1 if word == \"PRIMEIRO\" else roman_to_int(word)\n205:                 report[\"chapter_numbers\"].append(chapter)\n206:                 title = m.group(2).strip() or None\n207:                 awaiting_title = title is None\n208:                 chapter_paras = []\n209:                 continue\n210: \n211:             if chapter is None:\n212:                 report[\"front_matter\"].append(text)\n213:                 continue\n214: \n215:             if awaiting_title:\n216:                 awaiting_title = False\n217:                 if looks_like_title(text):\n218:                     title = text\n219:                     continue\n220: \n221:             if chapter_paras:\n222:                 prev = chapter_paras[-1]\n223:                 lower_start = text[:1].islower()\n224:                 page_start_continues = i == 0 and not prev.endswith(TERMINAL)\n225:                 if lower_start or page_start_continues:\n226:                     sep = \"\" if prev.endswith(\"-\") and lower_start else \" \"\n227:                     chapter_paras[-1] = prev + sep + text\n228:                     report[\"merged_page_break\" if i == 0 else \"merged_lowercase\"] += 1\n229:                     continue\n230:             chapter_paras.append(text)\n231: \n232:     if chapter is not None:\n233:         if chapter_paras and chapter_paras[-1].strip().upper() == \"FIM\":\n234:             chapter_paras.pop()  # marca de fim do livro, não faz parte do capítulo\n235:         close_chapter()\n236:     report[\"tail\"] = [p[\"text\"][:100] for p in paragraphs[-3:]]\n237:     return paragraphs, report\n238: \n239: \n240: def print_report(n_pages, removed, report, paragraphs, hyphen_examples, info):\n241:     nums = report[\"chapter_numbers\"]\n242:     expected = set(range(1, EXPECTED_CHAPTERS + 1))\n243:     lengths = sorted(len(p[\"text\"]) for p in paragraphs)\n244:     per_chapter = Counter(p[\"chapter\"] for p in paragraphs)\n245:     print(f\"\\npáginas: {n_pages}\")\n246:     print(\n247:         f\"\\nespaçamento típico entre linhas: {info['pitch']} pt \"\n248:         f\"(novo parágrafo se > {info['pitch'] * GAP_FACTOR:.1f} pt)\"\n249:     )\n250:     print(\"   distâncias mais comuns (pt → nº de linhas):\", info[\"gap_histogram\"])\n251:     print(\"   posições x0 mais comuns (pt → nº de linhas):\", info[\"x0_top\"])\n252:     print(\"\\nremovidos como cabeçalho/rodapé (texto → ocorrências):\")\n253:     for text, n in removed.most_common(8):\n254:         print(f\"   {n:4d}  {text[:70]!r}\")\n255:     print(f\"\\nblocos antes do 1º capítulo (descartados): {len(report['front_matter'])}\")\n256:     for t in report[\"front_matter\"][:4]:\n257:         print(\"   \", t[:110])\n258:     print(f\"\\ncapítulos encontrados: {len(nums)} (esperado {EXPECTED_CHAPTERS})\")\n259:     print(\"   faltando:\", sorted(expected - set(nums)) or \"nenhum\")\n260:     print(\n261:         \"   repetidos:\",\n262:         sorted(n for n, c in Counter(nums).items() if c > 1) or \"nenhum\",\n263:     )\n264:     print(\n265:         \"   fora de ordem:\",\n266:         [(a, b) for a, b in zip(nums, nums[1:]) if b != a + 1][:5] or \"nenhum\",\n267:     )\n268:     print(f\"\\nparágrafos: {len(paragraphs)}\")\n269:     if lengths:\n270:         print(\n271:             f\"   tamanho (caracteres): mínimo {lengths[0]}, mediana {lengths[len(lengths) // 2]}, \"\n272:             f\"máximo {lengths[-1]}\"\n273:         )\n274:     print(\n275:         f\"   parágrafos com mais de 2000 caracteres: {sum(1 for n in lengths if n > 2000)}\"\n276:     )\n277:     print(\n278:         f\"   capítulos com um único parágrafo: {sum(1 for c in per_chapter.values() if c == 1)}\"\n279:     )\n280:     print(f\"   juntados por quebra de página:      {report['merged_page_break']}\")\n281:     print(\n282:         f\"   juntados por minúscula NO MEIO da página (suspeito): {report['merged_lowercase']}\"\n283:     )\n284:     print(\n285:         f\"   junções por hífen no fim da linha: {len(hyphen_examples)} → ex.: {hyphen_examples[:6]}\"\n286:     )\n287:     print(\"\\nprimeiros parágrafos:\")\n288:     for p in paragraphs[:4]:\n289:         print(f\"   [{p['id']}] ({p['chapter_title']}) {p['text'][:90]}\")\n290:     print(\"\\núltimos parágrafos:\")\n291:     for t in report[\"tail\"]:\n292:         print(\"   \", t)\n293: \n294: \n295: def main():\n296:     pdf_path = Path(sys.argv[1])\n297:     hyphen_examples: list = []\n298:     pages, info = read_pages(pdf_path, hyphen_examples)\n299:     pages_clean, removed = remove_headers_footers(pages)\n300:     paragraphs, report = build_paragraphs(pages_clean)\n301: \n302:     out = Path(\"data/processed/paragraphs.json\")\n303:     out.write_text(\n304:         json.dumps(paragraphs, ensure_ascii=False, indent=1), encoding=\"utf-8\"\n305:     )\n306:     print_report(len(pages), removed, report, paragraphs, hyphen_examples, info)\n307:     print(f\"\\nsalvo em {out}\")\n308: \n309: \n310: if __name__ == \"__main__\":\n311:     main()\n\n(End of file - total 311 lines)\n</content>"
+              }
+            ],
+            "metadata": {
+              "preview": "\"\"\"Extrai os parágrafos do PDF de Dom Casmurro e gera data/processed/paragraphs.json.\n\nUso:  python src/extract.py data/raw/domCasmurro.pdf\n\"\"\"\n\nimport json\nimport re\nimport sys\nfrom collections import Counter\nfrom pathlib import Path\n\nWORK_ID = \"DC\"\nWORK_TITLE = \"Dom Casmurro\"\nEXPECTED_CHAPTERS = 148\nGAP_FACTOR = 1.35  # espaço entre linhas > pitch * GAP_FACTOR => novo parágrafo\n\n# \"CAPÍTULO PRIMEIRO\", \"CAPÍTULO II\", ... (com ou sem o título na mesma linha)\nCHAPTER_RE = re.compile(\n    r\"^CAP[ÍI]TULO\\s+(PRIMEIRO|[IVXLCDM]+)\\b\\s*(.*)$\", re.IGNORECASE\n)",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\ralph\\develop\\MachadoAI\\src\\extract.py",
+                "text": "\"\"\"Extrai os parágrafos do PDF de Dom Casmurro e gera data/processed/paragraphs.json.\n\nUso:  python src/extract.py data/raw/domCasmurro.pdf\n\"\"\"\n\nimport json\nimport re\nimport sys\nfrom collections import Counter\nfrom pathlib import Path\n\nWORK_ID = \"DC\"\nWORK_TITLE = \"Dom Casmurro\"\nEXPECTED_CHAPTERS = 148\nGAP_FACTOR = 1.35  # espaço entre linhas > pitch * GAP_FACTOR => novo parágrafo\n\n# \"CAPÍTULO PRIMEIRO\", \"CAPÍTULO II\", ... (com ou sem o título na mesma linha)\nCHAPTER_RE = re.compile(\n    r\"^CAP[ÍI]TULO\\s+(PRIMEIRO|[IVXLCDM]+)\\b\\s*(.*)$\", re.IGNORECASE\n)\nPAGE_NUMBER_RE = re.compile(r\"^[-–—\\s]*\\d{1,4}[-–—\\s]*$\")\nTERMINAL = tuple('.!?…:;\"”»’)—–')\nROMAN = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n\n\ndef roman_to_int(s: str) -> int:\n    s = s.upper()\n    total = 0\n    for i, ch in enumerate(s):\n        value = ROMAN[ch]\n        if i + 1 < len(s) and ROMAN[s[i + 1]] > value:\n            total -= value\n        else:\n            total += value\n    return total\n\n\ndef join_lines(text: str, hyphen_examples: list | None = None) -> str:\n    \"\"\"Junta as linhas de um bloco num parágrafo único.\n\n    Linha terminando em hífen + próxima começando em minúscula: junta SEM espaço e\n    MANTÉM o hífen (\"cumprimentou-\" + \"me\" -> \"cumprimentou-me\").\n    \"\"\"\n    out = \"\"\n    for line in text.split(\"\\n\"):\n        line = line.strip()\n        if not line:\n            continue\n        if out.endswith(\"-\") and line[:1].islower():\n            if hyphen_examples is not None:\n                hyphen_examples.append(out[-15:] + line[:10])\n            out += line\n        else:\n            out += (\" \" if out else \"\") + line\n    return \" \".join(out.split())\n\n\ndef read_lines(pdf_path: Path) -> list[list[tuple]]:\n    \"\"\"Cada página vira uma lista de linhas (x0, y0, texto), na ordem de leitura.\"\"\"\n    import pymupdf  # importado aqui para o resto do módulo poder ser testado sem PDF\n\n    pages = []\n    with pymupdf.open(pdf_path) as doc:\n        for page in doc:\n            lines = []\n            for block in page.get_text(\"dict\", sort=True)[\"blocks\"]:\n                if block[\"type\"] != 0:  # 0 = texto; ignora imagens\n                    continue\n                for line in block[\"lines\"]:\n                    text = \"\".join(span[\"text\"] for span in line[\"spans\"]).strip()\n                    if text:\n                        x0, y0 = line[\"bbox\"][0], line[\"bbox\"][1]\n                        lines.append((x0, y0, text))\n            pages.append(lines)\n    return pages\n\n\ndef estimate_pitch(pages_lines: list[list[tuple]]) -> tuple[float, list]:\n    \"\"\"Distância vertical mais comum entre linhas consecutivas (= linhas do mesmo parágrafo).\"\"\"\n    counts: Counter = Counter()\n    for lines in pages_lines:\n        for (_, y_a, _), (_, y_b, _) in zip(lines, lines[1:]):\n            d = y_b - y_a\n            if 0 < d < 60:\n                counts[round(d * 2) / 2] += 1\n    if not counts:\n        return 14.0, []\n    return counts.most_common(1)[0][0], counts.most_common(6)\n\n\ndef is_heading(text: str) -> bool:\n    return len(text) <= 100 and bool(CHAPTER_RE.match(text))\n\n\ndef group_page(\n    lines: list[tuple], pitch: float, hyphen_examples: list | None = None\n) -> list[str]:\n    \"\"\"Agrupa as linhas de uma página em parágrafos pelo espaço vertical entre elas.\n\n    Títulos de capítulo (\"CAPÍTULO II\") e a linha de título logo depois formam blocos próprios.\n    \"\"\"\n    blocks: list[list[str]] = []\n    current: list[str] = []\n    prev_y = None\n    force_break = False\n    after_heading = False\n\n    for _, y0, text in lines:\n        heading = is_heading(text)\n        big_gap = prev_y is not None and (y0 - prev_y) > pitch * GAP_FACTOR\n        if current and (heading or force_break or big_gap):\n            blocks.append(current)\n            current = []\n        current.append(text)\n        inline_title = heading and bool(CHAPTER_RE.match(text).group(2).strip())\n        title_line = after_heading and looks_like_title(text)\n        force_break = heading or title_line\n        after_heading = heading and not inline_title\n        prev_y = y0\n    if current:\n        blocks.append(current)\n    return [join_lines(\"\\n\".join(b), hyphen_examples) for b in blocks]\n\n\ndef read_pages(\n    pdf_path: Path, hyphen_examples: list | None = None\n) -> tuple[list[list[str]], dict]:\n    pages_lines = read_lines(pdf_path)\n    pitch, gap_histogram = estimate_pitch(pages_lines)\n    pages = [group_page(lines, pitch, hyphen_examples) for lines in pages_lines]\n    x0_counts = Counter(round(x0) for lines in pages_lines for x0, _, _ in lines)\n    info = {\n        \"pitch\": pitch,\n        \"gap_histogram\": gap_histogram,\n        \"x0_top\": x0_counts.most_common(5),\n    }\n    return pages, info\n\n\ndef remove_headers_footers(pages: list[list[str]]) -> tuple[list[list[str]], Counter]:\n    \"\"\"Remove números de página e blocos curtos que se repetem em muitas páginas.\"\"\"\n    page_counts: Counter = Counter()\n    for texts in pages:\n        for t in {\" \".join(t.lower().split()) for t in texts}:\n            page_counts[t] += 1\n    threshold = max(3, int(0.25 * len(pages)))\n\n    removed: Counter = Counter()\n    cleaned = []\n    for texts in pages:\n        kept = []\n        for t in texts:\n            key = \" \".join(t.lower().split())\n            is_number = bool(PAGE_NUMBER_RE.match(t))\n            is_repeated = len(t) <= 80 and page_counts[key] >= threshold\n            if is_number:\n                removed[\"(número de página)\"] += 1\n            elif is_repeated:\n                removed[t] += 1\n            else:\n                kept.append(t)\n        cleaned.append(kept)\n    return cleaned, removed\n\n\ndef looks_like_title(text: str) -> bool:\n    return len(text) <= 80 and (text.isupper() or not text.endswith(TERMINAL))\n\n\ndef build_paragraphs(pages: list[list[str]]) -> tuple[list[dict], dict]:\n    report = {\n        \"front_matter\": [],\n        \"merged_lowercase\": 0,\n        \"merged_page_break\": 0,\n        \"chapter_numbers\": [],\n        \"tail\": [],\n    }\n    paragraphs: list[dict] = []\n    chapter = None\n    title = None\n    awaiting_title = False\n    chapter_paras: list[str] = []\n\n    def close_chapter():\n        for pos, text in enumerate(chapter_paras, start=1):\n            paragraphs.append(\n                {\n                    \"id\": f\"{WORK_ID}-{chapter:03d}-p{pos:02d}\",\n                    \"work\": WORK_TITLE,\n                    \"chapter\": chapter,\n                    \"chapter_title\": title,\n                    \"position\": pos,\n                    \"text\": text,\n                }\n            )\n\n    for page in pages:\n        for i, text in enumerate(page):\n            m = CHAPTER_RE.match(text) if len(text) <= 100 else None\n            if m:\n                if chapter is not None:\n                    close_chapter()\n                word = m.group(1).upper()\n                chapter = 1 if word == \"PRIMEIRO\" else roman_to_int(word)\n                report[\"chapter_numbers\"].append(chapter)\n                title = m.group(2).strip() or None\n                awaiting_title = title is None\n                chapter_paras = []\n                continue\n\n            if chapter is None:\n                report[\"front_matter\"].append(text)\n                continue\n\n            if awaiting_title:\n                awaiting_title = False\n                if looks_like_title(text):\n                    title = text\n                    continue\n\n            if chapter_paras:\n                prev = chapter_paras[-1]\n                lower_start = text[:1].islower()\n                page_start_continues = i == 0 and not prev.endswith(TERMINAL)\n                if lower_start or page_start_continues:\n                    sep = \"\" if prev.endswith(\"-\") and lower_start else \" \"\n                    chapter_paras[-1] = prev + sep + text\n                    report[\"merged_page_break\" if i == 0 else \"merged_lowercase\"] += 1\n                    continue\n            chapter_paras.append(text)\n\n    if chapter is not None:\n        if chapter_paras and chapter_paras[-1].strip().upper() == \"FIM\":\n            chapter_paras.pop()  # marca de fim do livro, não faz parte do capítulo\n        close_chapter()\n    report[\"tail\"] = [p[\"text\"][:100] for p in paragraphs[-3:]]\n    return paragraphs, report\n\n\ndef print_report(n_pages, removed, report, paragraphs, hyphen_examples, info):\n    nums = report[\"chapter_numbers\"]\n    expected = set(range(1, EXPECTED_CHAPTERS + 1))\n    lengths = sorted(len(p[\"text\"]) for p in paragraphs)\n    per_chapter = Counter(p[\"chapter\"] for p in paragraphs)\n    print(f\"\\npáginas: {n_pages}\")\n    print(\n        f\"\\nespaçamento típico entre linhas: {info['pitch']} pt \"\n        f\"(novo parágrafo se > {info['pitch'] * GAP_FACTOR:.1f} pt)\"\n    )\n    print(\"   distâncias mais comuns (pt → nº de linhas):\", info[\"gap_histogram\"])\n    print(\"   posições x0 mais comuns (pt → nº de linhas):\", info[\"x0_top\"])\n    print(\"\\nremovidos como cabeçalho/rodapé (texto → ocorrências):\")\n    for text, n in removed.most_common(8):\n        print(f\"   {n:4d}  {text[:70]!r}\")\n    print(f\"\\nblocos antes do 1º capítulo (descartados): {len(report['front_matter'])}\")\n    for t in report[\"front_matter\"][:4]:\n        print(\"   \", t[:110])\n    print(f\"\\ncapítulos encontrados: {len(nums)} (esperado {EXPECTED_CHAPTERS})\")\n    print(\"   faltando:\", sorted(expected - set(nums)) or \"nenhum\")\n    print(\n        \"   repetidos:\",\n        sorted(n for n, c in Counter(nums).items() if c > 1) or \"nenhum\",\n    )\n    print(\n        \"   fora de ordem:\",\n        [(a, b) for a, b in zip(nums, nums[1:]) if b != a + 1][:5] or \"nenhum\",\n    )\n    print(f\"\\nparágrafos: {len(paragraphs)}\")\n    if lengths:\n        print(\n            f\"   tamanho (caracteres): mínimo {lengths[0]}, mediana {lengths[len(lengths) // 2]}, \"\n            f\"máximo {lengths[-1]}\"\n        )\n    print(\n        f\"   parágrafos com mais de 2000 caracteres: {sum(1 for n in lengths if n > 2000)}\"\n    )\n    print(\n        f\"   capítulos com um único parágrafo: {sum(1 for c in per_chapter.values() if c == 1)}\"\n    )\n    print(f\"   juntados por quebra de página:      {report['merged_page_break']}\")\n    print(\n        f\"   juntados por minúscula NO MEIO da página (suspeito): {report['merged_lowercase']}\"\n    )\n    print(\n        f\"   junções por hífen no fim da linha: {len(hyphen_examples)} → ex.: {hyphen_examples[:6]}\"\n    )\n    print(\"\\nprimeiros parágrafos:\")\n    for p in paragraphs[:4]:\n        print(f\"   [{p['id']}] ({p['chapter_title']}) {p['text'][:90]}\")\n    print(\"\\núltimos parágrafos:\")\n    for t in report[\"tail\"]:\n        print(\"   \", t)\n\n\ndef main():\n    pdf_path = Path(sys.argv[1])\n    hyphen_examples: list = []\n    pages, info = read_pages(pdf_path, hyphen_examples)\n    pages_clean, removed = remove_headers_footers(pages)\n    paragraphs, report = build_paragraphs(pages_clean)\n\n    out = Path(\"data/processed/paragraphs.json\")\n    out.write_text(\n        json.dumps(paragraphs, ensure_ascii=False, indent=1), encoding=\"utf-8\"\n    )\n    print_report(len(pages), removed, report, paragraphs, hyphen_examples, info)\n    print(f\"\\nsalvo em {out}\")\n\n\nif __name__ == \"__main__\":\n    main()",
+                "lineStart": 1,
+                "lineEnd": 311,
+                "totalLines": 311,
+                "truncated": false
+              }
+            }
+          },
+          "time": {
+            "created": 1798244543212,
+            "completed": 1798244543217
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "801bbf35a8cdf3f62d5ed681f41fbd991509a8f2",
+        "end": "801bbf35a8cdf3f62d5ed681f41fbd991509a8f2"
+      },
+      "finish": "unknown",
+      "cost": 0.01135545,
+      "tokens": {
+        "input": 3880,
+        "output": 59,
+        "reasoning": 469,
+        "cache": {
+          "read": 21006,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_2afba2e4c002Em9m8Tbwy2Bn92",
+      "time": {
+        "created": 1798244544076,
+        "completed": 1798244554651
+      },
+      "type": "assistant",
+      "agent": "plan",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "**Inspecting Chapter Data Integrity**\n\nI am now verifying the chapter-level integrity of the extracted text and dumping the contents of the relevant chapters. Executing this read-only Python script will allow me to precisely examine the source material needed to address all twenty questions accurately.\n\n",
+          "time": {
+            "created": 1798244549587,
+            "completed": 1798244554308
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "801bbf35a8cdf3f62d5ed681f41fbd991509a8f2",
+        "end": "801bbf35a8cdf3f62d5ed681f41fbd991509a8f2"
+      },
+      "finish": "unknown",
+      "cost": 0.010410525,
+      "tokens": {
+        "input": 5166,
+        "output": 0,
+        "reasoning": 106,
+        "cache": {
+          "read": 24887,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_2afba579d002IYaEHbdOGBpnIr",
+      "time": {
+        "created": 1798244554653,
+        "completed": 1798244555580
+      },
+      "type": "assistant",
+      "agent": "plan",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "content": [],
+      "cost": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      },
+      "error": {
+        "type": "provider.error",
+        "message": "Requests ending with a model turn are not supported."
+      }
+    },
+    {
+      "id": "msg_2afba579d0024QDle5NHS7crCA",
+      "time": {
+        "created": 1798244554653
+      },
+      "type": "system",
+      "text": "The available tools have changed.\n\nThe `bash` tool is now `shell` and must be called by that name.\n\nThe `read` tool now takes `path` instead of `filePath`."
+    }
+  ]
+}

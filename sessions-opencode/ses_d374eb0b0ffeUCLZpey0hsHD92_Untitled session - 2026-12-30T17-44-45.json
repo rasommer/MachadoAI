@@ -1,0 +1,219 @@
+{
+  "info": {
+    "id": "ses_d374eb0b0ffeUCLZpey0hsHD92",
+    "projectID": "20ae9f0f5b5f3d966b7efcc3636e7811c8d22fae",
+    "agent": "build",
+    "model": {
+      "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "providerID": "nvidia",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "outcome": "failed",
+    "time": {
+      "created": 1798663393113,
+      "updated": 1798663485095,
+      "busy": 1798663484765,
+      "idle": 1798663485098,
+      "viewed": 1798663485098
+    },
+    "location": {
+      "directory": "C:\\Users\\ralph\\develop\\MachadoAI"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_2c8b14f53001FcN67DgSypcCWC",
+      "time": {
+        "created": 1798663393187
+      },
+      "text": "Vou rodar novamente a suíte completa e verificar os três PDFs com seus extratores, incluindo a numeração e o título do capítulo VI.\n\nRan terminal command: .\\.venv\\Scripts\\python.exe -m pytest\n\npylanceRunCodeSnippet\nCompleted with input: {\n  \"codeSnippet\": \"import sys,json\\nfrom pathlib import Path\\nsys.path.insert(0,str(Path('src').resolve()))\\nfrom works import get_extractor\\nspecs=[('DC','Dom Casmurro','data/raw/DC/Dom Casmurro.pdf',148),('QB','Quincas Borba','data/raw/QB/Quincas Borba.pdf',201),('MPBC','Memórias póstumas de Brás Cubas','data/raw/MPBC/Memórias póstumas de Brás Cubas.pdf',160)]\\nresults={}\\nfor work_id,title,path,expected in specs:\\n paragraphs,report=get_extractor(work_id,'pdf')(Path(path),work_id=work_id,work_title=title)\\n lengths=[len(p['text']) for p in paragraphs]\\n result={'chapters':len(report['chapter_numbers']),'sequence_ok':report['chapter_numbers']==list(range(1,expected+1)),'paragraphs':len(paragraphs),'ids_unique':len({p['id'] for p in paragraphs})==len(paragraphs),'empty_paragraphs':sum(not p['text'].strip() for p in paragraphs),'paragraphs_over_2000':sum(n>2000 for n in lengths),'max_length':max(lengths)}\\n if work_id=='MPBC':\\n  ch6=[p for p in paragraphs if p['chapter']==6]\\n  result['chapter_6_title']=ch6[0]['chapter_title']\\n  result['chapter_6_first_paragraph']=ch6[0]['text'][:100]\\n  result['chapter_6_title_not_in_body']=all('Chimène' not in p['text'] for p in ch6)\\n results[work_id]=result\\nprint(json.dumps(results,ensure_ascii=False,indent=2))\",\n  \"workingDirectory\": \"C:\\\\Users\\\\ralph\\\\develop\\\\MachadoAI\",\n  \"workspaceRoot\": \"C:\\\\Users\\\\ralph\\\\develop\\\\MachadoAI\",\n  \"timeout\": 120000\n}\n\nRan terminal command: git diff --check; Write-Output '--- Processed data status ---'; git status --short -- data\\processed\n\npylanceLSP\nCompleted with input: {\n  \"method\": \"textDocument/diagnostic\",\n  \"params\": {\n    \"textDocument\": {\n      \"uri\": \"file:///C:/Users/ralph/develop/MachadoAI/src/works/dc.py\"\n    }\n  },\n  \"workspaceRoot\": \"C:\\\\Users\\\\ralph\\\\develop\\\\MachadoAI\"\n}\n\npylanceLSP\nCompleted with input: {\n  \"method\": \"textDocument/diagnostic\",\n  \"params\": {\n    \"textDocument\": {\n      \"uri\": \"file:///C:/Users/ralph/develop/MachadoAI/src/works/qb.py\"\n    }\n  },\n  \"workspaceRoot\": \"C:\\\\Users\\\\ralph\\\\develop\\\\MachadoAI\"\n}\n\npylanceLSP\nCompleted with input: {\n  \"method\": \"textDocument/diagnostic\",\n  \"params\": {\n    \"textDocument\": {\n      \"uri\": \"file:///C:/Users/ralph/develop/MachadoAI/src/works/mpbc.py\"\n    }\n  },\n  \"workspaceRoot\": \"C:\\\\Users\\\\ralph\\\\develop\\\\MachadoAI\"\n}\n\nRodei a suíte completa: **77 testes passaram**. Também validei os extratores diretamente nos PDFs, sem gravar nem ingerir os resultados:\n\n- **Dom Casmurro:** 148 capítulos, sequência correta, IDs únicos e sem parágrafos vazios.\n- **Quincas Borba:** 201 capítulos, sequência correta, IDs únicos e sem parágrafos vazios.\n- **Memórias Póstumas:** 160 capítulos, sequência correta, IDs únicos e sem parágrafos vazios. O título do capítulo VI está separado corretamente do texto.\n\nO Pylance não apontou erros e `data\\processed` permaneceu intacto. Observação: *Memórias Póstumas* ainda tem um parágrafo de 2.292 caracteres; ele parece contínuo no PDF, então não o dividi. \nmoste uma parte deste parágrafo para eu achar no livro",
+      "files": [],
+      "agents": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_2c8b14fbf0012VfORFVHZ1k6eF",
+      "time": {
+        "created": 1798663393219,
+        "completed": 1798663394335
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "credentialID": "cred_2b3571055002HDeASW6T2oOF78",
+      "content": [],
+      "snapshot": {
+        "start": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "end": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "files": []
+      },
+      "finish": "error",
+      "error": {
+        "type": "provider.auth",
+        "message": "API key not valid. Please pass a valid API key.",
+        "status": 400,
+        "response": {
+          "body": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+        }
+      }
+    },
+    {
+      "id": "msg_2c8b15422001FN2SjipvBSx0Ub",
+      "time": {
+        "created": 1798663394338
+      },
+      "type": "idle",
+      "outcome": "failed",
+      "error": {
+        "type": "provider.auth",
+        "message": "API key not valid. Please pass a valid API key.",
+        "status": 400,
+        "response": {
+          "body": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+        }
+      }
+    },
+    {
+      "id": "msg_2c8b20f0d001DeOBAG0jnwzp2V",
+      "time": {
+        "created": 1798663442189
+      },
+      "type": "model-switched",
+      "model": {
+        "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "providerID": "nvidia"
+      },
+      "previous": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      }
+    },
+    {
+      "id": "msg_2c8b20f050012wVxFTyfxS8LHS",
+      "time": {
+        "created": 1798663442208
+      },
+      "text": "Vou rodar novamente a suíte completa e verificar os três PDFs com seus extratores, incluindo a numeração e o título do capítulo VI.\n\nRan terminal command: .\\.venv\\Scripts\\python.exe -m pytest\n\npylanceRunCodeSnippet\nCompleted with input: {\n  \"codeSnippet\": \"import sys,json\\nfrom pathlib import Path\\nsys.path.insert(0,str(Path('src').resolve()))\\nfrom works import get_extractor\\nspecs=[('DC','Dom Casmurro','data/raw/DC/Dom Casmurro.pdf',148),('QB','Quincas Borba','data/raw/QB/Quincas Borba.pdf',201),('MPBC','Memórias póstumas de Brás Cubas','data/raw/MPBC/Memórias póstumas de Brás Cubas.pdf',160)]\\nresults={}\\nfor work_id,title,path,expected in specs:\\n paragraphs,report=get_extractor(work_id,'pdf')(Path(path),work_id=work_id,work_title=title)\\n lengths=[len(p['text']) for p in paragraphs]\\n result={'chapters':len(report['chapter_numbers']),'sequence_ok':report['chapter_numbers']==list(range(1,expected+1)),'paragraphs':len(paragraphs),'ids_unique':len({p['id'] for p in paragraphs})==len(paragraphs),'empty_paragraphs':sum(not p['text'].strip() for p in paragraphs),'paragraphs_over_2000':sum(n>2000 for n in lengths),'max_length':max(lengths)}\\n if work_id=='MPBC':\\n  ch6=[p for p in paragraphs if p['chapter']==6]\\n  result['chapter_6_title']=ch6[0]['chapter_title']\\n  result['chapter_6_first_paragraph']=ch6[0]['text'][:100]\\n  result['chapter_6_title_not_in_body']=all('Chimène' not in p['text'] for p in ch6)\\n results[work_id]=result\\nprint(json.dumps(results,ensure_ascii=False,indent=2))\",\n  \"workingDirectory\": \"C:\\\\Users\\\\ralph\\\\develop\\\\MachadoAI\",\n  \"workspaceRoot\": \"C:\\\\Users\\\\ralph\\\\develop\\\\MachadoAI\",\n  \"timeout\": 120000\n}\n\nRan terminal command: git diff --check; Write-Output '--- Processed data status ---'; git status --short -- data\\processed\n\npylanceLSP\nCompleted with input: {\n  \"method\": \"textDocument/diagnostic\",\n  \"params\": {\n    \"textDocument\": {\n      \"uri\": \"file:///C:/Users/ralph/develop/MachadoAI/src/works/dc.py\"\n    }\n  },\n  \"workspaceRoot\": \"C:\\\\Users\\\\ralph\\\\develop\\\\MachadoAI\"\n}\n\npylanceLSP\nCompleted with input: {\n  \"method\": \"textDocument/diagnostic\",\n  \"params\": {\n    \"textDocument\": {\n      \"uri\": \"file:///C:/Users/ralph/develop/MachadoAI/src/works/qb.py\"\n    }\n  },\n  \"workspaceRoot\": \"C:\\\\Users\\\\ralph\\\\develop\\\\MachadoAI\"\n}\n\npylanceLSP\nCompleted with input: {\n  \"method\": \"textDocument/diagnostic\",\n  \"params\": {\n    \"textDocument\": {\n      \"uri\": \"file:///C:/Users/ralph/develop/MachadoAI/src/works/mpbc.py\"\n    }\n  },\n  \"workspaceRoot\": \"C:\\\\Users\\\\ralph\\\\develop\\\\MachadoAI\"\n}\n\nRodei a suíte completa: **77 testes passaram**. Também validei os extratores diretamente nos PDFs, sem gravar nem ingerir os resultados:\n\n- **Dom Casmurro:** 148 capítulos, sequência correta, IDs únicos e sem parágrafos vazios.\n- **Quincas Borba:** 201 capítulos, sequência correta, IDs únicos e sem parágrafos vazios.\n- **Memórias Póstumas:** 160 capítulos, sequência correta, IDs únicos e sem parágrafos vazios. O título do capítulo VI está separado corretamente do texto.\n\nO Pylance não apontou erros e `data\\processed` permaneceu intacto. Observação: *Memórias Póstumas* ainda tem um parágrafo de 2.292 caracteres; ele parece contínuo no PDF, então não o dividi. \nmoste uma parte deste parágrafo para eu achar no livro ",
+      "files": [],
+      "agents": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_2c8b20f2e001WNJs83li3gjN4o",
+      "time": {
+        "created": 1798663442225,
+        "completed": 1798663442905
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "providerID": "nvidia",
+        "variant": "default"
+      },
+      "credentialID": "cred_2b3571055001eq3pkZe0pDd1BT",
+      "content": [],
+      "snapshot": {
+        "start": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "end": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "files": []
+      },
+      "finish": "error",
+      "error": {
+        "type": "provider.auth",
+        "message": "Invalid JWT serialization: Missing dot delimiter(s)",
+        "status": 401,
+        "response": {
+          "body": "{\"status\":401,\"title\":\"Unauthorized\",\"detail\":\"Invalid JWT serialization: Missing dot delimiter(s)\"}"
+        }
+      }
+    },
+    {
+      "id": "msg_2c8b211dc001jZb70SReKmGQGX",
+      "time": {
+        "created": 1798663442908
+      },
+      "type": "idle",
+      "outcome": "failed",
+      "error": {
+        "type": "provider.auth",
+        "message": "Invalid JWT serialization: Missing dot delimiter(s)",
+        "status": 401,
+        "response": {
+          "body": "{\"status\":401,\"title\":\"Unauthorized\",\"detail\":\"Invalid JWT serialization: Missing dot delimiter(s)\"}"
+        }
+      }
+    },
+    {
+      "id": "msg_2c8b2b550001BOd4oqUwfh1NNW",
+      "time": {
+        "created": 1798663484772
+      },
+      "text": "Rodei a suíte completa: 77 testes passaram. Também validei os extratores diretamente nos PDFs, sem gravar nem ingerir os resultados:\n\nDom Casmurro: 148 capítulos, sequência correta, IDs únicos e sem parágrafos vazios.\nQuincas Borba: 201 capítulos, sequência correta, IDs únicos e sem parágrafos vazios.\nMemórias Póstumas: 160 capítulos, sequência correta, IDs únicos e sem parágrafos vazios. O título do capítulo VI está separado corretamente do texto.\nO Pylance não apontou erros e data\\processed permaneceu intacto. Observação: Memórias Póstumas ainda tem um parágrafo de 2.292 caracteres; ele parece contínuo no PDF, então não o dividi. \nmoste uma parte deste parágrafo para eu achar no livro",
+      "files": [],
+      "agents": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_2c8b2b56d001sAGwOJIcaVFGVi",
+      "time": {
+        "created": 1798663484783,
+        "completed": 1798663485095
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "providerID": "nvidia",
+        "variant": "default"
+      },
+      "credentialID": "cred_2b3571055001eq3pkZe0pDd1BT",
+      "content": [],
+      "snapshot": {
+        "start": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "end": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "files": []
+      },
+      "finish": "error",
+      "error": {
+        "type": "provider.auth",
+        "message": "Invalid JWT serialization: Missing dot delimiter(s)",
+        "status": 401,
+        "response": {
+          "body": "{\"status\":401,\"title\":\"Unauthorized\",\"detail\":\"Invalid JWT serialization: Missing dot delimiter(s)\"}"
+        }
+      }
+    },
+    {
+      "id": "msg_2c8b2b6aa001Q17DIOo6SYRDU1",
+      "time": {
+        "created": 1798663485098
+      },
+      "type": "idle",
+      "outcome": "failed",
+      "error": {
+        "type": "provider.auth",
+        "message": "Invalid JWT serialization: Missing dot delimiter(s)",
+        "status": 401,
+        "response": {
+          "body": "{\"status\":401,\"title\":\"Unauthorized\",\"detail\":\"Invalid JWT serialization: Missing dot delimiter(s)\"}"
+        }
+      }
+    }
+  ]
+}

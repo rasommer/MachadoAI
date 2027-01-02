@@ -1,0 +1,338 @@
+{
+  "info": {
+    "id": "ses_d508dbef6ffexzbQ8nvcSUe41n",
+    "projectID": "349e224295c88b78b621114a8fa03aa637a1f90a",
+    "agent": "build",
+    "model": {
+      "id": "gemini-helium",
+      "providerID": "google",
+      "variant": "default"
+    },
+    "cost": 0.0409734,
+    "tokens": {
+      "input": 20107,
+      "output": 661,
+      "reasoning": 447,
+      "cache": {
+        "read": 33372,
+        "write": 0
+      }
+    },
+    "time": {
+      "created": 1798239830281,
+      "updated": 1798239848477
+    },
+    "title": "New session - 2026-12-25T23:03:50.281Z",
+    "location": {
+      "directory": "C:\\Users\\ralph\\develop\\MachadoAI"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_2af724115001tMGrBxxMX97dO2",
+      "time": {
+        "created": 1798239830293
+      },
+      "text": "@src/evaluate.py\nevaluate",
+      "type": "user"
+    },
+    {
+      "id": "msg_2af724123001YuEwsSvyC994ZB",
+      "time": {
+        "created": 1798239830307,
+        "completed": 1798239835860
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "tool",
+          "id": "rUcV12w2B7BkFH2j",
+          "name": "read",
+          "native": {
+            "google": {
+              "thoughtSignature": "ErEECq4EAVjVB3tDv/+duaRuhhRThuXtMeP37YihYP6jJxG35NLH/51P+xO5nvVsswMmmn6aFU4HMXPCsiGveV1VqlwcPKbZ4wugKU8PbAwx0n65vfP17WXd+Hge50oy7dkTvw5Oh+pwMIvx1Wsy+A0R7qM3Dq1Ui+zguC81SDuYm817SCrpQfhCEISlMdm1i4rnbSNr34QT+de6Rz7eKZOh1sK4awDVROM43pcLaGW3/JPnmnmjhT6q+dXVKaptvjmQ0Eh0rOCnQuuqO5rdTCs7ZahsJYYTMCkvpqnk1pCvgMI1Qebro0xlc1IIja5yqTDe64soru1F2evas7yAAuBKUfMoeav2uRz+s7+eqN1XYgCzv81OywFXSRYiO7HKNbtFLJXQgMKm7OB162B62ZY0zYhTi2KoZxRxUChdDzLmxgwR2CYvBZCrzAh9yDUZttF/wKTThcHyoIqN2/7KghRbTSOtm5PELVGWcKDnLjh54M4yFbbcBX5F4v2wSR/Bg/UOTICEJPIbwXDRZRAGGXeR6Ss7nbY0VneK7fl6qiYRXWwXGRz0yFgo9m4jj/QNN0ANY4EGp8cBSjuJX/BVe58ZRKod70nXAN0qgFD12z5dN/JslXYzkz1AyJsMWGYUzGWF2LuILKroYG7uDSdPGGObPE8nPUfecFbWRvaJhqatsxWkQKZu5KH5nbvYR62Fo3xlHzcs53hZ/77z1qVQr2uT+68oThOq46dGvx8J3PaXZS4/"
+            }
+          },
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\ralph\\develop\\MachadoAI\\src\\evaluate.py"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "<path>C:\\Users\\ralph\\develop\\MachadoAI\\src\\evaluate.py</path>\n<type>file</type>\n<content>\n1: \"\"\"Compara as variantes de busca no nível do capítulo (Hit@5, Hit@10, MRR e Recall@10).\n2: \n3: Uso:  python src/evaluate.py              # tabela comparando todas as variantes\n4:       python src/evaluate.py --detail E   # mostra também, por pergunta, o que a variante E retornou\n5: Lê eval/questions.json:\n6:   [{\"question\": \"...\", \"relevant_chapters\": [32, 43], \"note\": \"opcional\"}, ...]\n7: Perguntas com \"relevant_chapters\" vazio são ignoradas.\n8: \"\"\"\n9: \n10: import json\n11: import sys\n12: from pathlib import Path\n13: \n14: from search import VARIANTS, VariantUnavailable, search\n15: \n16: QUESTIONS_PATH = Path(\"eval/questions.json\")\n17: K = 10\n18: \n19: \n20: def run_variant(questions, variant):\n21:     \"\"\"Devolve (ranks, recalls, linhas): rank do 1º capítulo relevante (ou None) por pergunta.\"\"\"\n22:     ranks, recalls, detail = [], [], []\n23:     for q in questions:\n24:         rows = search(q[\"question\"], limit=K, variant=variant)\n25:         relevant = set(q[\"relevant_chapters\"])\n26:         rank = next(\n27:             (i for i, r in enumerate(rows, 1) if r[\"chapter\"] in relevant), None\n28:         )\n29:         ranks.append(rank)\n30:         recalls.append(len({r[\"chapter\"] for r in rows} & relevant) / len(relevant))\n31:         detail.append([r[\"chapter\"] for r in rows])\n32:     return ranks, recalls, detail\n33: \n34: \n35: def metrics(ranks, recalls):\n36:     n = len(ranks)\n37:     return {\n38:         \"Hit@5\": sum(1 for r in ranks if r and r <= 5) / n,\n39:         \"Hit@10\": sum(1 for r in ranks if r) / n,\n40:         \"MRR\": sum(1 / r for r in ranks if r) / n,\n41:         \"Recall@10\": sum(recalls) / n,\n42:     }\n43: \n44: \n45: def main():\n46:     args = sys.argv[1:]\n47:     detail_variant = (\n48:         args[1].upper() if len(args) >= 2 and args[0] == \"--detail\" else None\n49:     )\n50: \n51:     items = json.loads(QUESTIONS_PATH.read_text(encoding=\"utf-8\"))\n52:     labeled = [q for q in items if q.get(\"relevant_chapters\")]\n53:     if not labeled:\n54:         print(\"Nenhuma pergunta com relevant_chapters preenchido.\")\n55:         return\n56: \n57:     results, details = {}, {}\n58:     for key in VARIANTS:\n59:         try:\n60:             ranks, recalls, det = run_variant(labeled, key)\n61:         except VariantUnavailable as e:\n62:             print(f\"(variante {key} ignorada: {e})\")\n63:             continue\n64:         results[key] = (ranks, metrics(ranks, recalls))\n65:         details[key] = det\n66: \n67:     keys = list(results)\n68:     print(\n69:         \"\\nPosição do 1º capítulo relevante por pergunta ('-' = não apareceu nos 10 primeiros):\"\n70:     )\n71:     print(\"  #  \" + \"  \".join(f\"{k:>2}\" for k in keys) + \"   pergunta\")\n72:     for i, q in enumerate(labeled):\n73:         cells = \"  \".join(f\"{(results[k][0][i] or '-')!s:>2}\" for k in keys)\n74:         print(f\"{i + 1:3d}  {cells}   {q['question'][:62]}\")\n75: \n76:     print(f\"\\n{'variante':38s} {'Hit@5':>6} {'Hit@10':>7} {'MRR':>6} {'Recall@10':>10}\")\n77:     for k in keys:\n78:         m = results[k][1]\n79:         print(\n80:             f\"{k + ' ' + VARIANTS[k]['label']:38s} {m['Hit@5']:6.2f} {m['Hit@10']:7.2f} \"\n81:             f\"{m['MRR']:6.2f} {m['Recall@10']:10.2f}\"\n82:         )\n83:     print(\n84:         f\"\\n({len(labeled)} perguntas avaliadas, {len(items) - len(labeled)} sem gabarito)\"\n85:     )\n86: \n87:     if detail_variant in details:\n88:         print(\n89:             f\"\\nDetalhe da variante {detail_variant} (capítulos retornados, em ordem):\"\n90:         )\n91:         for q, chapters in zip(labeled, details[detail_variant]):\n92:             print(f\"  {q['question'][:60]:60s} → {chapters}\")\n93: \n94: \n95: if __name__ == \"__main__\":\n96:     main()\n\n(End of file - total 96 lines)\n</content>"
+              }
+            ],
+            "metadata": {
+              "preview": "\"\"\"Compara as variantes de busca no nível do capítulo (Hit@5, Hit@10, MRR e Recall@10).\n\nUso:  python src/evaluate.py              # tabela comparando todas as variantes\n      python src/evaluate.py --detail E   # mostra também, por pergunta, o que a variante E retornou\nLê eval/questions.json:\n  [{\"question\": \"...\", \"relevant_chapters\": [32, 43], \"note\": \"opcional\"}, ...]\nPerguntas com \"relevant_chapters\" vazio são ignoradas.\n\"\"\"\n\nimport json\nimport sys\nfrom pathlib import Path\n\nfrom search import VARIANTS, VariantUnavailable, search\n\nQUESTIONS_PATH = Path(\"eval/questions.json\")\nK = 10\n\n\ndef run_variant(questions, variant):",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\ralph\\develop\\MachadoAI\\src\\evaluate.py",
+                "text": "\"\"\"Compara as variantes de busca no nível do capítulo (Hit@5, Hit@10, MRR e Recall@10).\n\nUso:  python src/evaluate.py              # tabela comparando todas as variantes\n      python src/evaluate.py --detail E   # mostra também, por pergunta, o que a variante E retornou\nLê eval/questions.json:\n  [{\"question\": \"...\", \"relevant_chapters\": [32, 43], \"note\": \"opcional\"}, ...]\nPerguntas com \"relevant_chapters\" vazio são ignoradas.\n\"\"\"\n\nimport json\nimport sys\nfrom pathlib import Path\n\nfrom search import VARIANTS, VariantUnavailable, search\n\nQUESTIONS_PATH = Path(\"eval/questions.json\")\nK = 10\n\n\ndef run_variant(questions, variant):\n    \"\"\"Devolve (ranks, recalls, linhas): rank do 1º capítulo relevante (ou None) por pergunta.\"\"\"\n    ranks, recalls, detail = [], [], []\n    for q in questions:\n        rows = search(q[\"question\"], limit=K, variant=variant)\n        relevant = set(q[\"relevant_chapters\"])\n        rank = next(\n            (i for i, r in enumerate(rows, 1) if r[\"chapter\"] in relevant), None\n        )\n        ranks.append(rank)\n        recalls.append(len({r[\"chapter\"] for r in rows} & relevant) / len(relevant))\n        detail.append([r[\"chapter\"] for r in rows])\n    return ranks, recalls, detail\n\n\ndef metrics(ranks, recalls):\n    n = len(ranks)\n    return {\n        \"Hit@5\": sum(1 for r in ranks if r and r <= 5) / n,\n        \"Hit@10\": sum(1 for r in ranks if r) / n,\n        \"MRR\": sum(1 / r for r in ranks if r) / n,\n        \"Recall@10\": sum(recalls) / n,\n    }\n\n\ndef main():\n    args = sys.argv[1:]\n    detail_variant = (\n        args[1].upper() if len(args) >= 2 and args[0] == \"--detail\" else None\n    )\n\n    items = json.loads(QUESTIONS_PATH.read_text(encoding=\"utf-8\"))\n    labeled = [q for q in items if q.get(\"relevant_chapters\")]\n    if not labeled:\n        print(\"Nenhuma pergunta com relevant_chapters preenchido.\")\n        return\n\n    results, details = {}, {}\n    for key in VARIANTS:\n        try:\n            ranks, recalls, det = run_variant(labeled, key)\n        except VariantUnavailable as e:\n            print(f\"(variante {key} ignorada: {e})\")\n            continue\n        results[key] = (ranks, metrics(ranks, recalls))\n        details[key] = det\n\n    keys = list(results)\n    print(\n        \"\\nPosição do 1º capítulo relevante por pergunta ('-' = não apareceu nos 10 primeiros):\"\n    )\n    print(\"  #  \" + \"  \".join(f\"{k:>2}\" for k in keys) + \"   pergunta\")\n    for i, q in enumerate(labeled):\n        cells = \"  \".join(f\"{(results[k][0][i] or '-')!s:>2}\" for k in keys)\n        print(f\"{i + 1:3d}  {cells}   {q['question'][:62]}\")\n\n    print(f\"\\n{'variante':38s} {'Hit@5':>6} {'Hit@10':>7} {'MRR':>6} {'Recall@10':>10}\")\n    for k in keys:\n        m = results[k][1]\n        print(\n            f\"{k + ' ' + VARIANTS[k]['label']:38s} {m['Hit@5']:6.2f} {m['Hit@10']:7.2f} \"\n            f\"{m['MRR']:6.2f} {m['Recall@10']:10.2f}\"\n        )\n    print(\n        f\"\\n({len(labeled)} perguntas avaliadas, {len(items) - len(labeled)} sem gabarito)\"\n    )\n\n    if detail_variant in details:\n        print(\n            f\"\\nDetalhe da variante {detail_variant} (capítulos retornados, em ordem):\"\n        )\n        for q, chapters in zip(labeled, details[detail_variant]):\n            print(f\"  {q['question'][:60]:60s} → {chapters}\")\n\n\nif __name__ == \"__main__\":\n    main()",
+                "lineStart": 1,
+                "lineEnd": 96,
+                "totalLines": 96,
+                "truncated": false
+              }
+            }
+          },
+          "time": {
+            "created": 1798239835348,
+            "completed": 1798239835367
+          }
+        },
+        {
+          "type": "tool",
+          "id": "giFNKesID9MT2vuc",
+          "name": "glob",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "*"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "C:\\Users\\ralph\\develop\\MachadoAI\\requirements.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\.gitignore\nC:\\Users\\ralph\\develop\\MachadoAI\\test\\test_chapters.py\nC:\\Users\\ralph\\develop\\MachadoAI\\README.md\nC:\\Users\\ralph\\develop\\MachadoAI\\eval\\questions.json\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\extract.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\evaluate.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\db.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\check_labels.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\search.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\inspect_pdf.py\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\textnorm.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\pyvenv.cfg\nC:\\Users\\ralph\\develop\\MachadoAI\\test\\__pycache__\\test_chapters.cpython-312-pytest-9.2.0.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\tabulate.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pythonw.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\python.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pytest.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pymupdf.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pymupdf-config.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pygmentize.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\py.test.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pip3.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pip3.12.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\pip.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\onnxruntime_test.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\numpy-config.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\f2py.exe\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\deactivate.bat\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\Activate.ps1\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\activate.bat\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Scripts\\activate\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\__pycache__\\textnorm.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\src\\__pycache__\\search.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\raw\\domCasmurro.pdf\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\raw\\domCasmurroFicha.pdf\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\paragraphs.sample.json\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\paragraphs.json\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\machado.db\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\domCasmurroFicha.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\domCasmurro.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\data\\processed\\capitulos.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\__pycache__\\py.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy-1.7.0.dist-info\\WHEEL\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy-1.7.0.dist-info\\top_level.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy-1.7.0.dist-info\\RECORD\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy-1.7.0.dist-info\\METADATA\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy-1.7.0.dist-info\\licenses\\LICENSE\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy-1.7.0.dist-info\\INSTALLER\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\networkx-3.7.dist-info\\WHEEL\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\networkx-3.7.dist-info\\top_level.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\networkx-3.7.dist-info\\RECORD\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\networkx-3.7.dist-info\\METADATA\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\onnxruntime-1.32.0.dist-info\\WHEEL\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\onnxruntime-1.32.0.dist-info\\top_level.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\onnxruntime-1.32.0.dist-info\\RECORD\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\onnxruntime-1.32.0.dist-info\\METADATA\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\onnxruntime-1.32.0.dist-info\\INSTALLER\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\onnxruntime-1.32.0.dist-info\\entry_points.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\flatbuffers-25.12.19.dist-info\\WHEEL\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\flatbuffers-25.12.19.dist-info\\top_level.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\flatbuffers-25.12.19.dist-info\\RECORD\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\flatbuffers-25.12.19.dist-info\\METADATA\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\flatbuffers-25.12.19.dist-info\\INSTALLER\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pymupdf_layout-2.2.dist-info\\WHEEL\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pymupdf_layout-2.2.dist-info\\RECORD\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pymupdf_layout-2.2.dist-info\\METADATA\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pymupdf_layout-2.2.dist-info\\INSTALLER\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\snowballstemmer-3.2.1.dist-info\\WHEEL\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\snowballstemmer-3.2.1.dist-info\\top_level.txt\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\snowballstemmer-3.2.1.dist-info\\REQUESTED\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\snowballstemmer-3.2.1.dist-info\\RECORD\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\snowballstemmer-3.2.1.dist-info\\METADATA\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\__init__.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\_warnings.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\_tracing.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\_result.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\_manager.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\_impl.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\_hooks.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\_execution.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\_decorators.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\_config.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\_compat.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\_callers.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__pycache__\\_caller.cpython-312.pyc\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\__init__.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\_warnings.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\_tracing.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\_result.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\_manager.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\_impl.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\_hooks.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\_execution.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\_decorators.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\_config.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\_compat.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\_callers.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\_caller.py\nC:\\Users\\ralph\\develop\\MachadoAI\\.venv\\Lib\\site-packages\\pluggy\\py.typed\n\n(Results are truncated: showing first 100 results. Consider using a more specific path or pattern.)"
+              }
+            ],
+            "metadata": {
+              "count": 100,
+              "truncated": true
+            }
+          },
+          "time": {
+            "created": 1798239835354,
+            "completed": 1798239835525
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "fa28a6b541d23d3172e13733f8e7e14f84dd9ad5",
+        "end": "fa28a6b541d23d3172e13733f8e7e14f84dd9ad5"
+      },
+      "finish": "tool-calls",
+      "cost": 0.014451,
+      "tokens": {
+        "input": 8949,
+        "output": 51,
+        "reasoning": 86,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_2af7256d6001JdxYbcmoQPVsPq",
+      "time": {
+        "created": 1798239835862,
+        "completed": 1798239841259
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "tool",
+          "id": "OoMkqV7kO3YyR3qU",
+          "name": "read",
+          "native": {
+            "google": {
+              "thoughtSignature": "EpEGCo4GAVjVB3uaIOjrYAuDWxatHL9hksIXceXUu2ZLo9jvfpIr5U0Xv5SBZhoRcVjZtzw5NXTvJC7O3KE9fZ4ARK/uCftVe0dSURydGsf3ONDWybPgX0hX3M6ehd4c+rZeaV0bNPw9UnZSsCz9ymhvwUmKTp3saO9V+/cpdquBORPBIIqEBF+VVp+2PTGNM4EzvtNdJcoPOGRUjG5SYdvgKJuCEb5cK7OzXBWEGWMJjqQFh+CoPVhlTENL6F6hQbYz2Agf7/bwt3M07O98dAFRnTfNMB9/DXZNXroPoJEByI9F3DSM+BR+gALfcje1AEEaYKXq0F7N9atq441sfG3Fq7++iQ4VUoEGP6nF27YuhcNQoEhj3B5Pv6acJW4Y4UVaiNwfuQCiJWPeYG0J54zDFkjijDnJO/ME8kMc3mhFn9ldoBQFhJSvYZXgbKuGcIvhCJUqgW8IW1spyJbDHO1gRYsFlbxI/IUn/xoQD8zereKK5hbDm0Wfcj6L9VuUB4tvG5AuLEbCzZAUiPSfTr0NIBb83V+CkUPWYUBwOBoW2VLcTRliUxP9pWPkf0wDKMQN9/4oSpOAvIUmsDaeCKHgjNTEbRkIpF8WciUvVNsWHslsUZAvQnTCc6ncmXJvEx4Iu7leH4+xvAzUsrF+ep+aZaYp5DHzo8JowSAU/eMDjO7FUcBVys+8b/NYwQFHy8f4Wb7Hu/XOe4qnkz5BcwmIvG3C0MWuAfKOIJXjK3HSNz5Z9nuDo3pRbV2GfS0hgTvyZ2G7UWeWh8jVxvy8qy7afvUL3k2JZ04UqosOQ0ptib+4MSU/DKAP3Gp0DmfqTMGs7M/cGA99cuCSXTxEUMQ6YI4HVR76AGeacrriLJqydylDiYsahy4e9Ke/ILC/CNI5Gx/ONFYWRoOajsKCnMMFytVkDTEDNcVqek70hT0ExHrpf/NB8c7y5sCD8VLiZ4MEZhS9Py/stNTJsvRAjjXM1Y6DCqm7EmqMLvXCMB7XYwX/FlX48aF7NgrB/7PhUy8q4RjURqMIjSBN3t8lbaTbRLY="
+            }
+          },
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\ralph\\develop\\MachadoAI\\README.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "<path>C:\\Users\\ralph\\develop\\MachadoAI\\README.md</path>\n<type>file</type>\n<content>\n1: # MachadoAI\n\n(End of file - total 1 lines)\n</content>"
+              }
+            ],
+            "metadata": {
+              "preview": "# MachadoAI",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\ralph\\develop\\MachadoAI\\README.md",
+                "text": "# MachadoAI",
+                "lineStart": 1,
+                "lineEnd": 1,
+                "totalLines": 1,
+                "truncated": false
+              }
+            }
+          },
+          "time": {
+            "created": 1798239840016,
+            "completed": 1798239840026
+          }
+        },
+        {
+          "type": "tool",
+          "id": "kqEcLbrYbskLtYJ4",
+          "name": "bash",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "& \".venv\\Scripts\\python.exe\" src/evaluate.py"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "\r\nPosi��o do 1� cap�tulo relevante por pergunta ('-' = n�o apareceu nos 10 primeiros):\r\n  #   A   B   C   D   E   F   G   pergunta\r\n  1   1   5   1   1   1   1   1   Onde aparece a express�o olhos de ressaca?\r\n  2   1   1   1   1   1   1   1   De onde vem o apelido Dom Casmurro?\r\n  3   -   3   3   2   1   3   1   Quem � Jos� Dias e qual � o papel dele na casa e na vida de Be\r\n  4   1   1   1   1   1   1   1   Como era Tio Cosme e qual era a rela��o dele com Bentinho e co\r\n  5   1   1   1   2   1   1   1   Como D. Gl�ria � retratada e por que ela insiste tanto em colo\r\n  6   8   9   7   5   7   7   7   Quem � Escobar e como come�a a amizade dele com Bentinho no se\r\n  7   2   1   1   2   2   1   2   Como morre Escobar e qual � o clima no enterro?\r\n  8   -   -   -   -   -   -   -   O que acontece no vel�rio de Escobar quando Capitu olha para o\r\n  9   -   2   2   3   3   2   3   Como surge e como se desenvolve o ci�me de Bentinho ao longo d\r\n 10   -   7   1   3   4   1   4   De que maneira a dissimula��o aparece na hist�ria, tanto em Ca\r\n 11   1   1   1   1   1   1   1   Por que os olhos de Capitu s�o comparados a 'olhos de cigana o\r\n 12   6   9   9   -   -   9   -   Como Bentinho e Capitu se declaram e selam o namoro ainda adol\r\n 13   1   1   1   1   1   1   1   O que � o juramento do po�o e o que ele representa para Bentin\r\n 14   3   2   1   1   1   1   1   Como Bentinho tenta escapar do semin�rio e qual � a ideia do '\r\n 15   1   1   1   1   1   1   1   Qual � a teoria de que 'a vida � uma �pera' apresentada pelo v\r\n 16   1   1   1   1   1   1   1   Por que Bentinho constr�i no Engenho Novo uma casa igual � da \r\n 17   1   1   1   1   1   1   1   Qual � o epis�dio do 'tratado' no semin�rio depois que Bentinh\r\n 18   2   1   1   1   1   1   1   Como nasce Ezequiel e por que a semelhan�a dele com Escobar ab\r\n 19   -   3   1   1   1   1   1   O que acontece na cena em que Bentinho vai ao teatro assistir \r\n 20   5   2   4   4   4   4   4   Como termina a hist�ria de Ezequiel e qual � a conclus�o de Be\r\n\r\nvariante                                Hit@5  Hit@10    MRR  Recall@10\r\nA par�grafos (baseline)                  0.65    0.75   0.54       0.46\r\nB passagens (sem t�tulo)                 0.80    0.95   0.64       0.48\r\nC + t�tulo do cap�tulo                   0.85    0.95   0.77       0.48\r\nD + radicais (stemming)                  0.90    0.90   0.68       0.48\r\nE + frases exatas                        0.85    0.90   0.72       0.50\r\nF C + m�x. 2 por cap�tulo                0.85    0.95   0.77       0.49\r\nG E + m�x. 2 por cap�tulo                0.85    0.90   0.72       0.51\r\n\r\n(20 perguntas avaliadas, 0 sem gabarito)\r\n"
+              }
+            ],
+            "metadata": {
+              "output": "\r\nPosi��o do 1� cap�tulo relevante por pergunta ('-' = n�o apareceu nos 10 primeiros):\r\n  #   A   B   C   D   E   F   G   pergunta\r\n  1   1   5   1   1   1   1   1   Onde aparece a express�o olhos de ressaca?\r\n  2   1   1   1   1   1   1   1   De onde vem o apelido Dom Casmurro?\r\n  3   -   3   3   2   1   3   1   Quem � Jos� Dias e qual � o papel dele na casa e na vida de Be\r\n  4   1   1   1   1   1   1   1   Como era Tio Cosme e qual era a rela��o dele com Bentinho e co\r\n  5   1   1   1   2   1   1   1   Como D. Gl�ria � retratada e por que ela insiste tanto em colo\r\n  6   8   9   7   5   7   7   7   Quem � Escobar e como come�a a amizade dele com Bentinho no se\r\n  7   2   1   1   2   2   1   2   Como morre Escobar e qual � o clima no enterro?\r\n  8   -   -   -   -   -   -   -   O que acontece no vel�rio de Escobar quando Capitu olha para o\r\n  9   -   2   2   3   3   2   3   Como surge e como se desenvolve o ci�me de Bentinho ao longo d\r\n 10   -   7   1   3   4   1   4   De que maneira a dissimula��o aparece na hist�ria, tanto em Ca\r\n 11   1   1   1   1   1   1   1   Por que os olhos de Capitu s�o comparados a 'olhos de cigana o\r\n 12   6   9   9   -   -   9   -   Como Bentinho e Capitu se declaram e selam o namoro ainda adol\r\n 13   1   1   1   1   1   1   1   O que � o juramento do po�o e o que ele representa para Bentin\r\n 14   3   2   1   1   1   1   1   Como Bentinho tenta escapar do semin�rio e qual � a ideia do '\r\n 15   1   1   1   1   1   1   1   Qual � a teoria de que 'a vida � uma �pera' apresentada pelo v\r\n 16   1   1   1   1   1   1   1   Por que Bentinho constr�i no Engenho Novo uma casa igual � da \r\n 17   1   1   1   1   1   1   1   Qual � o epis�dio do 'tratado' no semin�rio depois que Bentinh\r\n 18   2   1   1   1   1   1   1   Como nasce Ezequiel e por que a semelhan�a dele com Escobar ab\r\n 19   -   3   1   1   1   1   1   O que acontece na cena em que Bentinho vai ao teatro assistir \r\n 20   5   2   4   4   4   4   4   Como termina a hist�ria de Ezequiel e qual � a conclus�o de Be\r\n\r\nvariante                                Hit@5  Hit@10    MRR  Recall@10\r\nA par�grafos (baseline)                  0.65    0.75   0.54       0.46\r\nB passagens (sem t�tulo)                 0.80    0.95   0.64       0.48\r\nC + t�tulo do cap�tulo                   0.85    0.95   0.77       0.48\r\nD + radicais (stemming)                  0.90    0.90   0.68       0.48\r\nE + frases exatas                        0.85    0.90   0.72       0.50\r\nF C + m�x. 2 por cap�tulo                0.85    0.95   0.77       0.49\r\nG E + m�x. 2 por cap�tulo                0.85    0.90   0.72       0.51\r\n\r\n(20 perguntas avaliadas, 0 sem gabarito)\r\n",
+              "exit": 0,
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1798239840052,
+            "completed": 1798239840917
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "fa28a6b541d23d3172e13733f8e7e14f84dd9ad5",
+        "end": "fa28a6b541d23d3172e13733f8e7e14f84dd9ad5"
+      },
+      "finish": "tool-calls",
+      "cost": 0.00919575,
+      "tokens": {
+        "input": 4628,
+        "output": 63,
+        "reasoning": 148,
+        "cache": {
+          "read": 8950,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_2af726bed001iF9Lp3MCgGVY9Z",
+      "time": {
+        "created": 1798239841261,
+        "completed": 1798239844946
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "tool",
+          "id": "JSR3otIdLEaXtDUh",
+          "name": "bash",
+          "native": {
+            "google": {
+              "thoughtSignature": "EtoFCtcFAVjVB3uGxn4U+fWW4XKsQfhDed/KzHzO1FXAn2aiVOMzN21KNhBRVJwkUGVsEGkt8KfHYU1vfdti5uNmY/JzdSRPeaWqueQEnO5puV7WK3vP8Iqg3Zr7JRiU9Eyz54H/EJ1twGflI5mfrcgoa0X7QTpVapW8XUXnzYMym9OxfrIlaD4aVoBuCxEl/CHHVrn4na9Fls+woWfKaP/dtKnDsWVBVePKSbMJZEixiVF7glEnehT1yY2iC8S9XePOv+O+E4oTc1dJ0eE2BClT4J46Vtor00m8xTb9Mo/5taUdTEFIEG/hLM1w1t0iEeN8DaldrpncCmsKjc4Q8T/4kzotyiTRD6dQe0WX2WofqT5csJsbOnPZdCbXzfQLAVubWYcpnw7za597xC6ckR3JgZ+0Am2jTWnbo3Llg+94pWXc3qjrIJNgYAzJVM+rgm9xCaQqzlO9ZBPdar6wdwMvb3auEfDtPFE2OO/3ye9fRmNzTA9e4WehWDuZj+8H6DfOqhgb89Uv3QbEud3mLQXzxFrCCTnOxkDbXGo90J5kR7qA71+vBfe2XRvcgJGVtvoTGWYqLEVfSz3adVu3+s5axCmO2VHbaM9fF2n6XuJbXofWhUPnhb/Sn1gglap7dwxfeT2NlCcur8jy4grVdn8pzUHxB+g96CucIxwjKwRkERznz7yKxv509rcVohX4MZaR4M7BEmV18yi9tD9PpheKKw6eG1t37PYtiC7wsghK55fwFVwN4ygrYd/H99TT37zvqoK2CUD1dGNQ7CRk1L/XYz4wttWMQB9cyIHz4vOu0jr5cxjWHv0SSBrJUU7HbyAF2AXXHV92+AN8Zsqhr+nodE53gxUoN7tZMDTegF3Q6pRqdadcnZ+8fmKmWbDe4ohL2AxOy7MmBhMCy7IfgzXv9VALRk+mPkVHhsyMajuJ3s1J9cTRZCCQ5itKwiu58MRQUB8GrU1ZdxNgyQ=="
+            }
+          },
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING = \"utf-8\"; & \".venv\\Scripts\\python.exe\" src/evaluate.py"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "\r\nPosição do 1º capítulo relevante por pergunta ('-' = não apareceu nos 10 primeiros):\r\n  #   A   B   C   D   E   F   G   pergunta\r\n  1   1   5   1   1   1   1   1   Onde aparece a expressão olhos de ressaca?\r\n  2   1   1   1   1   1   1   1   De onde vem o apelido Dom Casmurro?\r\n  3   -   3   3   2   1   3   1   Quem é José Dias e qual é o papel dele na casa e na vida de Be\r\n  4   1   1   1   1   1   1   1   Como era Tio Cosme e qual era a relação dele com Bentinho e co\r\n  5   1   1   1   2   1   1   1   Como D. Glória é retratada e por que ela insiste tanto em colo\r\n  6   8   9   7   5   7   7   7   Quem é Escobar e como começa a amizade dele com Bentinho no se\r\n  7   2   1   1   2   2   1   2   Como morre Escobar e qual é o clima no enterro?\r\n  8   -   -   -   -   -   -   -   O que acontece no velório de Escobar quando Capitu olha para o\r\n  9   -   2   2   3   3   2   3   Como surge e como se desenvolve o ciúme de Bentinho ao longo d\r\n 10   -   7   1   3   4   1   4   De que maneira a dissimulação aparece na história, tanto em Ca\r\n 11   1   1   1   1   1   1   1   Por que os olhos de Capitu são comparados a 'olhos de cigana o\r\n 12   6   9   9   -   -   9   -   Como Bentinho e Capitu se declaram e selam o namoro ainda adol\r\n 13   1   1   1   1   1   1   1   O que é o juramento do poço e o que ele representa para Bentin\r\n 14   3   2   1   1   1   1   1   Como Bentinho tenta escapar do seminário e qual é a ideia do '\r\n 15   1   1   1   1   1   1   1   Qual é a teoria de que 'a vida é uma ópera' apresentada pelo v\r\n 16   1   1   1   1   1   1   1   Por que Bentinho constrói no Engenho Novo uma casa igual à da \r\n 17   1   1   1   1   1   1   1   Qual é o episódio do 'tratado' no seminário depois que Bentinh\r\n 18   2   1   1   1   1   1   1   Como nasce Ezequiel e por que a semelhança dele com Escobar ab\r\n 19   -   3   1   1   1   1   1   O que acontece na cena em que Bentinho vai ao teatro assistir \r\n 20   5   2   4   4   4   4   4   Como termina a história de Ezequiel e qual é a conclusão de Be\r\n\r\nvariante                                Hit@5  Hit@10    MRR  Recall@10\r\nA parágrafos (baseline)                  0.65    0.75   0.54       0.46\r\nB passagens (sem título)                 0.80    0.95   0.64       0.48\r\nC + título do capítulo                   0.85    0.95   0.77       0.48\r\nD + radicais (stemming)                  0.90    0.90   0.68       0.48\r\nE + frases exatas                        0.85    0.90   0.72       0.50\r\nF C + máx. 2 por capítulo                0.85    0.95   0.77       0.49\r\nG E + máx. 2 por capítulo                0.85    0.90   0.72       0.51\r\n\r\n(20 perguntas avaliadas, 0 sem gabarito)\r\n"
+              }
+            ],
+            "metadata": {
+              "output": "\r\nPosição do 1º capítulo relevante por pergunta ('-' = não apareceu nos 10 primeiros):\r\n  #   A   B   C   D   E   F   G   pergunta\r\n  1   1   5   1   1   1   1   1   Onde aparece a expressão olhos de ressaca?\r\n  2   1   1   1   1   1   1   1   De onde vem o apelido Dom Casmurro?\r\n  3   -   3   3   2   1   3   1   Quem é José Dias e qual é o papel dele na casa e na vida de Be\r\n  4   1   1   1   1   1   1   1   Como era Tio Cosme e qual era a relação dele com Bentinho e co\r\n  5   1   1   1   2   1   1   1   Como D. Glória é retratada e por que ela insiste tanto em colo\r\n  6   8   9   7   5   7   7   7   Quem é Escobar e como começa a amizade dele com Bentinho no se\r\n  7   2   1   1   2   2   1   2   Como morre Escobar e qual é o clima no enterro?\r\n  8   -   -   -   -   -   -   -   O que acontece no velório de Escobar quando Capitu olha para o\r\n  9   -   2   2   3   3   2   3   Como surge e como se desenvolve o ciúme de Bentinho ao longo d\r\n 10   -   7   1   3   4   1   4   De que maneira a dissimulação aparece na história, tanto em Ca\r\n 11   1   1   1   1   1   1   1   Por que os olhos de Capitu são comparados a 'olhos de cigana o\r\n 12   6   9   9   -   -   9   -   Como Bentinho e Capitu se declaram e selam o namoro ainda adol\r\n 13   1   1   1   1   1   1   1   O que é o juramento do poço e o que ele representa para Bentin\r\n 14   3   2   1   1   1   1   1   Como Bentinho tenta escapar do seminário e qual é a ideia do '\r\n 15   1   1   1   1   1   1   1   Qual é a teoria de que 'a vida é uma ópera' apresentada pelo v\r\n 16   1   1   1   1   1   1   1   Por que Bentinho constrói no Engenho Novo uma casa igual à da \r\n 17   1   1   1   1   1   1   1   Qual é o episódio do 'tratado' no seminário depois que Bentinh\r\n 18   2   1   1   1   1   1   1   Como nasce Ezequiel e por que a semelhança dele com Escobar ab\r\n 19   -   3   1   1   1   1   1   O que acontece na cena em que Bentinho vai ao teatro assistir \r\n 20   5   2   4   4   4   4   4   Como termina a história de Ezequiel e qual é a conclusão de Be\r\n\r\nvariante                                Hit@5  Hit@10    MRR  Recall@10\r\nA parágrafos (baseline)                  0.65    0.75   0.54       0.46\r\nB passagens (sem título)                 0.80    0.95   0.64       0.48\r\nC + título do capítulo                   0.85    0.95   0.77       0.48\r\nD + radicais (stemming)                  0.90    0.90   0.68       0.48\r\nE + frases exatas                        0.85    0.90   0.72       0.50\r\nF C + máx. 2 por capítulo                0.85    0.95   0.77       0.49\r\nG E + máx. 2 por capítulo                0.85    0.90   0.72       0.51\r\n\r\n(20 perguntas avaliadas, 0 sem gabarito)\r\n",
+              "exit": 0,
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1798239843947,
+            "completed": 1798239844617
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "fa28a6b541d23d3172e13733f8e7e14f84dd9ad5",
+        "end": "fa28a6b541d23d3172e13733f8e7e14f84dd9ad5"
+      },
+      "finish": "tool-calls",
+      "cost": 0.007265175,
+      "tokens": {
+        "input": 3367,
+        "output": 59,
+        "reasoning": 121,
+        "cache": {
+          "read": 11529,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_2af727a54001Qa41BxGuBKVz3D",
+      "time": {
+        "created": 1798239844948,
+        "completed": 1798239848473
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Resultado de `.venv\\Scripts\\python.exe src/evaluate.py` (20 perguntas avaliadas, 0 sem gabarito):\n\n| Variante | Hit@5 | Hit@10 | MRR | Recall@10 |\n| :--- | :---: | :---: | :---: | :---: |\n| A parágrafos (baseline) | 0.65 | 0.75 | 0.54 | 0.46 |\n| B passagens (sem título) | 0.80 | 0.95 | 0.64 | 0.48 |\n| C + título do capítulo | 0.85 | 0.95 | **0.77** | 0.48 |\n| D + radicais (stemming) | **0.90** | 0.90 | 0.68 | 0.48 |\n| E + frases exatas | 0.85 | 0.90 | 0.72 | 0.50 |\n| F C + máx. 2 por capítulo | 0.85 | **0.95** | **0.77** | 0.49 |\n| G E + máx. 2 por capítulo | 0.85 | 0.90 | 0.72 | **0.51** |\n\n- **Melhor equilíbrio geral:** `F` (`C + máx. 2 por capítulo`) e `C` (Hit@10 0.95, MRR 0.77).\n- **Melhor Hit@5:** `D` (0.90); **melhor Recall@10:** `G` (0.51).\n- **Única falha em todas as variantes:** pergunta 8 (*velório de Escobar / Capitu olha para o cadáver*). A pergunta 12 (*Bentinho e Capitu se declaram*) também falha em `D`, `E` e `G` (aparece em 9º em `B`/`C`/`F` e 6º em `A`).\n\nPosso rodar `--detail <VARIANTE>` se quiser inspecionar os capítulos retornados."
+        }
+      ],
+      "snapshot": {
+        "start": "fa28a6b541d23d3172e13733f8e7e14f84dd9ad5",
+        "end": "fa28a6b541d23d3172e13733f8e7e14f84dd9ad5"
+      },
+      "finish": "stop",
+      "cost": 0.010061475,
+      "tokens": {
+        "input": 3163,
+        "output": 488,
+        "reasoning": 92,
+        "cache": {
+          "read": 12893,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_2af727a54001MkjUVMqhCW4IMc",
+      "time": {
+        "created": 1798239844948
+      },
+      "type": "system",
+      "text": "The available tools have changed.\n\nThe `bash` tool is now `shell` and must be called by that name.\n\nThe `read` tool now takes `path` instead of `filePath`."
+    }
+  ]
+}

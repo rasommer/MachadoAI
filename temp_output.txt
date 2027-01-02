@@ -1,0 +1,719 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\ralph\develop\MachadoAI
+plugins: anyio-4.16.0, huggingface_hub-2.8.0
+collected 77 items
+
+test\test_chapters.py .....                                              [  6%]
+test\test_dc_extractor.py .                                              [  7%]
+test\test_evaluate.py ......                                             [ 15%]
+test\test_hybrid.py .........                                            [ 27%]
+test\test_ingest_local.py .F.FFF...                                      [ 38%]
+test\test_llm.py .........                                               [ 50%]
+test\test_mpbc_extractor.py ...                                          [ 54%]
+test\test_qb_extractor.py .                                              [ 55%]
+test\test_server.py .......                                              [ 64%]
+test\test_summarize.py ...........                                       [ 79%]
+test\test_work_extractors.py .....                                       [ 85%]
+test\test_work_filter.py ...........                                     [100%]
+
+================================== FAILURES ===================================
+____________ test_extract_epub_reads_spine_chapters_and_paragraphs ____________
+
+tmp_path = WindowsPath('C:/Users/ralph/AppData/Local/Temp/pytest-of-ralph/pytest-60/test_extract_epub_reads_spine_0')
+
+    def test_extract_epub_reads_spine_chapters_and_paragraphs(tmp_path):
+        epub = tmp_path / "book.epub"
+        write_epub(epub)
+    
+>       paragraphs, report = extract_epub(
+                             ^^^^^^^^^^^^
+            epub, work_id="QB", work_title="Quincas Borba"
+        )
+E       NameError: name 'extract_epub' is not defined
+
+test\test_ingest_local.py:74: NameError
+__________ test_ingest_epub_replaces_same_work_and_preserves_others ___________
+
+tmp_path = WindowsPath('C:/Users/ralph/AppData/Local/Temp/pytest-of-ralph/pytest-60/test_ingest_epub_replaces_same0')
+
+    def test_ingest_epub_replaces_same_work_and_preserves_others(tmp_path):
+        epub = tmp_path / "book.epub"
+        write_epub(epub)
+        paragraphs_path = tmp_path / "paragraphs.json"
+        paragraphs_path.write_text(
+            json.dumps(
+                [
+                    {"id": "DC-001-p01", "text": "Dom Casmurro"},
+                    {"id": "QB-001-p01", "text": "Versπo anterior"},
+                ]
+            ),
+            encoding="utf-8",
+        )
+    
+>       count = ingest_local.ingest_epub(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+            epub,
+            work_id="QB",
+            title="Quincas Borba",
+            paragraphs_path=paragraphs_path,
+        )
+E       AttributeError: module 'ingest_local' has no attribute 'ingest_epub'. Did you mean: 'ingest_pdf'?
+
+test\test_ingest_local.py:129: AttributeError
+___________ test_ingest_pdf_replaces_same_work_and_preserves_others ___________
+
+self = Document('C:\Users\ralph\AppData\Local\Temp\pytest-of-ralph\pytest-60\test_ingest_pdf_replaces_same_0\quincas_borba.pdf')
+filename = 'C:\\Users\\ralph\\AppData\\Local\\Temp\\pytest-of-ralph\\pytest-60\\test_ingest_pdf_replaces_same_0\\quincas_borba.pdf'
+stream = None, filetype = None, rect = None, width = 0, height = 0
+fontsize = 11, archive = Archive, sub-archives: 0
+
+    def __init__(self, filename=None, stream=None, filetype=None, rect=None, width=0, height=0, fontsize=11, archive=None):
+        """Creates a document. Use 'open' as a synonym.
+    
+        Notes:
+            Basic usages:
+            open() - new PDF document
+            open(filename) - string or pathlib.Path, must have supported
+                    file extension.
+            open(type, buffer) - type: valid extension, buffer: bytes object.
+            open(stream=buffer, filetype=type) - keyword version of previous.
+            open(filename, fileype=type) - filename with unrecognized extension.
+            rect, width, height, fontsize: layout reflowable document
+            on open (e.g. EPUB). Ignored if n/a.
+        """
+        # We temporarily set JM_mupdf_show_errors=0 while we are constructing,
+        # then restore its original value in a `finally:` block.
+        #
+        global JM_mupdf_show_errors
+        JM_mupdf_show_errors_old = JM_mupdf_show_errors
+        JM_mupdf_show_errors = 0
+    
+        try:
+            self.is_closed    = False
+            self.is_encrypted = False
+            self.is_encrypted = False
+            self.metadata    = None
+            self.FontInfos   = []
+            self.Graftmaps   = {}
+            self.ShownPages  = {}
+            self.InsertedImages  = {}
+            self._page_refs  = weakref.WeakValueDictionary()
+            if isinstance(filename, mupdf.PdfDocument):
+                pdf_document = filename
+                self.this = pdf_document
+                self.this_is_pdf = True
+                return
+    
+            w = width
+            h = height
+            r = JM_rect_from_py(rect)
+            if not mupdf.fz_is_infinite_rect(r):
+                w = r.x1 - r.x0
+                h = r.y1 - r.y0
+    
+            self._name = filename
+            self.stream = stream
+            if isinstance(archive, pathlib.Path):
+                archive = Archive(archive.name)
+            elif isinstance(archive, str):
+                archive = Archive(archive)
+            elif not archive:
+                archive = Archive()
+            elif not isinstance(archive, Archive):
+                raise TypeError(f"bad archive: {type(archive)=}.")
+            if stream is not None:
+                if filename is not None and filetype is None:
+                    # 2025-05-06: Use <filename> as the filetype. This is
+                    # reversing precedence - we used to use <filename> if both
+                    # were set.
+                    filetype = filename
+                if isinstance(stream, (bytes, memoryview)):
+                    pass
+                elif isinstance(stream, bytearray):
+                    stream = bytes(stream)
+                elif isinstance(stream, io.BytesIO):
+                    stream = stream.getvalue()
+                else:
+                    raise TypeError(f"bad stream: {type(stream)=}.")
+    
+                # this prevents bad things if original goes out of existence:
+                self.stream = stream
+    
+                assert isinstance(stream, (bytes, memoryview))
+                if len(stream) == 0:
+                    # MuPDF raise an exception for this but also generates
+                    # warnings, which is not very helpful for us. So instead we
+                    # raise a specific exception.
+                    raise EmptyFileError('Cannot open empty stream.')
+    
+                fz_stream = mupdf.fz_open_memory(mupdf.python_buffer_data(stream), len(stream))
+                try:
+                    doc = mupdf.fz_open_document_with_stream_and_dir(filetype if filetype else '', fz_stream, archive.this)
+                except Exception as e:
+                    if g_exceptions_verbose > 1:    exception_info()
+                    raise FileDataError('Failed to open stream') from e
+    
+            elif filename:
+                assert not stream
+                if isinstance(filename, str):
+                    pass
+                elif hasattr(filename, "absolute"):
+                    filename = str(filename)
+                elif hasattr(filename, "name"):
+                    filename = filename.name
+                else:
+                    raise TypeError(f"bad filename: {type(filename)=} {filename=}.")
+                self._name = filename
+    
+                # Generate our own specific exceptions. This avoids MuPDF
+                # generating warnings etc.
+                if not os.path.exists(filename):
+                    raise FileNotFoundError(f"no such file: '{filename}'")
+                elif not os.path.isfile(filename):
+                    raise FileDataError(f"'{filename}' is no file")
+                elif os.path.getsize(filename) == 0:
+                    raise EmptyFileError(f'Cannot open empty file: {filename=}.')
+    
+                if filetype:
+                    suffix = filetype
+                else:
+                    suffix = pathlib.Path(filename).suffix.strip(".")
+                try:
+                    fz_stream = mupdf.fz_open_file(filename)
+>                   doc = mupdf.fz_open_document_with_stream_and_dir(suffix, fz_stream, archive.this)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\pymupdf\__init__.py:3035: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+magic = 'pdf'
+stream = <pymupdf.mupdf.FzStream; proxy of <Swig Object of type 'mupdf::FzStream *' at 0x0000019439C730F0> >
+dir = <pymupdf.mupdf.FzArchive; proxy of <Swig Object of type 'mupdf::FzArchive *' at 0x00000194396AE6F0> >
+
+    def fz_open_document_with_stream_and_dir(magic, stream, dir):
+        r"""
+        Class-aware wrapper for `::fz_open_document_with_stream_and_dir()`.
+        	Open a document using the specified stream object rather than
+        	opening a file on disk.
+    
+        	magic: a string used to detect document type; either a file name
+        	or mime-type.
+    
+        	stream: a stream representing the contents of the document file.
+    
+        	dir: a 'directory context' for those filetypes that need it.
+    
+        	NOTE: The caller retains ownership of 'stream' and 'dir' - the document will
+        	take its own references if required.
+        """
+>       return _mupdf.fz_open_document_with_stream_and_dir(magic, stream, dir)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pymupdf.mupdf.FzErrorFormat: code=7: no objects found
+
+.venv\Lib\site-packages\pymupdf\mupdf.py:53204: FzErrorFormat
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('C:/Users/ralph/AppData/Local/Temp/pytest-of-ralph/pytest-60/test_ingest_pdf_replaces_same_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019439615AC0>
+
+    def test_ingest_pdf_replaces_same_work_and_preserves_others(tmp_path, monkeypatch):
+        pdf = tmp_path / "quincas_borba.pdf"
+        pdf.write_bytes(b"%PDF")
+        paragraphs_path = tmp_path / "paragraphs.json"
+        paragraphs_path.write_text(
+            json.dumps(
+                [
+                    {"id": "DC-001-p01", "text": "Dom Casmurro"},
+                    {"id": "QB-001-p01", "text": "Old version"},
+                ]
+            ),
+            encoding="utf-8",
+        )
+        extracted = [
+            {
+                "id": "QB-001-p01",
+                "work": "Quincas Borba",
+                "chapter": 1,
+                "chapter_title": "O comeτo",
+                "position": 1,
+                "text": "Nova versπo",
+            }
+        ]
+        monkeypatch.setattr(
+            ingest_local,
+            "extract_pdf",
+            Mock(
+                return_value=(
+                    extracted,
+                    {"chapter_numbers": [1]},
+                )
+            ),
+        )
+    
+>       count = ingest_local.ingest_pdf(
+            pdf,
+            work_id="QB",
+            title="Quincas Borba",
+            paragraphs_path=paragraphs_path,
+        )
+
+test\test_ingest_local.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\ingest_local.py:107: in ingest_pdf
+    return _ingest_source(
+src\ingest_local.py:62: in _ingest_source
+    paragraphs, report = work_extractor(
+src\works\qb.py:75: in extract_pdf
+    source_pages = read_lines(source_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+src\extract.py:65: in read_lines
+    with pymupdf.open(pdf_path) as doc:
+         ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = Document('C:\Users\ralph\AppData\Local\Temp\pytest-of-ralph\pytest-60\test_ingest_pdf_replaces_same_0\quincas_borba.pdf')
+filename = 'C:\\Users\\ralph\\AppData\\Local\\Temp\\pytest-of-ralph\\pytest-60\\test_ingest_pdf_replaces_same_0\\quincas_borba.pdf'
+stream = None, filetype = None, rect = None, width = 0, height = 0
+fontsize = 11, archive = Archive, sub-archives: 0
+
+    def __init__(self, filename=None, stream=None, filetype=None, rect=None, width=0, height=0, fontsize=11, archive=None):
+        """Creates a document. Use 'open' as a synonym.
+    
+        Notes:
+            Basic usages:
+            open() - new PDF document
+            open(filename) - string or pathlib.Path, must have supported
+                    file extension.
+            open(type, buffer) - type: valid extension, buffer: bytes object.
+            open(stream=buffer, filetype=type) - keyword version of previous.
+            open(filename, fileype=type) - filename with unrecognized extension.
+            rect, width, height, fontsize: layout reflowable document
+            on open (e.g. EPUB). Ignored if n/a.
+        """
+        # We temporarily set JM_mupdf_show_errors=0 while we are constructing,
+        # then restore its original value in a `finally:` block.
+        #
+        global JM_mupdf_show_errors
+        JM_mupdf_show_errors_old = JM_mupdf_show_errors
+        JM_mupdf_show_errors = 0
+    
+        try:
+            self.is_closed    = False
+            self.is_encrypted = False
+            self.is_encrypted = False
+            self.metadata    = None
+            self.FontInfos   = []
+            self.Graftmaps   = {}
+            self.ShownPages  = {}
+            self.InsertedImages  = {}
+            self._page_refs  = weakref.WeakValueDictionary()
+            if isinstance(filename, mupdf.PdfDocument):
+                pdf_document = filename
+                self.this = pdf_document
+                self.this_is_pdf = True
+                return
+    
+            w = width
+            h = height
+            r = JM_rect_from_py(rect)
+            if not mupdf.fz_is_infinite_rect(r):
+                w = r.x1 - r.x0
+                h = r.y1 - r.y0
+    
+            self._name = filename
+            self.stream = stream
+            if isinstance(archive, pathlib.Path):
+                archive = Archive(archive.name)
+            elif isinstance(archive, str):
+                archive = Archive(archive)
+            elif not archive:
+                archive = Archive()
+            elif not isinstance(archive, Archive):
+                raise TypeError(f"bad archive: {type(archive)=}.")
+            if stream is not None:
+                if filename is not None and filetype is None:
+                    # 2025-05-06: Use <filename> as the filetype. This is
+                    # reversing precedence - we used to use <filename> if both
+                    # were set.
+                    filetype = filename
+                if isinstance(stream, (bytes, memoryview)):
+                    pass
+                elif isinstance(stream, bytearray):
+                    stream = bytes(stream)
+                elif isinstance(stream, io.BytesIO):
+                    stream = stream.getvalue()
+                else:
+                    raise TypeError(f"bad stream: {type(stream)=}.")
+    
+                # this prevents bad things if original goes out of existence:
+                self.stream = stream
+    
+                assert isinstance(stream, (bytes, memoryview))
+                if len(stream) == 0:
+                    # MuPDF raise an exception for this but also generates
+                    # warnings, which is not very helpful for us. So instead we
+                    # raise a specific exception.
+                    raise EmptyFileError('Cannot open empty stream.')
+    
+                fz_stream = mupdf.fz_open_memory(mupdf.python_buffer_data(stream), len(stream))
+                try:
+                    doc = mupdf.fz_open_document_with_stream_and_dir(filetype if filetype else '', fz_stream, archive.this)
+                except Exception as e:
+                    if g_exceptions_verbose > 1:    exception_info()
+                    raise FileDataError('Failed to open stream') from e
+    
+            elif filename:
+                assert not stream
+                if isinstance(filename, str):
+                    pass
+                elif hasattr(filename, "absolute"):
+                    filename = str(filename)
+                elif hasattr(filename, "name"):
+                    filename = filename.name
+                else:
+                    raise TypeError(f"bad filename: {type(filename)=} {filename=}.")
+                self._name = filename
+    
+                # Generate our own specific exceptions. This avoids MuPDF
+                # generating warnings etc.
+                if not os.path.exists(filename):
+                    raise FileNotFoundError(f"no such file: '{filename}'")
+                elif not os.path.isfile(filename):
+                    raise FileDataError(f"'{filename}' is no file")
+                elif os.path.getsize(filename) == 0:
+                    raise EmptyFileError(f'Cannot open empty file: {filename=}.')
+    
+                if filetype:
+                    suffix = filetype
+                else:
+                    suffix = pathlib.Path(filename).suffix.strip(".")
+                try:
+                    fz_stream = mupdf.fz_open_file(filename)
+                    doc = mupdf.fz_open_document_with_stream_and_dir(suffix, fz_stream, archive.this)
+                except Exception as e:
+                    if g_exceptions_verbose > 1:    exception_info()
+>                   raise FileDataError(f'Failed to open file {filename!r} as type {suffix}.') from e
+E                   pymupdf.FileDataError: Failed to open file 'C:\\Users\\ralph\\AppData\\Local\\Temp\\pytest-of-ralph\\pytest-60\\test_ingest_pdf_replaces_same_0\\quincas_borba.pdf' as type pdf.
+
+.venv\Lib\site-packages\pymupdf\__init__.py:3038: FileDataError
+___________ test_ingest_pdf_rejects_pdf_without_recognized_chapters ___________
+
+self = Document('C:\Users\ralph\AppData\Local\Temp\pytest-of-ralph\pytest-60\test_ingest_pdf_rejects_pdf_wi0\no-chapters.pdf')
+filename = 'C:\\Users\\ralph\\AppData\\Local\\Temp\\pytest-of-ralph\\pytest-60\\test_ingest_pdf_rejects_pdf_wi0\\no-chapters.pdf'
+stream = None, filetype = None, rect = None, width = 0, height = 0
+fontsize = 11, archive = Archive, sub-archives: 0
+
+    def __init__(self, filename=None, stream=None, filetype=None, rect=None, width=0, height=0, fontsize=11, archive=None):
+        """Creates a document. Use 'open' as a synonym.
+    
+        Notes:
+            Basic usages:
+            open() - new PDF document
+            open(filename) - string or pathlib.Path, must have supported
+                    file extension.
+            open(type, buffer) - type: valid extension, buffer: bytes object.
+            open(stream=buffer, filetype=type) - keyword version of previous.
+            open(filename, fileype=type) - filename with unrecognized extension.
+            rect, width, height, fontsize: layout reflowable document
+            on open (e.g. EPUB). Ignored if n/a.
+        """
+        # We temporarily set JM_mupdf_show_errors=0 while we are constructing,
+        # then restore its original value in a `finally:` block.
+        #
+        global JM_mupdf_show_errors
+        JM_mupdf_show_errors_old = JM_mupdf_show_errors
+        JM_mupdf_show_errors = 0
+    
+        try:
+            self.is_closed    = False
+            self.is_encrypted = False
+            self.is_encrypted = False
+            self.metadata    = None
+            self.FontInfos   = []
+            self.Graftmaps   = {}
+            self.ShownPages  = {}
+            self.InsertedImages  = {}
+            self._page_refs  = weakref.WeakValueDictionary()
+            if isinstance(filename, mupdf.PdfDocument):
+                pdf_document = filename
+                self.this = pdf_document
+                self.this_is_pdf = True
+                return
+    
+            w = width
+            h = height
+            r = JM_rect_from_py(rect)
+            if not mupdf.fz_is_infinite_rect(r):
+                w = r.x1 - r.x0
+                h = r.y1 - r.y0
+    
+            self._name = filename
+            self.stream = stream
+            if isinstance(archive, pathlib.Path):
+                archive = Archive(archive.name)
+            elif isinstance(archive, str):
+                archive = Archive(archive)
+            elif not archive:
+                archive = Archive()
+            elif not isinstance(archive, Archive):
+                raise TypeError(f"bad archive: {type(archive)=}.")
+            if stream is not None:
+                if filename is not None and filetype is None:
+                    # 2025-05-06: Use <filename> as the filetype. This is
+                    # reversing precedence - we used to use <filename> if both
+                    # were set.
+                    filetype = filename
+                if isinstance(stream, (bytes, memoryview)):
+                    pass
+                elif isinstance(stream, bytearray):
+                    stream = bytes(stream)
+                elif isinstance(stream, io.BytesIO):
+                    stream = stream.getvalue()
+                else:
+                    raise TypeError(f"bad stream: {type(stream)=}.")
+    
+                # this prevents bad things if original goes out of existence:
+                self.stream = stream
+    
+                assert isinstance(stream, (bytes, memoryview))
+                if len(stream) == 0:
+                    # MuPDF raise an exception for this but also generates
+                    # warnings, which is not very helpful for us. So instead we
+                    # raise a specific exception.
+                    raise EmptyFileError('Cannot open empty stream.')
+    
+                fz_stream = mupdf.fz_open_memory(mupdf.python_buffer_data(stream), len(stream))
+                try:
+                    doc = mupdf.fz_open_document_with_stream_and_dir(filetype if filetype else '', fz_stream, archive.this)
+                except Exception as e:
+                    if g_exceptions_verbose > 1:    exception_info()
+                    raise FileDataError('Failed to open stream') from e
+    
+            elif filename:
+                assert not stream
+                if isinstance(filename, str):
+                    pass
+                elif hasattr(filename, "absolute"):
+                    filename = str(filename)
+                elif hasattr(filename, "name"):
+                    filename = filename.name
+                else:
+                    raise TypeError(f"bad filename: {type(filename)=} {filename=}.")
+                self._name = filename
+    
+                # Generate our own specific exceptions. This avoids MuPDF
+                # generating warnings etc.
+                if not os.path.exists(filename):
+                    raise FileNotFoundError(f"no such file: '{filename}'")
+                elif not os.path.isfile(filename):
+                    raise FileDataError(f"'{filename}' is no file")
+                elif os.path.getsize(filename) == 0:
+                    raise EmptyFileError(f'Cannot open empty file: {filename=}.')
+    
+                if filetype:
+                    suffix = filetype
+                else:
+                    suffix = pathlib.Path(filename).suffix.strip(".")
+                try:
+                    fz_stream = mupdf.fz_open_file(filename)
+>                   doc = mupdf.fz_open_document_with_stream_and_dir(suffix, fz_stream, archive.this)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\pymupdf\__init__.py:3035: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+magic = 'pdf'
+stream = <pymupdf.mupdf.FzStream; proxy of <Swig Object of type 'mupdf::FzStream *' at 0x000001943A89CB70> >
+dir = <pymupdf.mupdf.FzArchive; proxy of <Swig Object of type 'mupdf::FzArchive *' at 0x000001943A89CBB0> >
+
+    def fz_open_document_with_stream_and_dir(magic, stream, dir):
+        r"""
+        Class-aware wrapper for `::fz_open_document_with_stream_and_dir()`.
+        	Open a document using the specified stream object rather than
+        	opening a file on disk.
+    
+        	magic: a string used to detect document type; either a file name
+        	or mime-type.
+    
+        	stream: a stream representing the contents of the document file.
+    
+        	dir: a 'directory context' for those filetypes that need it.
+    
+        	NOTE: The caller retains ownership of 'stream' and 'dir' - the document will
+        	take its own references if required.
+        """
+>       return _mupdf.fz_open_document_with_stream_and_dir(magic, stream, dir)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pymupdf.mupdf.FzErrorFormat: code=7: no objects found
+
+.venv\Lib\site-packages\pymupdf\mupdf.py:53204: FzErrorFormat
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('C:/Users/ralph/AppData/Local/Temp/pytest-of-ralph/pytest-60/test_ingest_pdf_rejects_pdf_wi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001943A3A38C0>
+
+    def test_ingest_pdf_rejects_pdf_without_recognized_chapters(tmp_path, monkeypatch):
+        pdf = tmp_path / "no-chapters.pdf"
+        pdf.write_bytes(b"%PDF")
+        monkeypatch.setattr(
+            ingest_local,
+            "extract_pdf",
+            Mock(return_value=([], {"chapter_numbers": []})),
+        )
+    
+        with pytest.raises(ValueError, match="nenhum capφtulo reconhecido"):
+>           ingest_local.ingest_pdf(
+                pdf,
+                work_id="QB",
+                title="Quincas Borba",
+                paragraphs_path=tmp_path / "paragraphs.json",
+            )
+
+test\test_ingest_local.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\ingest_local.py:107: in ingest_pdf
+    return _ingest_source(
+src\ingest_local.py:62: in _ingest_source
+    paragraphs, report = work_extractor(
+src\works\qb.py:75: in extract_pdf
+    source_pages = read_lines(source_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+src\extract.py:65: in read_lines
+    with pymupdf.open(pdf_path) as doc:
+         ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = Document('C:\Users\ralph\AppData\Local\Temp\pytest-of-ralph\pytest-60\test_ingest_pdf_rejects_pdf_wi0\no-chapters.pdf')
+filename = 'C:\\Users\\ralph\\AppData\\Local\\Temp\\pytest-of-ralph\\pytest-60\\test_ingest_pdf_rejects_pdf_wi0\\no-chapters.pdf'
+stream = None, filetype = None, rect = None, width = 0, height = 0
+fontsize = 11, archive = Archive, sub-archives: 0
+
+    def __init__(self, filename=None, stream=None, filetype=None, rect=None, width=0, height=0, fontsize=11, archive=None):
+        """Creates a document. Use 'open' as a synonym.
+    
+        Notes:
+            Basic usages:
+            open() - new PDF document
+            open(filename) - string or pathlib.Path, must have supported
+                    file extension.
+            open(type, buffer) - type: valid extension, buffer: bytes object.
+            open(stream=buffer, filetype=type) - keyword version of previous.
+            open(filename, fileype=type) - filename with unrecognized extension.
+            rect, width, height, fontsize: layout reflowable document
+            on open (e.g. EPUB). Ignored if n/a.
+        """
+        # We temporarily set JM_mupdf_show_errors=0 while we are constructing,
+        # then restore its original value in a `finally:` block.
+        #
+        global JM_mupdf_show_errors
+        JM_mupdf_show_errors_old = JM_mupdf_show_errors
+        JM_mupdf_show_errors = 0
+    
+        try:
+            self.is_closed    = False
+            self.is_encrypted = False
+            self.is_encrypted = False
+            self.metadata    = None
+            self.FontInfos   = []
+            self.Graftmaps   = {}
+            self.ShownPages  = {}
+            self.InsertedImages  = {}
+            self._page_refs  = weakref.WeakValueDictionary()
+            if isinstance(filename, mupdf.PdfDocument):
+                pdf_document = filename
+                self.this = pdf_document
+                self.this_is_pdf = True
+                return
+    
+            w = width
+            h = height
+            r = JM_rect_from_py(rect)
+            if not mupdf.fz_is_infinite_rect(r):
+                w = r.x1 - r.x0
+                h = r.y1 - r.y0
+    
+            self._name = filename
+            self.stream = stream
+            if isinstance(archive, pathlib.Path):
+                archive = Archive(archive.name)
+            elif isinstance(archive, str):
+                archive = Archive(archive)
+            elif not archive:
+                archive = Archive()
+            elif not isinstance(archive, Archive):
+                raise TypeError(f"bad archive: {type(archive)=}.")
+            if stream is not None:
+                if filename is not None and filetype is None:
+                    # 2025-05-06: Use <filename> as the filetype. This is
+                    # reversing precedence - we used to use <filename> if both
+                    # were set.
+                    filetype = filename
+                if isinstance(stream, (bytes, memoryview)):
+                    pass
+                elif isinstance(stream, bytearray):
+                    stream = bytes(stream)
+                elif isinstance(stream, io.BytesIO):
+                    stream = stream.getvalue()
+                else:
+                    raise TypeError(f"bad stream: {type(stream)=}.")
+    
+                # this prevents bad things if original goes out of existence:
+                self.stream = stream
+    
+                assert isinstance(stream, (bytes, memoryview))
+                if len(stream) == 0:
+                    # MuPDF raise an exception for this but also generates
+                    # warnings, which is not very helpful for us. So instead we
+                    # raise a specific exception.
+                    raise EmptyFileError('Cannot open empty stream.')
+    
+                fz_stream = mupdf.fz_open_memory(mupdf.python_buffer_data(stream), len(stream))
+                try:
+                    doc = mupdf.fz_open_document_with_stream_and_dir(filetype if filetype else '', fz_stream, archive.this)
+                except Exception as e:
+                    if g_exceptions_verbose > 1:    exception_info()
+                    raise FileDataError('Failed to open stream') from e
+    
+            elif filename:
+                assert not stream
+                if isinstance(filename, str):
+                    pass
+                elif hasattr(filename, "absolute"):
+                    filename = str(filename)
+                elif hasattr(filename, "name"):
+                    filename = filename.name
+                else:
+                    raise TypeError(f"bad filename: {type(filename)=} {filename=}.")
+                self._name = filename
+    
+                # Generate our own specific exceptions. This avoids MuPDF
+                # generating warnings etc.
+                if not os.path.exists(filename):
+                    raise FileNotFoundError(f"no such file: '{filename}'")
+                elif not os.path.isfile(filename):
+                    raise FileDataError(f"'{filename}' is no file")
+                elif os.path.getsize(filename) == 0:
+                    raise EmptyFileError(f'Cannot open empty file: {filename=}.')
+    
+                if filetype:
+                    suffix = filetype
+                else:
+                    suffix = pathlib.Path(filename).suffix.strip(".")
+                try:
+                    fz_stream = mupdf.fz_open_file(filename)
+                    doc = mupdf.fz_open_document_with_stream_and_dir(suffix, fz_stream, archive.this)
+                except Exception as e:
+                    if g_exceptions_verbose > 1:    exception_info()
+>                   raise FileDataError(f'Failed to open file {filename!r} as type {suffix}.') from e
+E                   pymupdf.FileDataError: Failed to open file 'C:\\Users\\ralph\\AppData\\Local\\Temp\\pytest-of-ralph\\pytest-60\\test_ingest_pdf_rejects_pdf_wi0\\no-chapters.pdf' as type pdf.
+
+.venv\Lib\site-packages\pymupdf\__init__.py:3038: FileDataError
+=========================== short test summary info ===========================
+FAILED test/test_ingest_local.py::test_extract_epub_reads_spine_chapters_and_paragraphs
+FAILED test/test_ingest_local.py::test_ingest_epub_replaces_same_work_and_preserves_others
+FAILED test/test_ingest_local.py::test_ingest_pdf_replaces_same_work_and_preserves_others
+FAILED test/test_ingest_local.py::test_ingest_pdf_rejects_pdf_without_recognized_chapters
+======================== 4 failed, 73 passed in 16.94s ========================

@@ -1,0 +1,235 @@
+{
+  "info": {
+    "id": "ses_d372c9f43ffeXsfINeifP13y2o",
+    "projectID": "20ae9f0f5b5f3d966b7efcc3636e7811c8d22fae",
+    "agent": "plan",
+    "model": {
+      "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "providerID": "nvidia",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "outcome": "failed",
+    "time": {
+      "created": 1798665625796,
+      "updated": 1798665863744,
+      "busy": 1798665863163,
+      "idle": 1798665863747,
+      "viewed": 1798665863747
+    },
+    "location": {
+      "directory": "C:\\Users\\ralph\\develop\\MachadoAI"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_2c8d360be001Jw0mgDvz3tGGKi",
+      "time": {
+        "created": 1798665625852
+      },
+      "text": "Rodei a suíte completa: 77 testes passaram. Também validei os extratores diretamente nos PDFs, sem gravar nem ingerir os resultados:\n\nDom Casmurro: 148 capítulos, sequência correta, IDs únicos e sem parágrafos vazios.\nQuincas Borba: 201 capítulos, sequência correta, IDs únicos e sem parágrafos vazios.\nMemórias Póstumas: 160 capítulos, sequência correta, IDs únicos e sem parágrafos vazios. O título do capítulo VI está separado corretamente do texto.\nO Pylance não apontou erros e data\\processed permaneceu intacto. Observação: Memórias Póstumas ainda tem um parágrafo de 2.292 caracteres; ele parece contínuo no PDF, então não o dividi. \nmoste uma parte deste parágrafo para eu achar no livro",
+      "files": [],
+      "agents": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_2c8d361090014TdCLW4KxKe6h2",
+      "time": {
+        "created": 1798665625869,
+        "completed": 1798665626323
+      },
+      "type": "assistant",
+      "agent": "plan",
+      "model": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "credentialID": "cred_2b3571055002HDeASW6T2oOF78",
+      "content": [],
+      "snapshot": {
+        "start": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "end": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "files": []
+      },
+      "finish": "error",
+      "error": {
+        "type": "provider.auth",
+        "message": "API key not valid. Please pass a valid API key.",
+        "status": 400,
+        "response": {
+          "body": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+        }
+      }
+    },
+    {
+      "id": "msg_2c8d362d8001uyfLjZ1lBqlY5F",
+      "time": {
+        "created": 1798665626328
+      },
+      "type": "idle",
+      "outcome": "failed",
+      "error": {
+        "type": "provider.auth",
+        "message": "API key not valid. Please pass a valid API key.",
+        "status": 400,
+        "response": {
+          "body": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+        }
+      }
+    },
+    {
+      "id": "msg_2c8d62c89001KOcL1IGX3Lb0Y5",
+      "time": {
+        "created": 1798665809033
+      },
+      "type": "model-switched",
+      "model": {
+        "id": "gemini-flash-lite-latest",
+        "providerID": "google"
+      },
+      "previous": {
+        "id": "gemini-helium",
+        "providerID": "google",
+        "variant": "default"
+      }
+    },
+    {
+      "id": "msg_2c8d62c80001RTdEHFEOG4QAHJ",
+      "time": {
+        "created": 1798665809050
+      },
+      "text": "Rodei a suíte completa: 77 testes passaram. Também validei os extratores diretamente nos PDFs, sem gravar nem ingerir os resultados:\n\nDom Casmurro: 148 capítulos, sequência correta, IDs únicos e sem parágrafos vazios.\nQuincas Borba: 201 capítulos, sequência correta, IDs únicos e sem parágrafos vazios.\nMemórias Póstumas: 160 capítulos, sequência correta, IDs únicos e sem parágrafos vazios. O título do capítulo VI está separado corretamente do texto.\nO Pylance não apontou erros e data\\processed permaneceu intacto. Observação: Memórias Póstumas ainda tem um parágrafo de 2.292 caracteres; ele parece contínuo no PDF, então não o dividi. \nmoste uma parte deste parágrafo para eu achar no livro ",
+      "files": [],
+      "agents": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_2c8d62ca1001tCZr4D6oDm1mhd",
+      "time": {
+        "created": 1798665809060,
+        "completed": 1798665809401
+      },
+      "type": "assistant",
+      "agent": "plan",
+      "model": {
+        "id": "gemini-flash-lite-latest",
+        "providerID": "google",
+        "variant": "default"
+      },
+      "credentialID": "cred_2b3571055002HDeASW6T2oOF78",
+      "content": [],
+      "snapshot": {
+        "start": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "end": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "files": []
+      },
+      "finish": "error",
+      "error": {
+        "type": "provider.auth",
+        "message": "API key not valid. Please pass a valid API key.",
+        "status": 400,
+        "response": {
+          "body": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+        }
+      }
+    },
+    {
+      "id": "msg_2c8d62dfc001JGw4ZVY8umy3mq",
+      "time": {
+        "created": 1798665809404
+      },
+      "type": "idle",
+      "outcome": "failed",
+      "error": {
+        "type": "provider.auth",
+        "message": "API key not valid. Please pass a valid API key.",
+        "status": 400,
+        "response": {
+          "body": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+        }
+      }
+    },
+    {
+      "id": "msg_2c8d6fff40014XGw7yx2GfBopJ",
+      "time": {
+        "created": 1798665863156
+      },
+      "type": "model-switched",
+      "model": {
+        "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "providerID": "nvidia"
+      },
+      "previous": {
+        "id": "gemini-flash-lite-latest",
+        "providerID": "google",
+        "variant": "default"
+      }
+    },
+    {
+      "id": "msg_2c8d6ffed001WlgZg1ZDu0nvoj",
+      "time": {
+        "created": 1798665863171
+      },
+      "text": "Rodei a suíte completa: 77 testes passaram. Também validei os extratores diretamente nos PDFs, sem gravar nem ingerir os resultados:\n\nDom Casmurro: 148 capítulos, sequência correta, IDs únicos e sem parágrafos vazios.\nQuincas Borba: 201 capítulos, sequência correta, IDs únicos e sem parágrafos vazios.\nMemórias Póstumas: 160 capítulos, sequência correta, IDs únicos e sem parágrafos vazios. O título do capítulo VI está separado corretamente do texto.\nO Pylance não apontou erros e data\\processed permaneceu intacto. Observação: Memórias Póstumas ainda tem um parágrafo de 2.292 caracteres; ele parece contínuo no PDF, então não o dividi. \nmoste uma parte deste parágrafo para eu achar no livro ",
+      "files": [],
+      "agents": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_2c8d7000c001iaCB4b2VV3MwY8",
+      "time": {
+        "created": 1798665863183,
+        "completed": 1798665863744
+      },
+      "type": "assistant",
+      "agent": "plan",
+      "model": {
+        "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "providerID": "nvidia",
+        "variant": "default"
+      },
+      "credentialID": "cred_2b3571055001eq3pkZe0pDd1BT",
+      "content": [],
+      "snapshot": {
+        "start": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "end": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "files": []
+      },
+      "finish": "error",
+      "error": {
+        "type": "provider.auth",
+        "message": "Invalid JWT serialization: Missing dot delimiter(s)",
+        "status": 401,
+        "response": {
+          "body": "{\"status\":401,\"title\":\"Unauthorized\",\"detail\":\"Invalid JWT serialization: Missing dot delimiter(s)\"}"
+        }
+      }
+    },
+    {
+      "id": "msg_2c8d70243001WH396z45DON2um",
+      "time": {
+        "created": 1798665863747
+      },
+      "type": "idle",
+      "outcome": "failed",
+      "error": {
+        "type": "provider.auth",
+        "message": "Invalid JWT serialization: Missing dot delimiter(s)",
+        "status": 401,
+        "response": {
+          "body": "{\"status\":401,\"title\":\"Unauthorized\",\"detail\":\"Invalid JWT serialization: Missing dot delimiter(s)\"}"
+        }
+      }
+    }
+  ]
+}

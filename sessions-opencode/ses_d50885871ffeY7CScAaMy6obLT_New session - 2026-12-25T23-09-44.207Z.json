@@ -1,0 +1,25 @@
+{
+  "info": {
+    "id": "ses_d50885871ffeY7CScAaMy6obLT",
+    "projectID": "349e224295c88b78b621114a8fa03aa637a1f90a",
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "time": {
+      "created": 1798240184207,
+      "updated": 1798240184207
+    },
+    "title": "New session - 2026-12-25T23:09:44.207Z",
+    "location": {
+      "directory": "C:\\Users\\ralph\\develop\\MachadoAI"
+    }
+  },
+  "messages": []
+}

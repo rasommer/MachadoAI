@@ -1,0 +1,91 @@
+{
+  "info": {
+    "id": "ses_d3723415bffeBMeBtFlJXtQPcS",
+    "projectID": "20ae9f0f5b5f3d966b7efcc3636e7811c8d22fae",
+    "agent": "build",
+    "model": {
+      "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "providerID": "nvidia",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "outcome": "failed",
+    "time": {
+      "created": 1798666239659,
+      "updated": 1798666240266,
+      "busy": 1798666239698,
+      "idle": 1798666240269,
+      "viewed": 1798666240269
+    },
+    "location": {
+      "directory": "C:\\Users\\ralph\\develop\\MachadoAI"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_2c8dcbea6001guuMT4k7Lq56S0",
+      "time": {
+        "created": 1798666239705
+      },
+      "text": "oi",
+      "files": [],
+      "agents": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_2c8dcbee0001qnpHWa1l8wHYWF",
+      "time": {
+        "created": 1798666239716,
+        "completed": 1798666240266
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "providerID": "nvidia",
+        "variant": "default"
+      },
+      "credentialID": "cred_2b3571055001eq3pkZe0pDd1BT",
+      "content": [],
+      "snapshot": {
+        "start": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "end": "bac92e9d48cb1053f0f7f4a6c0cf69c838721fad",
+        "files": []
+      },
+      "finish": "error",
+      "error": {
+        "type": "provider.auth",
+        "message": "Invalid JWT serialization: Missing dot delimiter(s)",
+        "status": 401,
+        "response": {
+          "body": "{\"status\":401,\"title\":\"Unauthorized\",\"detail\":\"Invalid JWT serialization: Missing dot delimiter(s)\"}"
+        }
+      }
+    },
+    {
+      "id": "msg_2c8dcc10d001oiXqDDR8BblQxs",
+      "time": {
+        "created": 1798666240269
+      },
+      "type": "idle",
+      "outcome": "failed",
+      "error": {
+        "type": "provider.auth",
+        "message": "Invalid JWT serialization: Missing dot delimiter(s)",
+        "status": 401,
+        "response": {
+          "body": "{\"status\":401,\"title\":\"Unauthorized\",\"detail\":\"Invalid JWT serialization: Missing dot delimiter(s)\"}"
+        }
+      }
+    }
+  ]
+}
