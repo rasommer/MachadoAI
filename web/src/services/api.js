@@ -5,12 +5,14 @@ export async function chat({
   variant = "L",
   limit = 5,
   summarize = false,
+  mode = "mono",
   work = null,
+  works = null,
 }) {
   const res = await fetch(`${API_BASE}/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question, variant, limit, summarize, work }),
+    body: JSON.stringify({ question, variant, limit, summarize, mode, work, works }),
   });
   if (!res.ok) {
     throw new Error(`Erro ${res.status}: ${await res.text()}`);

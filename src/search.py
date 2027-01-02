@@ -2,6 +2,7 @@ import sqlite3
 import sys
 
 from textnorm import build_match_query, build_stem_query, normalize
+from work_filter import WorkSelection, work_filter_expression
 
 DB_PATH = "data/processed/machado.db"
 DEFAULT_VARIANT = "L"  # hibrida com radicais/frases + vetor: melhor resultado geral
@@ -200,13 +201,16 @@ def _connect(db_path: str, needs_vec: bool):
     return con
 
 
-def _paragraphs_search(con, question: str, limit: int, work: str | None = None):
+def _paragraphs_search(
+    con, question: str, limit: int, work: WorkSelection = None
+):
     match = build_match_query(question)
     if not match:
         return []
-    work_filter = "AND p.work = ?" if work is not None else ""
+    work_expression, work_params = work_filter_expression(work)
+    work_filter = f"AND {work_expression}" if work_expression else ""
     sql = SQL_PARAGRAPHS.format(work_filter=work_filter)
-    params = (match, work, limit) if work is not None else (match, limit)
+    params = (match, *work_params, limit)
     return con.execute(sql, params).fetchall()
 
 
@@ -216,20 +220,23 @@ def _bm25_passages(
     limit: int,
     table: str = "passages_fts",
     title_weight: float = 3.0,
-    work: str | None = None,
+    work: WorkSelection = None,
 ):
     expr = build_match_query(question)
     if not expr:
         return []
-    work_filter = "AND p.work = ?" if work is not None else ""
+    work_expression, work_params = work_filter_expression(work)
+    work_filter = f"AND {work_expression}" if work_expression else ""
     sql = SQL_PASSAGES.format(
         table=table, w_title=float(title_weight), work_filter=work_filter
     )
-    params = (expr, work, limit) if work is not None else (expr, limit)
+    params = (expr, *work_params, limit)
     return con.execute(sql, params).fetchall()
 
 
-def _vector_search(con, question: str, limit: int, work: str | None = None):
+def _vector_search(
+    con, question: str, limit: int, work: WorkSelection = None
+):
     from embeddings import EmbeddingsUnavailable, vector_search
 
     try:
@@ -239,7 +246,7 @@ def _vector_search(con, question: str, limit: int, work: str | None = None):
 
 
 def _lexical_passages_search(
-    con, question: str, limit: int, cfg: dict, work: str | None = None
+    con, question: str, limit: int, cfg: dict, work: WorkSelection = None
 ):
     table = cfg.get("lexical_index", cfg["index"])
     if cfg.get("stem"):
@@ -261,13 +268,14 @@ def _lexical_passages_search(
         match = expr
     if not match:
         return []
-    work_filter = "AND p.work = ?" if work is not None else ""
+    work_expression, work_params = work_filter_expression(work)
+    work_filter = f"AND {work_expression}" if work_expression else ""
     sql = SQL_PASSAGES.format(
         table=table, w_title=float(w_title), work_filter=work_filter
     )
     cap = cfg.get("max_per_chapter")
     fetch = limit * 6 if cap else limit  # busca mais, para poder descartar repetidos
-    params = (match, work, fetch) if work is not None else (match, fetch)
+    params = (match, *work_params, fetch)
     rows = con.execute(sql, params).fetchall()
     return limit_per_chapter(rows, limit, cap) if cap else rows
 
@@ -277,7 +285,7 @@ def search(
     limit: int = 5,
     variant: str = DEFAULT_VARIANT,
     db_path: str = DB_PATH,
-    work: str | None = None,
+    work: WorkSelection = None,
 ):
     cfg = VARIANTS[variant]
     index = cfg["index"]
@@ -298,16 +306,15 @@ def search(
                 )
             elif index == "relaxed_hybrid":
                 expr = build_relaxed_match_query(question)
+                work_expression, work_params = work_filter_expression(work)
                 sql = SQL_PASSAGES.format(
                     table="passages_fts",
                     w_title=float(cfg.get("title_weight", 1.0)),
-                    work_filter="AND p.work = ?" if work is not None else "",
+                    work_filter=f"AND {work_expression}"
+                    if work_expression
+                    else "",
                 )
-                params = (
-                    (expr, work, candidates)
-                    if work is not None
-                    else (expr, candidates)
-                )
+                params = (expr, *work_params, candidates)
                 bm25 = con.execute(sql, params).fetchall() if expr else []
             else:
                 bm25 = _bm25_passages(

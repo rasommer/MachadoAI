@@ -1,6 +1,6 @@
-"""Extrai os parágrafos do PDF de Dom Casmurro e gera data/processed/paragraphs.json.
+"""Extrai os parágrafos de um PDF e gera data/processed/paragraphs.json.
 
-Uso:  python src/extract.py data/raw/DC/domCasmurro.pdf
+Uso:  python src/extract.py "data/raw/DC/Dom Casmurro.pdf"
 """
 
 import json
@@ -95,27 +95,44 @@ def is_heading(text: str) -> bool:
 
 
 def group_page(
-    lines: list[tuple], pitch: float, hyphen_examples: list | None = None
+    lines: list[tuple],
+    pitch: float,
+    hyphen_examples: list | None = None,
+    *,
+    indent_start_threshold: float | None = None,
+    infer_title_after_heading: bool = True,
 ) -> list[str]:
     """Agrupa as linhas de uma página em parágrafos pelo espaço vertical entre elas.
 
-    Títulos de capítulo ("CAPÍTULO II") e a linha de título logo depois formam blocos próprios.
+    Títulos de capítulo e, opcionalmente, recuos de primeira linha formam blocos.
     """
+    body_left = (
+        min((x0 for x0, _, _ in lines if x0 < 160), default=None)
+        if indent_start_threshold is not None
+        else None
+    )
     blocks: list[list[str]] = []
     current: list[str] = []
     prev_y = None
     force_break = False
     after_heading = False
 
-    for _, y0, text in lines:
+    for x0, y0, text in lines:
         heading = is_heading(text)
         big_gap = prev_y is not None and (y0 - prev_y) > pitch * GAP_FACTOR
-        if current and (heading or force_break or big_gap):
+        indented_start = (
+            indent_start_threshold is not None
+            and body_left is not None
+            and x0 >= body_left + indent_start_threshold
+        )
+        if current and (heading or force_break or big_gap or indented_start):
             blocks.append(current)
             current = []
         current.append(text)
         inline_title = heading and bool(CHAPTER_RE.match(text).group(2).strip())
-        title_line = after_heading and looks_like_title(text)
+        title_line = (
+            infer_title_after_heading and after_heading and looks_like_title(text)
+        )
         force_break = heading or title_line
         after_heading = heading and not inline_title
         prev_y = y0
@@ -173,6 +190,8 @@ def build_paragraphs(
     pages: list[list[str]],
     work_id: str = WORK_ID,
     work_title: str = WORK_TITLE,
+    *,
+    infer_missing_chapter_titles: bool = True,
 ) -> tuple[list[Paragraph], ExtractionReport]:
     report: ExtractionReport = {
         "front_matter": [],
@@ -210,7 +229,7 @@ def build_paragraphs(
                 chapter = 1 if word == "PRIMEIRO" else roman_to_int(word)
                 report["chapter_numbers"].append(chapter)
                 title = m.group(2).strip() or None
-                awaiting_title = title is None
+                awaiting_title = infer_missing_chapter_titles and title is None
                 chapter_paras = []
                 continue
 
@@ -345,22 +364,35 @@ def print_report(
 
 def main():
     pdf_path = Path(sys.argv[1])
-    paragraphs, report, pages_clean, removed, hyphen_examples, info = (
-        extract_pdf_with_details(pdf_path)
-    )
+    from works import get_extractor
+
+    work_extractor = get_extractor(WORK_ID, "pdf")
+    if work_extractor is None:
+        paragraphs, report, pages_clean, removed, hyphen_examples, info = (
+            extract_pdf_with_details(pdf_path)
+        )
+        print_report(
+            len(pages_clean),
+            removed,
+            report,
+            paragraphs,
+            hyphen_examples,
+            info,
+            expected_chapters=EXPECTED_CHAPTERS,
+        )
+    else:
+        paragraphs, report = work_extractor(
+            pdf_path, work_id=WORK_ID, work_title=WORK_TITLE
+        )
+        print(
+            f"\ncapítulos encontrados: {len(report['chapter_numbers'])} "
+            f"(esperado {EXPECTED_CHAPTERS})"
+        )
+        print(f"\nparágrafos: {len(paragraphs)}")
 
     out = Path("data/processed/paragraphs.json")
     out.write_text(
         json.dumps(paragraphs, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
-    print_report(
-        len(pages_clean),
-        removed,
-        report,
-        paragraphs,
-        hyphen_examples,
-        info,
-        expected_chapters=EXPECTED_CHAPTERS,
     )
     print(f"\nsalvo em {out}")
 

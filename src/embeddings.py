@@ -20,6 +20,8 @@ import sqlite3
 import sys
 from pathlib import Path
 
+from work_filter import WorkSelection, work_filter_expression
+
 DEFAULT_DB = "data/processed/machado.db"
 DEFAULT_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 DEFAULT_CACHE = "data/processed/embed_cache"
@@ -157,7 +159,7 @@ def vector_search(
     con: sqlite3.Connection,
     query: str,
     limit: int,
-    work: str | None = None,
+    work: WorkSelection = None,
 ) -> list[dict]:
     """KNN por similaridade de cosseno no índice vetorial; devolve linhas já com score."""
     sqlite_vec = _require_sqlite_vec()
@@ -170,14 +172,14 @@ def vector_search(
     qvec = embed_texts([query], model_name=meta["model"], cache_dir=cache_dir)[0]
     qblob = sqlite_vec.serialize_float32(qvec)
     knn_limit = limit
-    work_filter = ""
-    params = (qblob, knn_limit, limit)
+    work_expression, work_params = work_filter_expression(work)
+    work_filter = f"WHERE {work_expression}" if work_expression else ""
+    params = (qblob, knn_limit, *work_params, limit)
     if work is not None:
         knn_limit = con.execute("SELECT COUNT(*) FROM passages_vec").fetchone()[0]
         if not knn_limit:
             return []
-        work_filter = "WHERE p.work = ?"
-        params = (qblob, knn_limit, work, limit)
+        params = (qblob, knn_limit, *work_params, limit)
     rows = con.execute(
         f"""
         SELECT p.id, p.work, p.chapter, p.chapter_title, p.text, v.distance

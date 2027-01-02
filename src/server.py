@@ -12,7 +12,7 @@ import os
 import sqlite3
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 # Garante que src/ esteja no path para importar rag/search/llm
 SRC_DIR = Path(__file__).resolve().parent
@@ -25,6 +25,7 @@ from pydantic import BaseModel
 
 from rag import CitationValidationError, answer, DEFAULT_VARIANT  # noqa: E402
 from search import VARIANTS  # noqa: E402
+from work_filter import WorkSelection  # noqa: E402
 
 DB_PATH = Path("data/processed/machado.db")
 
@@ -44,7 +45,9 @@ class ChatRequest(BaseModel):
     variant: str | None = None
     limit: int | None = 10
     summarize: bool | None = False
+    mode: Literal["mono", "multi"] | None = None
     work: str | None = None
+    works: list[str] | None = None
 
 
 class SourceOut(BaseModel):
@@ -98,6 +101,16 @@ def list_works() -> list[str]:
     return [row[0] for row in rows]
 
 
+def _canonical_work(requested: str, works_by_name: dict[str, str]) -> str:
+    requested_work = requested.strip()
+    if not requested_work:
+        raise HTTPException(status_code=400, detail="obra nao pode ser vazia")
+    work = works_by_name.get(requested_work.casefold())
+    if work is None:
+        raise HTTPException(status_code=400, detail="obra nao encontrada no corpus")
+    return work
+
+
 @app.get("/variants", response_model=list[VariantOut])
 def list_variants() -> list[VariantOut]:
     return [
@@ -110,17 +123,39 @@ def chat_endpoint(req: ChatRequest) -> ChatResponse:
     if not req.question or not req.question.strip():
         raise HTTPException(status_code=400, detail="question nao pode ser vazia")
 
-    limit = req.limit if req.limit is not None else 5
+    limit = req.limit if req.limit is not None else 10
     variant = req.variant if req.variant else DEFAULT_VARIANT
-    work = None
-    if req.work is not None:
-        requested_work = req.work.strip()
-        if not requested_work:
-            raise HTTPException(status_code=400, detail="obra não pode ser vazia")
+    summarize = bool(req.summarize)
+
+    # Lógica de modo: mono vs multi-obra
+    work: WorkSelection = None
+    if req.mode == 'mono':
+        if req.work is None or req.works is not None:
+            raise HTTPException(status_code=400, detail="obra necessaria para modo mono")
         works_by_name = {name.casefold(): name for name in list_works()}
-        work = works_by_name.get(requested_work.casefold())
-        if work is None:
-            raise HTTPException(status_code=400, detail="obra não encontrada no corpus")
+        work = _canonical_work(req.work, works_by_name)
+    elif req.mode == 'multi':
+        if req.work is not None or not req.works:
+            raise HTTPException(
+                status_code=400, detail="selecione ao menos uma obra para modo multi"
+            )
+        works_by_name = {name.casefold(): name for name in list_works()}
+        selected_works = [
+            _canonical_work(name, works_by_name) for name in req.works
+        ]
+        work = list(dict.fromkeys(selected_works))
+        if len(work) < 2:
+            raise HTTPException(
+                status_code=400, detail="selecione ao menos duas obras para modo multi"
+            )
+    else:
+        if req.works is not None:
+            raise HTTPException(
+                status_code=400, detail="works requer modo multi"
+            )
+        if req.work is not None:
+            works_by_name = {name.casefold(): name for name in list_works()}
+            work = _canonical_work(req.work, works_by_name)
 
     try:
         result = answer(

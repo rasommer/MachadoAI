@@ -66,6 +66,19 @@ def test_search_without_work_filter_keeps_all_works(multi_work_db):
     assert {row["work"] for row in rows} == {"Dom Casmurro", "Quincas Borba"}
 
 
+@pytest.mark.parametrize("variant", ["A", "B", "C", "D", "E", "F", "G"])
+def test_lexical_search_can_be_filtered_to_multiple_works(multi_work_db, variant):
+    rows = search_module.search(
+        "olhos de ressaca",
+        limit=10,
+        variant=variant,
+        db_path=str(multi_work_db),
+        work=["Dom Casmurro", "Quincas Borba"],
+    )
+
+    assert {row["work"] for row in rows} == {"Dom Casmurro", "Quincas Borba"}
+
+
 @pytest.mark.parametrize("variant", ["J", "L"])
 def test_hybrid_search_passes_work_filter_to_vector_search(
     multi_work_db, monkeypatch, variant
@@ -103,6 +116,50 @@ def test_hybrid_search_passes_work_filter_to_vector_search(
     assert {row["work"] for row in rows} == {"Quincas Borba"}
 
 
+@pytest.mark.parametrize("variant", ["J", "L"])
+def test_hybrid_search_passes_multiple_work_filters_to_vector_search(
+    multi_work_db, monkeypatch, variant
+):
+    def connect(db_path, needs_vec):
+        con = sqlite3.connect(db_path)
+        con.row_factory = sqlite3.Row
+        return con
+
+    def vector_search(con, question, limit, work=None):
+        assert work == ["Dom Casmurro", "Quincas Borba"]
+        return [
+            {
+                "id": "DC-001-p01",
+                "work": "Dom Casmurro",
+                "chapter": 1,
+                "chapter_title": "DO TÍTULO",
+                "text": "Capitu tinha olhos de ressaca e Bentinho a observava.",
+                "score": 1.0,
+            },
+            {
+                "id": "QB-001-p01",
+                "work": "Quincas Borba",
+                "chapter": 1,
+                "chapter_title": "O COMEÇO",
+                "text": "Capitu tinha olhos de ressaca e Bentinho a observava.",
+                "score": 0.9,
+            },
+        ]
+
+    monkeypatch.setattr(search_module, "_connect", connect)
+    monkeypatch.setattr(search_module, "_vector_search", vector_search)
+
+    rows = search_module.search(
+        "olhos de ressaca",
+        limit=5,
+        variant=variant,
+        db_path=str(multi_work_db),
+        work=["Dom Casmurro", "Quincas Borba"],
+    )
+
+    assert {row["work"] for row in rows} == {"Dom Casmurro", "Quincas Borba"}
+
+
 def test_vector_search_filters_before_applying_result_limit(monkeypatch):
     sqlite_vec = pytest.importorskip("sqlite_vec")
     con = sqlite3.connect(":memory:")
@@ -119,7 +176,7 @@ def test_vector_search_filters_before_applying_result_limit(monkeypatch):
         CREATE TABLE embeddings_meta (
             id INTEGER PRIMARY KEY, model TEXT, dim INTEGER, count INTEGER
         );
-        INSERT INTO embeddings_meta VALUES (1, 'test-model', 2, 2);
+        INSERT INTO embeddings_meta VALUES (1, 'test-model', 2, 3);
         CREATE VIRTUAL TABLE passages_vec USING vec0(
             id TEXT PRIMARY KEY, embedding FLOAT[2] distance_metric=cosine
         );
@@ -130,6 +187,7 @@ def test_vector_search_filters_before_applying_result_limit(monkeypatch):
         [
             ("DC-001-p01", "Dom Casmurro", "texto de Dom Casmurro"),
             ("QB-001-p01", "Quincas Borba", "texto de Quincas Borba"),
+            ("MPBC-001-p01", "Memórias póstumas", "texto de Memórias póstumas"),
         ],
     )
     con.executemany(
@@ -137,13 +195,17 @@ def test_vector_search_filters_before_applying_result_limit(monkeypatch):
         [
             ("DC-001-p01", sqlite_vec.serialize_float32([1.0, 0.0])),
             ("QB-001-p01", sqlite_vec.serialize_float32([0.8, 0.2])),
+            ("MPBC-001-p01", sqlite_vec.serialize_float32([0.7, 0.3])),
         ],
     )
     monkeypatch.setattr(embeddings, "embed_texts", lambda *args, **kwargs: [[1, 0]])
 
     try:
         rows = embeddings.vector_search(
-            con, "pergunta", limit=1, work="Quincas Borba"
+            con,
+            "pergunta",
+            limit=1,
+            work=["Quincas Borba", "Memórias póstumas"],
         )
     finally:
         con.close()

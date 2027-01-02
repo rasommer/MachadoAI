@@ -65,6 +65,56 @@ def test_chat_endpoint_validates_work_and_passes_canonical_name(
     assert result.answer == "resposta"
 
 
+def test_chat_endpoint_validates_and_passes_selected_works(
+    tmp_path, monkeypatch
+):
+    db_path = tmp_path / "machado.db"
+    _create_corpus_db(db_path)
+    monkeypatch.setattr(server, "DB_PATH", db_path)
+    received = {}
+
+    def fake_answer(**kwargs):
+        received.update(kwargs)
+        return {"answer": "resposta", "rows": [], "cited": []}
+
+    monkeypatch.setattr(server, "answer", fake_answer)
+    server.chat_endpoint(
+        server.ChatRequest(
+            question="pergunta",
+            mode="multi",
+            works=[" quincas borba ", "DOM CASMURRO", "Quincas Borba"],
+        )
+    )
+
+    assert received["work"] == ["Quincas Borba", "Dom Casmurro"]
+
+
+def test_chat_endpoint_requires_a_selection_for_each_mode(tmp_path, monkeypatch):
+    db_path = tmp_path / "machado.db"
+    _create_corpus_db(db_path)
+    monkeypatch.setattr(server, "DB_PATH", db_path)
+
+    requests = [
+        server.ChatRequest(question="pergunta", mode="mono"),
+        server.ChatRequest(question="pergunta", mode="multi", works=[]),
+        server.ChatRequest(
+            question="pergunta",
+            mode="multi",
+            works=["Dom Casmurro", "Dom Casmurro"],
+        ),
+        server.ChatRequest(
+            question="pergunta",
+            mode="mono",
+            work="Dom Casmurro",
+            works=["Quincas Borba"],
+        ),
+    ]
+    for request in requests:
+        with pytest.raises(HTTPException) as exc:
+            server.chat_endpoint(request)
+        assert exc.value.status_code == 400
+
+
 def test_chat_endpoint_rejects_unknown_work(tmp_path, monkeypatch):
     db_path = tmp_path / "machado.db"
     _create_corpus_db(db_path)

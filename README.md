@@ -33,12 +33,13 @@ language model.
 
 - Lexical (BM25), vector, and hybrid search; variant **L** combines stemming,
   exact phrases, and embeddings, and is the current default.
-- Chat with a choice of one work or the entire corpus.
+- Chat with mono-work mode (one selected work) or multi-work mode (two or more
+  selected works).
 - Citations linked to retrieved passages; the API rejects citation IDs that
   are not among the returned sources.
 - Configurable language model provider: `stub` for testing, `openai`, or
   `ollama`.
-- PDF and EPUB ingestion, with support for work-specific extractors.
+- PDF ingestion, with support for work-specific extractors.
 - Search-variant evaluation using Hit@5, Hit@10, MRR, and Recall@10.
 
 ## Sources and licenses
@@ -92,13 +93,12 @@ Set-Location ..
 ### 2. Prepare the corpus
 
 Skip this step if the database and vector index are already prepared.
-Otherwise, place an authorized PDF or EPUB under `data/raw/` and ingest it.
-For example, for a *Quincas Borba* EPUB at
-`data/raw/QB/Quincas_Borba.epub`:
+Otherwise, place an authorized PDF under `data/raw/` and ingest it.
+For example, for the current *Quincas Borba* PDF:
 
 ```powershell
 & ".venv\Scripts\python.exe" src/ingest_local.py `
-  data/raw/QB/Quincas_Borba.epub --work-id QB --title "Quincas Borba" `
+  "data/raw/QB/Quincas Borba.pdf" --work-id QB --title "Quincas Borba" `
   --rebuild-embeddings
 ```
 
@@ -134,10 +134,9 @@ provider settings. Do not commit API keys.
 Use a short, unique identifier for each work. The ingestion pipeline first
 tries a work-specific extractor at
 `src/works/<lowercase-work-id>.py`; if none is available, it uses the generic
-PDF or EPUB extractor. The EPUB extractor recognizes headings such as
-`CAPÍTULO I`; editions with a different structure may need a custom extractor.
+PDF extractor. Editions with a different structure may need a custom extractor.
 
-A custom extractor can define `extract_pdf` and/or `extract_epub`, accept
+A custom extractor can define `extract_pdf`, accept
 `source_path`, `work_id`, and `work_title`, and return `(paragraphs, report)`.
 All extractors produce a common paragraph format so search remains independent
 of source format and work.

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from extract import (
     CHAPTER_RE,
+    PAGE_NUMBER_RE,
     build_paragraphs,
     estimate_pitch,
     group_page,
@@ -16,6 +17,7 @@ from extract import (
 from schemas import ExtractionReport, Paragraph
 
 CHAPTER_COUNT = 160
+TITLE_ALIGNMENT_TOLERANCE = 5
 NUMBERED_HEADING_RE = re.compile(r"^\s*(\d{1,3})\.\s*(.*?)\s*$")
 FINAL_CHAPTER_RE = re.compile(r"^CAP[ÍI]TULO\s+CLX\b", re.IGNORECASE)
 ROMAN_NUMERALS = (
@@ -77,6 +79,61 @@ def _mark_chapter_headings(lines: list[tuple]) -> list[tuple]:
     return marked
 
 
+def _mark_roman_chapter_headings(pages: list[list[tuple]]) -> list[list[tuple]]:
+    marked_pages = []
+    chapter_number = 0
+    for lines in pages:
+        marked = []
+        line_index = 0
+        while line_index < len(lines):
+            x0, y0, text = lines[line_index]
+            match = CHAPTER_RE.match(text) if len(text) <= 100 else None
+            if match is None:
+                marked.append(lines[line_index])
+                line_index += 1
+                continue
+
+            chapter_number += 1
+            title = match.group(2).strip()
+            if title and set(title.upper()) <= set("IVXLCDM"):
+                title = ""
+
+            if not title:
+                title_index = line_index + 1
+                while (
+                    title_index < len(lines)
+                    and PAGE_NUMBER_RE.fullmatch(lines[title_index][2].strip())
+                ):
+                    title_index += 1
+                if title_index < len(lines):
+                    title_x, _, candidate = lines[title_index]
+                    if (
+                        abs(title_x - x0) < TITLE_ALIGNMENT_TOLERANCE
+                        and not CHAPTER_RE.match(candidate)
+                        and candidate.strip().upper() != "FIM"
+                    ):
+                        title = candidate.strip()
+                        line_index = title_index + 1
+                    else:
+                        line_index = title_index
+                else:
+                    line_index = title_index
+            else:
+                line_index += 1
+
+            marked.append(
+                (x0, y0, f"CAPÍTULO {_to_roman(chapter_number)} {title}".rstrip())
+            )
+        marked_pages.append(marked)
+
+    if chapter_number != CHAPTER_COUNT:
+        raise ValueError(
+            f"esperados {CHAPTER_COUNT} cabeçalhos de capítulo; "
+            f"encontrados {chapter_number}"
+        )
+    return marked_pages
+
+
 def _trim_after_final_marker(pages: list[list[tuple]]) -> list[list[tuple]]:
     final_chapter_seen = False
     for page_index, lines in enumerate(pages):
@@ -92,10 +149,27 @@ def extract_pdf(
 ) -> tuple[list[Paragraph], ExtractionReport]:
     source_pages = read_lines(source_path, sort=False)
     pitch, _ = estimate_pitch(source_pages)
-    source_pages = [_mark_chapter_headings(lines) for lines in source_pages]
+    roman_heading_count = sum(
+        1
+        for lines in source_pages
+        for _, _, text in lines
+        if len(text) <= 100 and CHAPTER_RE.match(text)
+    )
+    roman_edition = roman_heading_count == CHAPTER_COUNT
+    if roman_edition:
+        source_pages = _mark_roman_chapter_headings(source_pages)
+    else:
+        source_pages = [_mark_chapter_headings(lines) for lines in source_pages]
     source_pages = _trim_after_final_marker(source_pages)
     pages = [
-        group_page(lines, pitch) for lines in source_pages
+        group_page(
+            lines,
+            pitch,
+            indent_start_threshold=18,
+        )
+        if roman_edition
+        else group_page(lines, pitch)
+        for lines in source_pages
     ]
     pages, _ = remove_headers_footers(pages)
     paragraphs, report = build_paragraphs(

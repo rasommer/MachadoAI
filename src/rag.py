@@ -10,6 +10,7 @@ import re
 
 from llm import LLMProvider, get_llm
 from search import DEFAULT_VARIANT, search
+from work_filter import WorkSelection
 
 DB_PATH = "data/processed/machado.db"
 
@@ -81,7 +82,7 @@ def answer(
     limit: int = 5,
     variant: str | None = None,
     summarize: bool = False,
-    work: str | None = None,
+    work: WorkSelection = None,
     llm: LLMProvider | None = None,
     db_path: str = DB_PATH,
 ) -> dict:

@@ -34,11 +34,12 @@ do modelo de linguagem escolhido.
 
 - Busca textual (BM25), vetorial e híbrida; a variante **L** combina radicais,
   frases exatas e embeddings e é a opção padrão atual.
-- Chat com seleção de obra ou busca no corpus inteiro.
+- Chat com modo mono-obra (uma obra selecionada) ou multi-obra (duas ou mais
+  obras selecionadas).
 - Citações vinculadas às passagens recuperadas; a API rejeita IDs de citação
   que não estejam entre as fontes retornadas.
 - Provedor de linguagem configurável: `stub` para teste, `openai` ou `ollama`.
-- Ingestão de PDF e EPUB, com suporte a extratores específicos por obra.
+- Ingestão de PDF, com suporte a extratores específicos por obra.
 - Avaliação das variantes com Hit@5, Hit@10, MRR e Recall@10.
 
 ## Fontes e licenças
@@ -90,12 +91,12 @@ Set-Location ..
 ### 2. Preparar o corpus
 
 Se o banco e o índice vetorial já estiverem preparados, pule esta etapa. Caso
-contrário, coloque um PDF ou EPUB autorizado em `data/raw/` e ingira-o. Por
-exemplo, para um EPUB de *Quincas Borba* em `data/raw/QB/Quincas_Borba.epub`:
+contrário, coloque um PDF autorizado em `data/raw/` e ingira-o. Por
+exemplo, para o PDF atual de *Quincas Borba*:
 
 ```powershell
 & ".venv\Scripts\python.exe" src/ingest_local.py `
-  data/raw/QB/Quincas_Borba.epub --work-id QB --title "Quincas Borba" `
+  "data/raw/QB/Quincas Borba.pdf" --work-id QB --title "Quincas Borba" `
   --rebuild-embeddings
 ```
 
@@ -129,12 +130,11 @@ as opções do provedor. Não versione chaves de API.
 
 Use um identificador curto e exclusivo para cada obra. O pipeline tenta primeiro
 um extrator específico em `src/works/<work-id-em-minúsculas>.py` e, se não
-houver um, usa o extrator genérico de PDF ou EPUB. O extrator de EPUB reconhece
-cabeçalhos como `CAPÍTULO I`; edições com outra estrutura podem exigir um
-extrator específico. A edição em PDF de *Memórias Póstumas de Brás Cubas* usa
-capítulos numerados e é tratada pelo extrator `MPBC`.
+houver um, usa o extrator genérico de PDF. Edições com outra estrutura podem
+exigir um extrator específico. A edição em PDF de *Memórias Póstumas de Brás
+Cubas* usa capítulos numerados e é tratada pelo extrator `MPBC`.
 
-Extratores específicos podem definir `extract_pdf` e/ou `extract_epub`, receber
+Extratores específicos podem definir `extract_pdf`, receber
 `source_path`, `work_id` e `work_title`, e retornar `(parágrafos, relatório)`.
 O contrato tipado está em `src/schemas.py`; cada parágrafo contém `id`, `work`,
 `chapter`, `chapter_title`, `position` e `text`. A auditoria da contagem de
