@@ -105,8 +105,8 @@ estado do projeto mudar de forma relevante.
   obra; não há passagens sem vetor nem vetores órfãos.
 - A validação do gabarito encontrou que o texto extraído usa “Dona Tonica” nos
   capítulos 36 e 37 de *Quincas Borba*; `eval/questions.json` usa essa forma
-  como palavra-chave. O gabarito tem 91 perguntas: 35 de *Dom Casmurro*, 29
-  de *Quincas Borba*, 10 de *Memórias póstumas* e 17 de *Esaú e Jacó*.
+  como palavra-chave. O gabarito tem 101 perguntas: 35 de *Dom Casmurro*, 29
+  de *Quincas Borba*, 20 de *Memórias póstumas* e 17 de *Esaú e Jacó*.
   `src/check_labels.py` apontou zero capítulos suspeitos; a suíte completa
   passou com 92 testes. `src/evaluate.py` filtra a busca pela obra da pergunta.
 - A ingestão local suporta PDF; `src/extract_epub.py` foi removido. Os READMEs

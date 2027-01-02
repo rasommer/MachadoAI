@@ -662,6 +662,76 @@
         "label_source": "texto conferido: MPBC-160"
     },
     {
+        "question": "Que apelido Brás recebe na infância e como o narrador caracteriza o menino?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [11],
+        "keywords": ["menino diabo"],
+        "label_source": "texto conferido: MPBC-011"
+    },
+    {
+        "question": "Quem impede que Brás seja arrastado pelo jumento, e como o socorro ocorre?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [21],
+        "keywords": ["almocreve"],
+        "label_source": "texto conferido: MPBC-021"
+    },
+    {
+        "question": "Que valor Brás atribui à casa do pai durante a discussão da herança?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [46],
+        "keywords": ["cinquenta"],
+        "label_source": "texto conferido: MPBC-046"
+    },
+    {
+        "question": "Quem Brás reconhece açoitando outro homem no Valongo, e qual era a relação entre eles?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [68],
+        "keywords": ["Prudêncio"],
+        "label_source": "texto conferido: MPBC-068"
+    },
+    {
+        "question": "O que acontece à gravidez de Virgília que Brás imaginava como parte de seu futuro paterno?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [95],
+        "keywords": ["embrião"],
+        "label_source": "texto conferido: MPBC-095"
+    },
+    {
+        "question": "Que aviso de Dona Plácida interrompe o encontro entre Brás e Virgília?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [104],
+        "keywords": ["marido de Iaiá"],
+        "label_source": "texto conferido: MPBC-104"
+    },
+    {
+        "question": "Qual motivo Brás aponta para voltar à vida social depois do isolamento?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [118],
+        "keywords": ["incapacidade de viver só"],
+        "label_source": "texto conferido: MPBC-118"
+    },
+    {
+        "question": "O que Brás revela sobre suas ambições ao ver Lobo Neves falar na Câmara?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [128],
+        "keywords": ["ambição de ser ministro"],
+        "label_source": "texto conferido: MPBC-128"
+    },
+    {
+        "question": "Qual decisão Brás toma diante do pedido de Virgília para visitar Dona Plácida?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [143],
+        "keywords": ["Não vou"],
+        "label_source": "texto conferido: MPBC-143"
+    },
+    {
+        "question": "Em que estado Quincas Borba retorna, e o que diz ter feito com o manuscrito do Humanitismo?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [159],
+        "keywords": ["demente", "manuscrito todo"],
+        "label_source": "texto conferido: MPBC-159"
+    },
+    {
         "question": "O que a cabocla prevê para os filhos de Natividade e como ela reage?",
         "work": "Esaú e Jacó",
         "relevant_chapters": [2],

@@ -20,8 +20,8 @@ estruturas de dados, pipeline de busca, arquitetura e como reproduzir.
   educacional e preservação do arquivo/créditos para redistribuição; a nota foi
   registrada em `data/abl_catalog.json`. A inspeção encontrou no capítulo
   XXXVII uma linha isolada `carta.` no PDF; ela não foi corrigida por suposição.
-- A ingestão aceita somente PDF; o parser EPUB foi removido. O gabarito tem 91
-  perguntas rotuladas: 35 de *Dom Casmurro*, 29 de *Quincas Borba*, 10 de
+- A ingestão aceita somente PDF; o parser EPUB foi removido. O gabarito tem 101
+  perguntas rotuladas: 35 de *Dom Casmurro*, 29 de *Quincas Borba*, 20 de
   *Memórias póstumas* e 17 de *Esaú e Jacó*. `src/check_labels.py` não apontou
   capítulos suspeitos; a suíte completa passou com 92 testes.
 - A palavra-chave da pergunta sobre quem percebe a troca de olhares foi
@@ -48,7 +48,7 @@ estruturas de dados, pipeline de busca, arquitetura e como reproduzir.
 | `src/db.py` | Modificado | Monta passagens sem cruzar fronteiras de obra e indexa o nome da obra junto ao título do capítulo no FTS5. |
 | `src/evaluate.py` | Modificado | Avalia pares obra/capítulo, passa a obra da pergunta para a busca, permite filtrar `--work` e usa saída compatível com console Windows em `--detail`. |
 | `src/check_labels.py` | Modificado | Confere gabaritos por obra para evitar colisões de número de capítulo no corpus conjunto. |
-| `eval/questions.json` | Modificado | 91 perguntas rotuladas: 35 de Dom Casmurro, 29 de Quincas Borba, 10 de Memórias póstumas e 17 de Esaú e Jacó; palavras-chave e capítulos conferidos no texto. |
+| `eval/questions.json` | Modificado | 101 perguntas rotuladas: 35 de Dom Casmurro, 29 de Quincas Borba, 20 de Memórias póstumas e 17 de Esaú e Jacó; palavras-chave e capítulos conferidos no texto. |
 | `data/abl_catalog.json` | Modificado | Catálogo bibliográfico da ABL com 32 obras; quatro entradas `blocked` e as quatro obras do corpus marcadas como `ingested`, com caminhos, proveniência disponível, observações de redistribuição e contagens. |
 | `requirements.txt` | Modificado | Convertido UTF-16 LE → UTF-8; adicionado `sqlite-vec==0.1.9`, `fastembed==0.10.0`. |
 | `.env.example` | Novo | Variáveis `MACHADO_LLM_PROVIDER=stub`, exemplos comentados openai/ollama. |
@@ -174,25 +174,26 @@ Padrão de busca: `DEFAULT_VARIANT="L"` (radicais/frases + vetor); as variantes 
 
 - Os 29 gabaritos de Quincas Borba têm capítulos existentes e todos os capítulos rotulados contêm ao menos uma palavra-chave de conferência.
 
-### Memórias póstumas de Brás Cubas (10 perguntas)
+### Memórias póstumas de Brás Cubas (20 perguntas)
 
 | Variante | Hit@5 | Hit@10 | MRR | Recall@10 |
 |---|---|---|---|---|
-| A parágrafos (baseline) | 0.20 | 0.60 | 0.10 | 0.60 |
-| B passagens (sem título) | 0.60 | 0.60 | 0.21 | 0.60 |
-| C + obra/título | 0.90 | 1.00 | 0.65 | 0.95 |
-| D + radicais | 1.00 | 1.00 | 0.68 | 0.95 |
-| E + frases exatas | 1.00 | 1.00 | 0.66 | 0.95 |
-| F C + máx. 2/cap | 0.90 | 1.00 | 0.65 | 0.95 |
-| G E + máx. 2/cap | 1.00 | 1.00 | 0.66 | 0.95 |
-| H vetor (embeddings) | 0.50 | 0.50 | 0.36 | 0.45 |
-| I híbrida (RRF) | 0.90 | 1.00 | 0.70 | 0.95 |
-| J híbrida (score) | 0.90 | 1.00 | 0.64 | 0.95 |
-| K busca ampla (ruído) | 0.80 | 1.00 | 0.71 | 0.95 |
-| L híbrida (radicais + frases + vetor) | 0.80 | 1.00 | 0.69 | 0.95 |
+| A parágrafos (baseline) | 0.30 | 0.60 | 0.17 | 0.60 |
+| B passagens (sem título) | 0.55 | 0.65 | 0.27 | 0.65 |
+| C + obra/título | 0.80 | 0.85 | 0.61 | 0.82 |
+| D + radicais | 0.80 | 0.85 | 0.55 | 0.82 |
+| E + frases exatas | 0.70 | 0.85 | 0.53 | 0.82 |
+| F C + máx. 2/cap | 0.80 | 0.90 | 0.62 | 0.88 |
+| G E + máx. 2/cap | 0.70 | 0.85 | 0.53 | 0.82 |
+| H vetor (embeddings) | 0.50 | 0.50 | 0.37 | 0.47 |
+| I híbrida (RRF) | 0.80 | 0.90 | 0.63 | 0.88 |
+| J híbrida (score) | 0.85 | 0.90 | 0.64 | 0.88 |
+| K busca ampla (ruído) | 0.75 | 0.90 | 0.60 | 0.88 |
+| L híbrida (radicais + frases + vetor) | 0.75 | 0.85 | 0.56 | 0.82 |
 
-- A amostra de *Memórias póstumas* ainda tem somente 10 perguntas; as métricas
-  são uma linha de base inicial, não uma avaliação conclusiva.
+- A amostra de *Memórias póstumas* foi ampliada de 10 para 20 perguntas; as
+  métricas continuam sendo uma linha de base inicial, não uma avaliação
+  conclusiva.
 - A amostra de *Esaú e Jacó* tem 17 perguntas, uma linha de base inicial.
 
 ### Esaú e Jacó (17 perguntas)
@@ -289,11 +290,11 @@ $env:MACHADO_LLM_PROVIDER='stub'
 
 - O corpus contém quatro obras, 5.951 parágrafos, 2.289 passagens e 2.289
   vetores. IDs vetoriais e passagens estão em correspondência exata.
-- O gabarito tem 91 perguntas: 35 de Dom Casmurro, 29 de Quincas Borba, 10 de
+- O gabarito tem 101 perguntas: 35 de Dom Casmurro, 29 de Quincas Borba, 20 de
   *Memórias póstumas* e 17 de *Esaú e Jacó*. `src/evaluate.py` restringe a
   recuperação à obra da pergunta e `--work` filtra o grupo avaliado.
 - Variante L (Hit@10/MRR): Dom Casmurro `0.94`/`0.71`; Quincas Borba
-  `0.66`/`0.51`; *Memórias póstumas* `1.00`/`0.69`; *Esaú e Jacó*
+  `0.66`/`0.51`; *Memórias póstumas* `0.85`/`0.56`; *Esaú e Jacó*
   `0.76`/`0.64`. As duas últimas amostras ainda são pequenas e servem como
   linhas de base, não como conclusões comparativas.
 - `src/check_labels.py` apontou zero capítulos suspeitos; a suíte completa
@@ -306,8 +307,8 @@ de Quincas Borba para 29 perguntas, criação dos conjuntos iniciais de
 *Memórias póstumas* e *Esaú e Jacó*, ingestão dos quatro PDFs, reconstrução dos
 índices e isolamento da busca por obra na avaliação.
 
-1. Ampliar os conjuntos de *Memórias póstumas* (10) e *Esaú e Jacó* (17)
-   antes de tratar suas métricas como conclusivas.
+1. Ampliar o conjunto de *Esaú e Jacó* (17); *Memórias póstumas* agora tem 20
+   perguntas, mas ainda merece revisão e expansão gradual.
 2. Projetar e avaliar expansão de consulta usando apenas a pergunta, sem
    alimentar a recuperação com palavras do gabarito.
 3. Para novas obras, localizar PDFs completos e utilizáveis e adaptar
