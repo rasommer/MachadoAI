@@ -49,7 +49,9 @@
   },
   {
     "title": "Helena",
-    "year": 1876
+    "year": 1876,
+    "corpus_status": "ingested",
+    "notes": "PDF em data/raw/HEL/Helena.pdf. A capa identifica a Universidade da Amazônia/NEAD e www.nead.unama.br; os metadados indicam criação em 2001 a partir de Microsoft Word/Acrobat PDFWriter. Não foi localizada licença explícita de redistribuição no PDF; confirmar antes de redistribuir. A fonte contém aparentes erros de digitação/transcrição, preservados sem correção por suposição. Ingestão: 28 capítulos e 625 parágrafos."
   },
   {
     "title": "Iaiá Garcia",

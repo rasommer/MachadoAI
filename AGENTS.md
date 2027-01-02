@@ -70,6 +70,7 @@ Execute na raiz do repositório, em PowerShell:
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Quincas Borba"
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Memórias Póstumas de Brás Cubas"
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Esaú e Jacó"
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Helena"
 ```
 
 Para validar o frontend:
@@ -92,23 +93,24 @@ testes antes de tomar decisões com base nele; atualize esta seção quando o
 estado do projeto mudar de forma relevante.
 
 - Os PDFs atuais de `Dom Casmurro`, `Quincas Borba`, `Memórias póstumas de
-  Brás Cubas` e `Esaú e Jacó` foram testados com extratores específicos. Foram
-  reconhecidos, respectivamente, 148, 201, 160 e 121 capítulos.
-- A extração revisada produziu 1.423, 1.826 e 1.208 parágrafos,
-  respectivamente, para as três primeiras obras, e 1.494 para *Esaú e Jacó*.
-  O extrator `src/works/ej.py` limpa a barra separadora dos títulos e exige a
-  sequência completa de 121 capítulos. O título do capítulo VI de *Memórias
-  póstumas* foi separado do corpo; o parágrafo longo foi preservado.
-- Em 2027-01-02, os quatro PDFs foram ingeridos e `data/processed/` reconstruído:
-  5.951 parágrafos, 2.289 passagens e 2.289 vetores no modelo multilíngue
+  Brás Cubas`, `Esaú e Jacó` e `Helena` foram testados com extratores
+  específicos. Foram reconhecidos, respectivamente, 148, 201, 160, 121 e 28
+  capítulos; Helena tem 625 parágrafos extraídos.
+- Em 2027-01-02, os cinco PDFs foram ingeridos e `data/processed/` reconstruído:
+  6.576 parágrafos, 2.616 passagens e 2.616 vetores no modelo multilíngue
   MiniLM (384 dimensões). JSON, SQLite e IDs vetoriais foram conferidos por
   obra; não há passagens sem vetor nem vetores órfãos.
+- Os extratores de `Esaú e Jacó` e `Helena` removem, respectivamente, a barra
+  dos títulos e números de página que poderiam se fundir ao texto; ambos exigem
+  a sequência completa de capítulos. O título do capítulo VI de *Memórias
+  póstumas* foi separado do corpo; o parágrafo longo foi preservado.
 - A validação do gabarito encontrou que o texto extraído usa “Dona Tonica” nos
   capítulos 36 e 37 de *Quincas Borba*; `eval/questions.json` usa essa forma
-  como palavra-chave. O gabarito tem 101 perguntas: 35 de *Dom Casmurro*, 29
-  de *Quincas Borba*, 20 de *Memórias póstumas* e 17 de *Esaú e Jacó*.
+  como palavra-chave. O gabarito tem 134 perguntas: 35 de *Dom Casmurro*, 29
+  de *Quincas Borba*, 20 de *Memórias póstumas*, 30 de *Esaú e Jacó* e 20 de
+  *Helena*.
   `src/check_labels.py` apontou zero capítulos suspeitos; a suíte completa
-  passou com 92 testes. `src/evaluate.py` filtra a busca pela obra da pergunta.
+  passou com 95 testes. `src/evaluate.py` filtra a busca pela obra da pergunta.
 - A ingestão local suporta PDF; `src/extract_epub.py` foi removido. Os READMEs
   descrevem o fluxo PDF-only, e os testes cobrem a rejeição de EPUB.
 - A interface ativa está em `web/src/components/Chat.jsx`: Mono-obra seleciona

@@ -46,6 +46,12 @@ def test_esau_e_jaco_pdf_uses_work_specific_extractor():
     assert works.get_extractor("EJ", "pdf") is ej.extract_pdf
 
 
+def test_helena_pdf_uses_work_specific_extractor():
+    from works import hel
+
+    assert works.get_extractor("HEL", "pdf") is hel.extract_pdf
+
+
 def test_esau_e_jaco_extractor_cleans_heading_separator(monkeypatch, tmp_path):
     from works import ej
 

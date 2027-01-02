@@ -61,10 +61,11 @@ language model.
 ### Works currently in the corpus
 
 The local corpus includes *Dom Casmurro*, *Quincas Borba*, *Memórias
-Póstumas de Brás Cubas*, and *Esaú e Jacó*. The selected *Esaú e Jacó* PDF
-produced 121 chapters and 1,494 paragraphs. The four works currently total
-5,951 paragraphs and 2,289 indexed passages. These processed files are local
-derived data and must be rebuilt after cloning.
+Póstumas de Brás Cubas*, *Esaú e Jacó*, and *Helena*. The selected *Esaú e
+Jacó* PDF produced 121 chapters and 1,494 paragraphs; the *Helena* PDF produced
+28 chapters and 625 paragraphs. The five works currently total 6,576 paragraphs
+and 2,616 indexed passages. These processed files are local derived data and
+must be rebuilt after cloning.
 
 ### Works not yet included in the corpus
 
@@ -149,7 +150,9 @@ A custom extractor can define `extract_pdf`, accept
 All extractors produce a common paragraph format so search remains independent
 of source format and work. The current *Esaú e Jacó* edition uses
 `src/works/ej.py` to remove the PDF's slash separator from chapter titles and
-require all 121 chapters in order.
+require all 121 chapters in order. The *Helena* edition uses `src/works/hel.py`
+to filter footer page numbers and preserve the first body text instead of
+mistaking it for a chapter title; it requires all 28 chapters in order.
 
 ## Evaluation and tests
 
@@ -159,6 +162,7 @@ require all 121 chapters in order.
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Quincas Borba"
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Memórias Póstumas de Brás Cubas"
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Esaú e Jacó"
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Helena"
 & ".venv\Scripts\python.exe" -m pytest
 ```
 

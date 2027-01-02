@@ -5,12 +5,12 @@ estruturas de dados, pipeline de busca, arquitetura e como reproduzir.
 
 ---
 
-## Atualização verificada — 02/01/2027 (após ingestão de Esaú e Jacó)
+## Atualização verificada — 02/01/2027 (após ingestão de Helena)
 
 - O corpus foi atualizado a partir dos PDFs de `Dom Casmurro`, `Quincas Borba`
-  e `Memórias póstumas de Brás Cubas`, e passou a incluir `Esaú e Jacó`:
-  1.423, 1.826, 1.208 e 1.494 parágrafos, respectivamente. Total: 5.951
-  parágrafos, 2.289 passagens e 2.289 vetores (MiniLM multilíngue, 384 dims).
+  e `Memórias póstumas de Brás Cubas`, além de `Esaú e Jacó` e `Helena`:
+  1.423, 1.826, 1.208, 1.494 e 625 parágrafos, respectivamente. Total: 6.576
+  parágrafos, 2.616 passagens e 2.616 vetores (MiniLM multilíngue, 384 dims).
 - A atualização substituiu os dados processados anteriores; eles tinham apenas
   236 parágrafos de *Memórias póstumas*. Os artefatos em `data/processed/` são
   derivados, ignorados pelo Git e precisam ser reconstruídos localmente.
@@ -20,10 +20,19 @@ estruturas de dados, pipeline de busca, arquitetura e como reproduzir.
   educacional e preservação do arquivo/créditos para redistribuição; a nota foi
   registrada em `data/abl_catalog.json`. A inspeção encontrou no capítulo
   XXXVII uma linha isolada `carta.` no PDF; ela não foi corrigida por suposição.
-- A ingestão aceita somente PDF; o parser EPUB foi removido. O gabarito tem 101
+- O PDF de *Helena* identifica a Universidade da Amazônia/NEAD e
+  `www.nead.unama.br`; os metadados registram criação em 2001 a partir de
+  Microsoft Word/Acrobat PDFWriter, sem licença explícita de redistribuição. A
+  nota foi registrada no catálogo. `src/works/hel.py` filtra números de página
+  antes de agrupar linhas, não infere títulos ausentes a partir do começo do
+  texto e exige os 28 capítulos com texto; a extração produziu 625 parágrafos.
+  Erros aparentes da transcrição, como `comtemplou` e `melancolimaente` na
+  última página, foram preservados para não alterar a fonte sem colação.
+- A ingestão aceita somente PDF; o parser EPUB foi removido. O gabarito tem 134
   perguntas rotuladas: 35 de *Dom Casmurro*, 29 de *Quincas Borba*, 20 de
-  *Memórias póstumas* e 17 de *Esaú e Jacó*. `src/check_labels.py` não apontou
-  capítulos suspeitos; a suíte completa passou com 92 testes.
+  *Memórias póstumas*, 30 de *Esaú e Jacó* e 20 de *Helena*.
+  `src/check_labels.py` não apontou capítulos suspeitos; a suíte completa
+  passou com 95 testes.
 - A palavra-chave da pergunta sobre quem percebe a troca de olhares foi
   corrigida para “Dona Tonica”, forma presente nos capítulos 36 e 37 de
   *Quincas Borba*.
@@ -43,20 +52,23 @@ estruturas de dados, pipeline de busca, arquitetura e como reproduzir.
 | `src/summarize.py` | Novo | `is_broad_question(question)`: marcadores (`ao longo`, `de que maneira`, `qual é a relação`, etc.) e tamanho > 80 chars. |
 | `src/ingest_local.py` | Modificado | Ingestão somente de PDF por obra. Exige código/título, substitui os parágrafos daquela obra e pode recriar banco e embeddings. |
 | `src/works/ej.py` | Novo | Extrator específico para *Esaú e Jacó*: reaproveita o extrator genérico, limpa a barra inicial dos títulos e exige capítulos 1–121 completos e em ordem. |
+| `src/works/hel.py` | Novo | Extrator específico para *Helena*: filtra números de página antes de agrupar linhas, não trata o início do texto como título e exige capítulos 1–28 completos com texto. |
 | `src/extract_epub.py` | Removido | O parser EPUB foi retirado; a ingestão atual é PDF-only. |
 | `src/textnorm.py` | Inalterado | Reutilizado: `normalize`, `build_match_query` (OR entre termos), `build_stem_query`, `stem_text`. |
 | `src/db.py` | Modificado | Monta passagens sem cruzar fronteiras de obra e indexa o nome da obra junto ao título do capítulo no FTS5. |
 | `src/evaluate.py` | Modificado | Avalia pares obra/capítulo, passa a obra da pergunta para a busca, permite filtrar `--work` e usa saída compatível com console Windows em `--detail`. |
 | `src/check_labels.py` | Modificado | Confere gabaritos por obra para evitar colisões de número de capítulo no corpus conjunto. |
-| `eval/questions.json` | Modificado | 101 perguntas rotuladas: 35 de Dom Casmurro, 29 de Quincas Borba, 20 de Memórias póstumas e 17 de Esaú e Jacó; palavras-chave e capítulos conferidos no texto. |
-| `data/abl_catalog.json` | Modificado | Catálogo bibliográfico da ABL com 32 obras; quatro entradas `blocked` e as quatro obras do corpus marcadas como `ingested`, com caminhos, proveniência disponível, observações de redistribuição e contagens. |
+| `eval/questions.json` | Modificado | 134 perguntas rotuladas: 35 de Dom Casmurro, 29 de Quincas Borba, 20 de Memórias póstumas, 30 de Esaú e Jacó e 20 de Helena; palavras-chave e capítulos conferidos no texto. |
+| `data/abl_catalog.json` | Modificado | Catálogo bibliográfico da ABL com 32 obras; quatro entradas `blocked` e cinco obras do corpus marcadas como `ingested`, com caminhos, proveniência disponível, observações de redistribuição e contagens. |
+| `README.md` | Modificado | Documenta o corpus de cinco obras, os totais atuais, o extrator de Helena e o comando de avaliação por obra. |
 | `requirements.txt` | Modificado | Convertido UTF-16 LE → UTF-8; adicionado `sqlite-vec==0.1.9`, `fastembed==0.10.0`. |
 | `.env.example` | Novo | Variáveis `MACHADO_LLM_PROVIDER=stub`, exemplos comentados openai/ollama. |
 | `test/test_llm.py` | Novo | 6 testes: config env, provedor inválido, stub citações, `build_messages`, `cited_ids`, pipeline com stub. |
 | `test/test_hybrid.py` | Modificado | Também cobre o limite por capítulo quando duas obras têm o mesmo número de capítulo. |
 | `test/test_ingest_local.py` | Modificado | Testa ingestão PDF, preservação de outras obras na reingestão e rejeição de EPUB. |
+| `test/test_helena_extractor.py` | Novo | Confere preservação do início do corpo, remoção de números de página e rejeição de sequência incompleta. |
 | `test/test_evaluate.py` | Modificado | Valida filtro de busca por obra (incluindo a padrão), rótulos obra/capítulo e que `--detail J` funciona com codificação CP1252. |
-| `test/test_work_extractors.py` | Modificado | Também cobre o registro do extrator de EJ, a limpeza da barra nos títulos e a rejeição de sequência incompleta. |
+| `test/test_work_extractors.py` | Modificado | Também cobre o registro dos extratores de EJ e Helena, a limpeza da barra nos títulos e a rejeição de sequência incompleta. |
 | `test/test_chapters.py` | Modificado | A asserção dos 148 capítulos filtra Dom Casmurro no corpus com múltiplas obras. |
 | `test/test_summarize.py` | Novo | Testes de `is_broad_question` e `answer(summarize=True)` com stub. |
 | `CHANGELOG.md` | Novo | Changelog funcional (usuário final). |
@@ -194,26 +206,44 @@ Padrão de busca: `DEFAULT_VARIANT="L"` (radicais/frases + vetor); as variantes 
 - A amostra de *Memórias póstumas* foi ampliada de 10 para 20 perguntas; as
   métricas continuam sendo uma linha de base inicial, não uma avaliação
   conclusiva.
-- A amostra de *Esaú e Jacó* tem 17 perguntas, uma linha de base inicial.
+- A amostra de *Esaú e Jacó* foi ampliada de 17 para 30 perguntas e ainda é
+  uma linha de base inicial.
 
-### Esaú e Jacó (17 perguntas)
+### Esaú e Jacó (30 perguntas)
 
 | Variante | Hit@5 | Hit@10 | MRR | Recall@10 |
 |---|---|---|---|---|
-| A parágrafos (baseline) | 0.76 | 0.76 | 0.60 | 0.76 |
-| B passagens (sem título) | 0.71 | 0.71 | 0.55 | 0.71 |
-| C + obra/título | 0.65 | 0.76 | 0.64 | 0.76 |
-| D + radicais | 0.71 | 0.76 | 0.60 | 0.76 |
-| E + frases exatas | 0.71 | 0.76 | 0.57 | 0.76 |
-| F C + máx. 2/cap | 0.65 | 0.76 | 0.64 | 0.76 |
-| G E + máx. 2/cap | 0.71 | 0.76 | 0.57 | 0.76 |
-| H vetor (embeddings) | 0.47 | 0.65 | 0.42 | 0.65 |
-| I híbrida (RRF) | 0.76 | 0.76 | 0.58 | 0.76 |
-| J híbrida (score) | 0.71 | 0.76 | 0.61 | 0.76 |
-| K busca ampla (ruído) | 0.71 | 0.71 | 0.62 | 0.71 |
-| L híbrida (radicais + frases + vetor) | 0.71 | 0.76 | 0.64 | 0.76 |
+| A parágrafos (baseline) | 0.73 | 0.80 | 0.55 | 0.80 |
+| B passagens (sem título) | 0.73 | 0.77 | 0.59 | 0.77 |
+| C + obra/título | 0.70 | 0.80 | 0.63 | 0.80 |
+| D + radicais | 0.73 | 0.80 | 0.66 | 0.80 |
+| E + frases exatas | 0.77 | 0.83 | 0.62 | 0.83 |
+| F C + máx. 2/cap | 0.70 | 0.80 | 0.63 | 0.80 |
+| G E + máx. 2/cap | 0.77 | 0.83 | 0.62 | 0.83 |
+| H vetor (embeddings) | 0.53 | 0.67 | 0.44 | 0.67 |
+| I híbrida (RRF) | 0.77 | 0.80 | 0.59 | 0.80 |
+| J híbrida (score) | 0.73 | 0.80 | 0.62 | 0.80 |
+| K busca ampla (ruído) | 0.70 | 0.73 | 0.60 | 0.73 |
+| L híbrida (radicais + frases + vetor) | 0.77 | 0.83 | 0.66 | 0.83 |
 
-- `src/check_labels.py`: zero capítulos suspeitos; `pytest`: 92 testes passando.
+### Helena (20 perguntas)
+
+| Variante | Hit@5 | Hit@10 | MRR | Recall@10 |
+|---|---|---|---|---|
+| A parágrafos (baseline) | 0.75 | 0.90 | 0.55 | 0.90 |
+| B passagens (sem título) | 0.95 | 1.00 | 0.73 | 1.00 |
+| C + título do capítulo | 0.85 | 0.90 | 0.67 | 0.90 |
+| D + radicais (stemming) | 0.90 | 0.90 | 0.70 | 0.90 |
+| E + frases exatas | 0.95 | 0.95 | 0.62 | 0.95 |
+| F C + máx. 2 por capítulo | 0.85 | 0.90 | 0.67 | 0.90 |
+| G E + máx. 2 por capítulo | 0.95 | 0.95 | 0.62 | 0.95 |
+| H vetor (embeddings) | 0.70 | 0.85 | 0.49 | 0.85 |
+| I híbrida (RRF) | 0.80 | 0.95 | 0.65 | 0.95 |
+| J híbrida (score) | 0.95 | 0.95 | 0.71 | 0.95 |
+| K busca ampla (ruído) | 0.90 | 1.00 | 0.70 | 1.00 |
+| L híbrida (radicais + frases + vetor) | 0.85 | 0.95 | 0.72 | 0.95 |
+
+- `src/check_labels.py`: zero capítulos suspeitos; `pytest`: 95 testes passando.
 
 ---
 
@@ -230,6 +260,7 @@ Padrão de busca: `DEFAULT_VARIANT="L"` (radicais/frases + vetor); as variantes 
 & ".venv\Scripts\python.exe" src/evaluate.py
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Quincas Borba"
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Esaú e Jacó"
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Helena"
 
 # 4. Chat com provedor stub
 $env:MACHADO_LLM_PROVIDER='stub'
@@ -286,31 +317,32 @@ $env:MACHADO_LLM_PROVIDER='stub'
   expansão manual baseada nos termos do gabarito, pois isso contaminaria a
   avaliação e não provaria uma melhoria geral.
 
-### Estado atual — 02/01/2027, após ingestão de Esaú e Jacó
+### Estado atual — 02/01/2027, após ingestão de Helena
 
-- O corpus contém quatro obras, 5.951 parágrafos, 2.289 passagens e 2.289
+- O corpus contém cinco obras, 6.576 parágrafos, 2.616 passagens e 2.616
   vetores. IDs vetoriais e passagens estão em correspondência exata.
-- O gabarito tem 101 perguntas: 35 de Dom Casmurro, 29 de Quincas Borba, 20 de
-  *Memórias póstumas* e 17 de *Esaú e Jacó*. `src/evaluate.py` restringe a
-  recuperação à obra da pergunta e `--work` filtra o grupo avaliado.
+- O gabarito tem 134 perguntas: 35 de Dom Casmurro, 29 de Quincas Borba, 20 de
+  *Memórias póstumas*, 30 de *Esaú e Jacó* e 20 de *Helena*.
+  `src/evaluate.py` restringe a recuperação à obra da pergunta e `--work`
+  filtra o grupo avaliado.
 - Variante L (Hit@10/MRR): Dom Casmurro `0.94`/`0.71`; Quincas Borba
   `0.66`/`0.51`; *Memórias póstumas* `0.85`/`0.56`; *Esaú e Jacó*
-  `0.76`/`0.64`. As duas últimas amostras ainda são pequenas e servem como
-  linhas de base, não como conclusões comparativas.
+  `0.83`/`0.66`; *Helena* `0.95`/`0.72`. As amostras de *Memórias póstumas*,
+  *Esaú e Jacó* e *Helena* ainda são linhas de base, não conclusões comparativas.
 - `src/check_labels.py` apontou zero capítulos suspeitos; a suíte completa
-  passou com 92 testes.
+  passou com 95 testes.
 
 ### Próximas etapas
 
 Concluídos: revisão dos capítulos suspeitos, ampliação do conjunto de avaliação
-de Quincas Borba para 29 perguntas, criação dos conjuntos iniciais de
-*Memórias póstumas* e *Esaú e Jacó*, ingestão dos quatro PDFs, reconstrução dos
-índices e isolamento da busca por obra na avaliação.
+de Quincas Borba para 29 perguntas, de *Memórias póstumas* de 10 para 20, de
+*Esaú e Jacó* de 17 para 30, ingestão dos cinco PDFs, reconstrução dos índices
+e isolamento da busca por obra na avaliação; *Helena* tem 20 perguntas iniciais.
 
-1. Ampliar o conjunto de *Esaú e Jacó* (17); *Memórias póstumas* agora tem 20
-   perguntas, mas ainda merece revisão e expansão gradual.
-2. Projetar e avaliar expansão de consulta usando apenas a pergunta, sem
+1. Projetar e avaliar expansão de consulta usando apenas a pergunta, sem
    alimentar a recuperação com palavras do gabarito.
+2. Revisar e ampliar gradualmente os conjuntos de *Memórias póstumas* (20) e
+   *Esaú e Jacó* (30), ainda considerados linhas de base.
 3. Para novas obras, localizar PDFs completos e utilizáveis e adaptar
    extratores específicos em `src/works/` quando necessário.
 4. Reexecutar `pytest`, `src/check_labels.py` e a avaliação após mudanças de

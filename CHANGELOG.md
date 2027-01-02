@@ -2,15 +2,28 @@
 
 Todas as mudanças desta sessão (Fase 1 concluída + Fase 3 parcial).
 
+## Atualização — 02/01/2027: Helena
+
+- Ingerida a edição de *Helena* identificada na capa como Universidade da
+  Amazônia/NEAD: 28 capítulos e 625 parágrafos. O extrator específico preserva
+  o começo do texto dos capítulos e remove números de página do rodapé.
+- O corpus local foi reconstruído com cinco obras: 6.576 parágrafos, 2.616
+  passagens e 2.616 vetores.
+- Foram adicionadas 20 perguntas avaliativas; o gabarito agora tem 134 rótulos.
+  Na amostra inicial de *Helena*, a variante L alcançou Hit@10 de 0,95 e MRR
+  de 0,72. A licença da edição não está explícita no PDF; confirmar antes de
+  redistribuir.
+- A validação encontrou zero capítulos suspeitos e os 95 testes passaram.
+
 ## Atualização — 02/01/2027: Esaú e Jacó
 
 - Adicionada *Esaú e Jacó* ao corpus com extrator específico que limpa os
   títulos dos capítulos e valida a sequência completa de 121 capítulos.
 - O corpus local foi reconstruído: 5.951 parágrafos, 2.289 passagens e vetores.
-- Foram acrescentadas 17 perguntas para *Esaú e Jacó* e dez para *Memórias
-  Póstumas*, que agora tem 20 perguntas. Na amostra ampliada de MPBC, a
-  variante L alcançou Hit@10 de 0,85 e MRR de 0,56.
-- O gabarito completo tem 101 perguntas rotuladas; a validação encontrou zero
+- Foram acrescentadas 13 perguntas para *Esaú e Jacó*, que agora tem 30, e dez
+  para *Memórias Póstumas*, que agora tem 20. A variante L alcançou Hit@10/MRR
+  de 0,83/0,66 em EJ e 0,85/0,56 em MPBC.
+- O gabarito completo tem 114 perguntas rotuladas; a validação encontrou zero
   capítulos suspeitos e os 92 testes automatizados passaram.
 
 ## Fase 1 — Busca vetorial + híbrida + provedor LLM configurável

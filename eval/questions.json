@@ -753,6 +753,20 @@
         "label_source": "texto conferido: EJ-008"
     },
     {
+        "question": "De onde Aires acabara de voltar e por quanto tempo obtivera licença?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [12],
+        "keywords": ["Pacífico", "licença de seis meses"],
+        "label_source": "texto conferido: EJ-012"
+    },
+    {
+        "question": "Como Pedro e Paulo se comportavam aos sete anos, e que diferença física havia entre eles?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [18],
+        "keywords": ["sete anos", "murro", "pontapé"],
+        "label_source": "texto conferido: EJ-018"
+    },
+    {
         "question": "Como Pedro e Paulo relacionam seus aniversários à história do trono brasileiro?",
         "work": "Esaú e Jacó",
         "relevant_chapters": [23],
@@ -781,11 +795,53 @@
         "label_source": "texto conferido: EJ-037"
     },
     {
+        "question": "Que hipótese Aires imagina sobre os gêmeos se eles fossem seus filhos?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [42],
+        "keywords": ["tivessem nascido dele", "equilíbrio do seu espírito"],
+        "label_source": "texto conferido: EJ-042"
+    },
+    {
+        "question": "O que torna o tinteiro de Evaristo uma relíquia valiosa para D. Perpétua?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [50],
+        "keywords": ["jornalista do primeiro reinado", "Regência", "barro"],
+        "label_source": "texto conferido: EJ-050"
+    },
+    {
+        "question": "Que sinais de mudança política Aires ouve no Passeio Público na manhã de 15 de novembro?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [60],
+        "keywords": ["Deodoro", "batalhões", "ministério"],
+        "label_source": "texto conferido: EJ-060"
+    },
+    {
+        "question": "Que semelhança Flora percebe entre o baile da Ilha Fiscal e a festa republicana?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [70],
+        "keywords": ["Ilha Fiscal", "ausência de um gêmeo"],
+        "label_source": "texto conferido: EJ-070"
+    },
+    {
+        "question": "Quanto Nóbrega dá à mendiga e como ela reage à esmola?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [76],
+        "keywords": ["dous mil-réis", "beijava a nota"],
+        "label_source": "texto conferido: EJ-076"
+    },
+    {
         "question": "Que imagem resume a indecisão amorosa de Flora entre os dois irmãos?",
         "work": "Esaú e Jacó",
         "relevant_chapters": [81],
         "keywords": ["duas almas no meu seio moram"],
         "label_source": "texto conferido: EJ-081"
+    },
+    {
+        "question": "Que cargos políticos Pedro e Paulo imaginam um para o outro sob cada regime?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [85],
+        "keywords": ["primeiro-ministro", "presidente da República"],
+        "label_source": "texto conferido: EJ-085"
     },
     {
         "question": "O que Aires conclui sobre os sentimentos de Pedro e Paulo por Flora?",
@@ -795,11 +851,25 @@
         "label_source": "texto conferido: EJ-090"
     },
     {
+        "question": "O que Flora escreve a Aires depois de uma visita em que ficou em silêncio?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [93],
+        "keywords": ["desculpa da desatenção", "mandando-lhe saudades"],
+        "label_source": "texto conferido: EJ-093"
+    },
+    {
         "question": "Quais sintomas levam a mãe de Flora a pedir que Aires converse com ela?",
         "work": "Esaú e Jacó",
         "relevant_chapters": [98],
         "keywords": ["vertigens"],
         "label_source": "texto conferido: EJ-098"
+    },
+    {
+        "question": "Que mudanças no convívio diário revelam a crescente hostilidade entre os gêmeos?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [101],
+        "keywords": ["não comiam juntos", "diziam pouco ou nada"],
+        "label_source": "texto conferido: EJ-101"
     },
     {
         "question": "Que resposta Flora manda a Nóbrega sobre o pedido de casamento?",
@@ -830,6 +900,13 @@
         "label_source": "texto conferido: EJ-109"
     },
     {
+        "question": "Que pacto secreto une Pedro e Paulo em Petrópolis após a morte de Flora?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [110],
+        "keywords": ["pacto dos dous moços", "segredo guardado no silêncio"],
+        "label_source": "texto conferido: EJ-110"
+    },
+    {
         "question": "O que Pedro e Paulo fazem, cada um por conta própria, um mês após a morte de Flora?",
         "work": "Esaú e Jacó",
         "relevant_chapters": [112],
@@ -844,10 +921,164 @@
         "label_source": "texto conferido: EJ-115"
     },
     {
+        "question": "Ao recordar a cabocla do Castelo, o que Natividade pensa em fazer e contar a ela?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [118],
+        "keywords": ["ladeira do Castelo", "tomar assento na Câmara"],
+        "label_source": "texto conferido: EJ-118"
+    },
+    {
+        "question": "Que favor derradeiro Natividade pede aos filhos no leito de morte?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [120],
+        "keywords": ["jurem que serão amigos", "amizade verdadeira"],
+        "label_source": "texto conferido: EJ-120"
+    },
+    {
         "question": "Como o retorno dos gêmeos à Câmara após a missa de sétimo dia de Natividade afeta seus aliados?",
         "work": "Esaú e Jacó",
         "relevant_chapters": [121],
         "keywords": ["votaram juntos"],
         "label_source": "texto conferido: EJ-121"
+    },
+    {
+        "question": "De que morreu o conselheiro Vale e o que fazia quando foi surpreendido pela morte?",
+        "work": "Helena",
+        "relevant_chapters": [1],
+        "keywords": ["apoplexia fulminante", "partida de voltarete"],
+        "label_source": "texto conferido: HEL-001"
+    },
+    {
+        "question": "O que o testamento revela sobre Helena e sua mãe?",
+        "work": "Helena",
+        "relevant_chapters": [2],
+        "keywords": ["filha natural", "D. Ângela da Soledade"],
+        "label_source": "texto conferido: HEL-002"
+    },
+    {
+        "question": "O que D. Úrsula receia ao perceber a influência da beleza de Helena?",
+        "work": "Helena",
+        "relevant_chapters": [3],
+        "keywords": ["influxo das graças", "inconciliável"],
+        "label_source": "texto conferido: HEL-003"
+    },
+    {
+        "question": "Que qualidades de Helena ajudam a conquistar a confiança da família?",
+        "work": "Helena",
+        "relevant_chapters": [4],
+        "keywords": ["dócil", "afável", "confiança e a afeição"],
+        "label_source": "texto conferido: HEL-004"
+    },
+    {
+        "question": "Por que Estácio hesita em pedir Eugênia em casamento?",
+        "work": "Helena",
+        "relevant_chapters": [5],
+        "keywords": ["tibieza e fervor", "Eugênia"],
+        "label_source": "texto conferido: HEL-005"
+    },
+    {
+        "question": "De onde Mendonça escreve a Estácio e que notícia lhe dá?",
+        "work": "Helena",
+        "relevant_chapters": [6],
+        "keywords": ["Pernambuco", "Rio de Janeiro"],
+        "label_source": "texto conferido: HEL-006"
+    },
+    {
+        "question": "Como Helena cuida de D. Úrsula durante a doença?",
+        "work": "Helena",
+        "relevant_chapters": [9],
+        "keywords": ["natural enfermeira", "noites inteiras", "alcova de D. Úrsula"],
+        "label_source": "texto conferido: HEL-009"
+    },
+    {
+        "question": "Que ocasião leva D. Úrsula e Helena a organizar uma reunião em casa?",
+        "work": "Helena",
+        "relevant_chapters": [11],
+        "keywords": ["fazia anos Estácio", "festa de família"],
+        "label_source": "texto conferido: HEL-011"
+    },
+    {
+        "question": "Quem anima a reunião de aniversário e que afinidade o aproxima de Eugênia?",
+        "work": "Helena",
+        "relevant_chapters": [12],
+        "keywords": ["alma da festa", "afinidade de índole"],
+        "label_source": "texto conferido: HEL-012"
+    },
+    {
+        "question": "A quem Helena manda levar a carta ao final do capítulo e que instrução acompanha?",
+        "work": "Helena",
+        "relevant_chapters": [13],
+        "keywords": ["casa do Sr. Dr. Camargo", "Não tem resposta"],
+        "label_source": "texto conferido: HEL-013"
+    },
+    {
+        "question": "Como Eugênia reage ao pedido de casamento de Estácio?",
+        "work": "Helena",
+        "relevant_chapters": [14],
+        "keywords": ["muito do seu gosto o casamento"],
+        "label_source": "texto conferido: HEL-014"
+    },
+    {
+        "question": "Como o padre Melchior ajuda Mendonça a declarar seu amor a Helena?",
+        "work": "Helena",
+        "relevant_chapters": [16],
+        "keywords": ["voz da verdade e do amor", "estender a mão a Helena"],
+        "label_source": "texto conferido: HEL-016"
+    },
+    {
+        "question": "Que decisão Estácio toma sobre o casamento de Helena com Mendonça?",
+        "work": "Helena",
+        "relevant_chapters": [18],
+        "keywords": ["Mendonça, não", "procuremos outro marido"],
+        "label_source": "texto conferido: HEL-018"
+    },
+    {
+        "question": "Que pretexto Estácio prepara para entrar na casa que Helena visitava?",
+        "work": "Helena",
+        "relevant_chapters": [20],
+        "keywords": ["mão ferida", "cerca de espinhos"],
+        "label_source": "texto conferido: HEL-020"
+    },
+    {
+        "question": "Que justificativa Estácio dá ao desconhecido para entrar em sua casa?",
+        "work": "Helena",
+        "relevant_chapters": [21],
+        "keywords": ["cerca de espinhos", "um pouco d’água"],
+        "label_source": "texto conferido: HEL-021"
+    },
+    {
+        "question": "Que revelação o padre Melchior faz a Estácio sobre seus sentimentos por Helena?",
+        "work": "Helena",
+        "relevant_chapters": [23],
+        "keywords": ["tu amas tua irmã"],
+        "label_source": "texto conferido: HEL-023"
+    },
+    {
+        "question": "Como Salvador e Ângela começaram a vida juntos depois da oposição do pai dele?",
+        "work": "Helena",
+        "relevant_chapters": [25],
+        "keywords": ["raptei-a", "campanha oriental", "Montevidéu"],
+        "label_source": "texto conferido: HEL-025"
+    },
+    {
+        "question": "Que mentira Ângela contou ao conselheiro sobre Salvador?",
+        "work": "Helena",
+        "relevant_chapters": [26],
+        "keywords": ["dizendo que eu havia morrido", "não sabia sequer o meu nome"],
+        "label_source": "texto conferido: HEL-026"
+    },
+    {
+        "question": "Que pedido Helena faz a D. Úrsula ao entregar-lhe as cartas?",
+        "work": "Helena",
+        "relevant_chapters": [27],
+        "keywords": ["São a minha história", "me julgue"],
+        "label_source": "texto conferido: HEL-027"
+    },
+    {
+        "question": "Como termina a vida de Helena?",
+        "work": "Helena",
+        "relevant_chapters": [28],
+        "keywords": ["Era defunta", "olhar de amor, de saudade e de promessa"],
+        "label_source": "texto conferido: HEL-028"
     }
 ]
