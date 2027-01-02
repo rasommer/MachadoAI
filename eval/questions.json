@@ -546,7 +546,7 @@
         "question": "Quem percebe a troca de olhares entre Rubião e Sofia?",
         "work": "Quincas Borba",
         "relevant_chapters": [36, 37],
-        "keywords": ["D. Tonica"],
+        "keywords": ["Dona Tonica"],
         "label_source": "texto conferido: QB-036, QB-037"
     },
     {
@@ -590,5 +590,194 @@
         "relevant_chapters": [199],
         "keywords": ["comadre", "agasalhou"],
         "label_source": "texto conferido: QB-199"
+    },
+    {
+        "question": "Como Brás Cubas explica a causa de sua morte?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [1, 2],
+        "keywords": ["pneumonia", "emplasto"],
+        "label_source": "texto conferido: MPBC-001, MPBC-002"
+    },
+    {
+        "question": "Qual era a finalidade declarada do emplasto Brás Cubas?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [2],
+        "keywords": ["aliviar a nossa melancólica humanidade"],
+        "label_source": "texto conferido: MPBC-002"
+    },
+    {
+        "question": "Como Pandora se apresenta a Brás Cubas durante o delírio?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [7],
+        "keywords": ["sou tua mãe e tua inimiga"],
+        "label_source": "texto conferido: MPBC-007"
+    },
+    {
+        "question": "Que comparação Brás Cubas faz sobre sua relação com Marcela?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [17],
+        "keywords": ["quinze meses e onze contos"],
+        "label_source": "texto conferido: MPBC-017"
+    },
+    {
+        "question": "O que Eugênia revela quando Brás Cubas pergunta sobre sua condição física?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [32],
+        "keywords": ["coxa de nascença"],
+        "label_source": "texto conferido: MPBC-032"
+    },
+    {
+        "question": "Quem era Virgília quando Brás Cubas soube que ela voltara de São Paulo?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [50],
+        "keywords": ["casada com o Lobo Neves"],
+        "label_source": "texto conferido: MPBC-050"
+    },
+    {
+        "question": "Que plano Brás propõe a Virgília quando ela teme que Lobo Neves desconfie do caso?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [63],
+        "keywords": ["fujamos"],
+        "label_source": "texto conferido: MPBC-063"
+    },
+    {
+        "question": "Que trabalho a mãe de Dona Plácida fazia para sustentar a família?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [74],
+        "keywords": ["fazia doces para fora"],
+        "label_source": "texto conferido: MPBC-074"
+    },
+    {
+        "question": "Segundo Quincas Borba, o que é Humanitas?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [117],
+        "keywords": ["o princípio das coisas", "o mesmo homem repartido por todos os homens"],
+        "label_source": "texto conferido: MPBC-117"
+    },
+    {
+        "question": "Qual é a última negativa de Brás Cubas ao avaliar o saldo de sua vida?",
+        "work": "Memórias Póstumas de Brás Cubas",
+        "relevant_chapters": [160],
+        "keywords": ["não tive filhos", "o legado da nossa miséria"],
+        "label_source": "texto conferido: MPBC-160"
+    },
+    {
+        "question": "O que a cabocla prevê para os filhos de Natividade e como ela reage?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [2],
+        "keywords": ["cabocla"],
+        "label_source": "texto conferido: EJ-002"
+    },
+    {
+        "question": "Como o irmão das almas reage à esmola que recebe de Natividade?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [3],
+        "keywords": ["irmão das almas"],
+        "label_source": "texto conferido: EJ-003"
+    },
+    {
+        "question": "Quando nascem Pedro e Paulo, e como são descritos ao nascer?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [8],
+        "keywords": ["gêmeos"],
+        "label_source": "texto conferido: EJ-008"
+    },
+    {
+        "question": "Como Pedro e Paulo relacionam seus aniversários à história do trono brasileiro?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [23],
+        "keywords": ["Pedro I caiu do trono"],
+        "label_source": "texto conferido: EJ-023"
+    },
+    {
+        "question": "Que episódio revela a rivalidade infantil dos gêmeos em torno de figuras políticas?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [26],
+        "keywords": ["rasgou"],
+        "label_source": "texto conferido: EJ-026"
+    },
+    {
+        "question": "Como o narrador apresenta Flora e sua família?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [31],
+        "keywords": ["Flora"],
+        "label_source": "texto conferido: EJ-031"
+    },
+    {
+        "question": "Em que Pedro e Paulo concordam sobre a abolição, apesar de interpretá-la de modo diferente?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [37],
+        "keywords": ["emancipação dos escravos"],
+        "label_source": "texto conferido: EJ-037"
+    },
+    {
+        "question": "Que imagem resume a indecisão amorosa de Flora entre os dois irmãos?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [81],
+        "keywords": ["duas almas no meu seio moram"],
+        "label_source": "texto conferido: EJ-081"
+    },
+    {
+        "question": "O que Aires conclui sobre os sentimentos de Pedro e Paulo por Flora?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [90],
+        "keywords": ["gosta dela"],
+        "label_source": "texto conferido: EJ-090"
+    },
+    {
+        "question": "Quais sintomas levam a mãe de Flora a pedir que Aires converse com ela?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [98],
+        "keywords": ["vertigens"],
+        "label_source": "texto conferido: EJ-098"
+    },
+    {
+        "question": "Que resposta Flora manda a Nóbrega sobre o pedido de casamento?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [104],
+        "keywords": ["não pretendo casar"],
+        "label_source": "texto conferido: EJ-104"
+    },
+    {
+        "question": "O que acontece à saúde de Flora depois que ela recusa o casamento?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [105],
+        "keywords": ["adoeceu levemente"],
+        "label_source": "texto conferido: EJ-105"
+    },
+    {
+        "question": "Em que circunstância política ocorre o enterro de Flora?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [107],
+        "keywords": ["estado de sítio"],
+        "label_source": "texto conferido: EJ-107"
+    },
+    {
+        "question": "Como Pedro e Paulo reagem ao visitar o túmulo de Flora?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [109],
+        "keywords": ["conciliação perpétua"],
+        "label_source": "texto conferido: EJ-109"
+    },
+    {
+        "question": "O que Pedro e Paulo fazem, cada um por conta própria, um mês após a morte de Flora?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [112],
+        "keywords": ["cemitério"],
+        "label_source": "texto conferido: EJ-112"
+    },
+    {
+        "question": "Como Pedro passa a se posicionar diante do regime republicano?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [115],
+        "keywords": ["regímen republicano"],
+        "label_source": "texto conferido: EJ-115"
+    },
+    {
+        "question": "Como o retorno dos gêmeos à Câmara após a missa de sétimo dia de Natividade afeta seus aliados?",
+        "work": "Esaú e Jacó",
+        "relevant_chapters": [121],
+        "keywords": ["votaram juntos"],
+        "label_source": "texto conferido: EJ-121"
     }
 ]

@@ -10,7 +10,7 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from evaluate import filter_labeled_questions, metrics, run_variant  # noqa: E402
+from evaluate import filter_labeled_questions, main, metrics, run_variant  # noqa: E402
 from textnorm import normalize  # noqa: E402
 
 QUESTIONS = Path("eval/questions.json")
@@ -38,12 +38,39 @@ def test_filter_labeled_questions_selects_work_case_insensitively():
     ] == ["QB"]
 
 
+def test_work_filter_reports_only_questions_without_labels(tmp_path, monkeypatch, capsys):
+    questions = [
+        {"question": "DC", "relevant_chapters": [1]},
+        {"question": "QB", "work": "Quincas Borba", "relevant_chapters": [1]},
+        {"question": "sem rótulo", "relevant_chapters": []},
+    ]
+    questions_path = tmp_path / "questions.json"
+    questions_path.write_text(json.dumps(questions), encoding="utf-8")
+    monkeypatch.setattr("evaluate.QUESTIONS_PATH", questions_path)
+    monkeypatch.setattr("evaluate.VARIANTS", {"L": {"label": "teste"}})
+    monkeypatch.setattr(
+        "evaluate.search",
+        lambda question, **kwargs: [{"work": kwargs["work"], "chapter": 1}],
+    )
+
+    main(["--work", "Dom Casmurro"])
+
+    output = capsys.readouterr().out
+    assert "(1 perguntas avaliadas; 1 sem gabarito no conjunto)" in output
+
+
 def test_evaluation_matches_chapters_within_the_labeled_work(monkeypatch):
     rows = [
         {"work": "Quincas Borba", "chapter": 1},
         {"work": "Dom Casmurro", "chapter": 1},
     ]
-    monkeypatch.setattr("evaluate.search", lambda *args, **kwargs: rows)
+    calls = []
+
+    def fake_search(*args, **kwargs):
+        calls.append(kwargs["work"])
+        return rows
+
+    monkeypatch.setattr("evaluate.search", fake_search)
 
     ranks, recalls, _ = run_variant(
         [{"question": "Quem?", "relevant_chapters": [1]}], "J"
@@ -51,6 +78,32 @@ def test_evaluation_matches_chapters_within_the_labeled_work(monkeypatch):
 
     assert ranks == [2]
     assert recalls == [1.0]
+    assert calls == ["Dom Casmurro"]
+
+
+def test_evaluation_search_uses_explicit_work_filter(monkeypatch):
+    calls = []
+
+    def fake_search(*args, **kwargs):
+        calls.append(kwargs["work"])
+        return [{"work": "Quincas Borba", "chapter": 1}]
+
+    monkeypatch.setattr("evaluate.search", fake_search)
+
+    ranks, recalls, _ = run_variant(
+        [
+            {
+                "question": "Quem?",
+                "work": "Quincas Borba",
+                "relevant_chapters": [1],
+            }
+        ],
+        "J",
+    )
+
+    assert ranks == [1]
+    assert recalls == [1.0]
+    assert calls == ["Quincas Borba"]
 
 
 def test_evaluation_labels_are_unique_and_chapters_exist():

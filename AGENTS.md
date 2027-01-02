@@ -68,6 +68,8 @@ Execute na raiz do repositório, em PowerShell:
 & ".venv\Scripts\python.exe" src/check_labels.py
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Dom Casmurro"
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Quincas Borba"
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Memórias Póstumas de Brás Cubas"
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Esaú e Jacó"
 ```
 
 Para validar o frontend:
@@ -89,20 +91,26 @@ Este retrato descreve o worktree observado nessa data. Reconfira Git, código e
 testes antes de tomar decisões com base nele; atualize esta seção quando o
 estado do projeto mudar de forma relevante.
 
-- Os PDFs atuais de `Dom Casmurro`, `Quincas Borba` e `Memórias póstumas de
-  Brás Cubas` foram testados em memória com extratores específicos. Foram
-  reconhecidos, respectivamente, 148, 201 e 160 capítulos. Essa validação não
-  ingere nem atualiza o corpus processado.
+- Os PDFs atuais de `Dom Casmurro`, `Quincas Borba`, `Memórias póstumas de
+  Brás Cubas` e `Esaú e Jacó` foram testados com extratores específicos. Foram
+  reconhecidos, respectivamente, 148, 201, 160 e 121 capítulos.
 - A extração revisada produziu 1.423, 1.826 e 1.208 parágrafos,
-  respectivamente. O título do capítulo VI de *Memórias póstumas* foi separado
-  do corpo do texto; restou um parágrafo de 2.292 caracteres que parece
-  contínuo na fonte e não foi dividido artificialmente.
-- `data/processed/` permaneceu sem alterações durante essas validações. Não
-  assumir que os três PDFs já foram ingeridos nem que banco e embeddings foram
-  reconstruídos.
+  respectivamente, para as três primeiras obras, e 1.494 para *Esaú e Jacó*.
+  O extrator `src/works/ej.py` limpa a barra separadora dos títulos e exige a
+  sequência completa de 121 capítulos. O título do capítulo VI de *Memórias
+  póstumas* foi separado do corpo; o parágrafo longo foi preservado.
+- Em 2027-01-02, os quatro PDFs foram ingeridos e `data/processed/` reconstruído:
+  5.951 parágrafos, 2.289 passagens e 2.289 vetores no modelo multilíngue
+  MiniLM (384 dimensões). JSON, SQLite e IDs vetoriais foram conferidos por
+  obra; não há passagens sem vetor nem vetores órfãos.
+- A validação do gabarito encontrou que o texto extraído usa “Dona Tonica” nos
+  capítulos 36 e 37 de *Quincas Borba*; `eval/questions.json` usa essa forma
+  como palavra-chave. O gabarito tem 91 perguntas: 35 de *Dom Casmurro*, 29
+  de *Quincas Borba*, 10 de *Memórias póstumas* e 17 de *Esaú e Jacó*.
+  `src/check_labels.py` apontou zero capítulos suspeitos; a suíte completa
+  passou com 92 testes. `src/evaluate.py` filtra a busca pela obra da pergunta.
 - A ingestão local suporta PDF; `src/extract_epub.py` foi removido. Os READMEs
-  descrevem o fluxo PDF-only, e os testes cobrem a rejeição de EPUB. A suíte
-  completa passou com 87 testes em 2027-01-02.
+  descrevem o fluxo PDF-only, e os testes cobrem a rejeição de EPUB.
 - A interface ativa está em `web/src/components/Chat.jsx`: Mono-obra seleciona
   exatamente uma obra e Multi-obra exige pelo menos duas. `GET /works` lista
   somente obras presentes no banco, e a API filtra a busca pelas obras

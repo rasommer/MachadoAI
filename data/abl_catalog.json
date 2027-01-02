@@ -57,7 +57,9 @@
   },
   {
     "title": "Memórias póstumas de Brás Cubas",
-    "year": 1881
+    "year": 1881,
+    "corpus_status": "ingested",
+    "notes": "PDF em data/raw/MPBC/Memórias póstumas de Brás Cubas.pdf. A capa identifica a Universidade da Amazônia/NEAD e www.nead.unama.br; não localizei autorização de redistribuição no texto extraído, então confirmar antes de republicar. Ingestão: 160 capítulos e 1.208 parágrafos."
   },
   {
     "title": "Tu, só tu, puro amor",
@@ -73,7 +75,9 @@
   },
   {
     "title": "Quincas Borba",
-    "year": 1891
+    "year": 1891,
+    "corpus_status": "ingested",
+    "notes": "PDF em data/raw/QB/Quincas Borba.pdf. Os metadados indicam o arquivo-fonte QUINCAS BORBA.rtf e Acrobat Distiller 5.0 (2002), mas não identificam a fonte editorial nem licença de redistribuição; confirmar autorização antes de redistribuir. Ingestão: 201 capítulos e 1.826 parágrafos."
   },
   {
     "title": "Várias histórias",
@@ -85,7 +89,9 @@
   },
   {
     "title": "Dom Casmurro",
-    "year": 1899
+    "year": 1899,
+    "corpus_status": "ingested",
+    "notes": "PDF em data/raw/DC/Dom Casmurro.pdf. O texto extraído e os metadados consultados não identificam proveniência ou licença de redistribuição; confirmar autorização antes de redistribuir. Ingestão: 148 capítulos e 1.423 parágrafos."
   },
   {
     "title": "Poesias completas",
@@ -93,7 +99,9 @@
   },
   {
     "title": "Esaú e Jacó",
-    "year": 1904
+    "year": 1904,
+    "corpus_status": "ingested",
+    "notes": "PDF em data/raw/EJ/Esaú e Jacó.pdf, proveniente da BibVirt/NUPILL. O arquivo informa uso educacional e exige preservação do material e dos créditos em caso de redistribuição. Ingestão: 121 capítulos e 1.494 parágrafos."
   },
   {
     "title": "Relíquias de casa velha",

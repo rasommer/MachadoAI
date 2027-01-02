@@ -40,6 +40,58 @@ def test_quincas_borba_pdf_uses_work_specific_extractor():
     assert works.get_extractor("QB", "pdf") is qb.extract_pdf
 
 
+def test_esau_e_jaco_pdf_uses_work_specific_extractor():
+    from works import ej
+
+    assert works.get_extractor("EJ", "pdf") is ej.extract_pdf
+
+
+def test_esau_e_jaco_extractor_cleans_heading_separator(monkeypatch, tmp_path):
+    from works import ej
+
+    paragraphs = [
+        {
+            "id": "EJ-001-p01",
+            "work": "Esaú e Jacó",
+            "chapter": 1,
+            "chapter_title": "/ COUSAS FUTURAS!",
+            "position": 1,
+            "text": "Texto.",
+        },
+        {
+            "id": "EJ-121-p01",
+            "work": "Esaú e Jacó",
+            "chapter": 121,
+            "chapter_title": "/ ÚLTIMO",
+            "position": 1,
+            "text": "Fim.",
+        },
+    ]
+    report = {"chapter_numbers": list(range(1, ej.CHAPTER_COUNT + 1))}
+    monkeypatch.setattr(
+        ej, "extract_generic_pdf", lambda *args, **kwargs: (paragraphs, report)
+    )
+
+    extracted, actual_report = ej.extract_pdf(
+        tmp_path / "book.pdf", work_id="EJ", work_title="Esaú e Jacó"
+    )
+
+    assert [p["chapter_title"] for p in extracted] == ["COUSAS FUTURAS!", "ÚLTIMO"]
+    assert actual_report is report
+
+
+def test_esau_e_jaco_extractor_rejects_incomplete_chapter_sequence(
+    monkeypatch, tmp_path
+):
+    from works import ej
+
+    report = {"chapter_numbers": [1, 2, 4]}
+    monkeypatch.setattr(ej, "extract_generic_pdf", lambda *args, **kwargs: ([], report))
+
+    with pytest.raises(ValueError, match="esperados 121 capítulos em sequência"):
+        ej.extract_pdf(tmp_path / "book.pdf", work_id="EJ", work_title="Esaú e Jacó")
+
+
 def test_work_module_import_errors_are_not_hidden(monkeypatch):
     def import_with_missing_dependency(module_name):
         raise ModuleNotFoundError(name="some_dependency")

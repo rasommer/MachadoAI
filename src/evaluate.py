@@ -24,7 +24,12 @@ def run_variant(questions, variant):
     """Devolve (ranks, recalls, linhas): rank do 1º capítulo relevante (ou None) por pergunta."""
     ranks, recalls, detail = [], [], []
     for q in questions:
-        rows = search(q["question"], limit=K, variant=variant)
+        rows = search(
+            q["question"],
+            limit=K,
+            variant=variant,
+            work=q.get("work", DEFAULT_WORK),
+        )
         relevant = {
             (q.get("work", DEFAULT_WORK), chapter)
             for chapter in q["relevant_chapters"]
@@ -112,8 +117,10 @@ def main(argv: list[str] | None = None):
             f"{k + ' ' + VARIANTS[k]['label']:38s} {m['Hit@5']:6.2f} {m['Hit@10']:7.2f} "
             f"{m['MRR']:6.2f} {m['Recall@10']:10.2f}"
         )
+    unlabeled_count = sum(not q.get("relevant_chapters") for q in items)
     print(
-        f"\n({len(labeled)} perguntas avaliadas, {len(items) - len(labeled)} sem gabarito)"
+        f"\n({len(labeled)} perguntas avaliadas; "
+        f"{unlabeled_count} sem gabarito no conjunto)"
     )
 
     if args.detail in details:

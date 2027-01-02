@@ -2,6 +2,16 @@
 
 Todas as mudanças desta sessão (Fase 1 concluída + Fase 3 parcial).
 
+## Atualização — 02/01/2027: Esaú e Jacó
+
+- Adicionada *Esaú e Jacó* ao corpus com extrator específico que limpa os
+  títulos dos capítulos e valida a sequência completa de 121 capítulos.
+- O corpus local foi reconstruído: 5.951 parágrafos, 2.289 passagens e vetores.
+- Foram acrescentadas 17 perguntas de avaliação para a obra; a variante L
+  alcançou Hit@10 de 0,76 e MRR de 0,64 nessa linha de base inicial.
+- O gabarito completo tem 91 perguntas rotuladas; a validação encontrou zero
+  capítulos suspeitos e os 92 testes automatizados passaram.
+
 ## Fase 1 — Busca vetorial + híbrida + provedor LLM configurável
 
 ### Novos arquivos

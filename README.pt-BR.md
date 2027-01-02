@@ -46,8 +46,8 @@ do modelo de linguagem escolhido.
 
 - `data/abl_catalog.json` registra títulos e anos da bibliografia da Academia
   Brasileira de Letras; é um catálogo, não uma lista de URLs de download.
-  Entradas podem incluir `corpus_status` e `notes` para acompanhar fontes
-  incompletas ou outras pendências sem remover a referência bibliográfica.
+  Entradas podem incluir `corpus_status` e `notes` para acompanhar ingestão,
+  fontes incompletas e outros bloqueios sem remover a referência bibliográfica.
 - Coloque os arquivos de origem em `data/raw/<work-id>/`, separados por obra.
 - Os PDFs de origem versionados usam Git LFS; instale o Git LFS para baixar os
   arquivos ao clonar o repositório.
@@ -56,6 +56,14 @@ do modelo de linguagem escolhido.
   digital possa ser redistribuída.
 - O texto processado e os índices em `data/processed/` são derivados e não são
   versionados.
+
+### Obras atualmente no corpus
+
+O corpus local inclui *Dom Casmurro*, *Quincas Borba*, *Memórias Póstumas de
+Brás Cubas* e *Esaú e Jacó*. O PDF selecionado de *Esaú e Jacó* produziu 121
+capítulos e 1.494 parágrafos. As quatro obras somam atualmente 5.951
+parágrafos e 2.289 passagens indexadas. Esses arquivos processados são dados
+derivados locais e precisam ser reconstruídos após um clone.
 
 ### Obras ainda fora do corpus
 
@@ -138,7 +146,9 @@ Extratores específicos podem definir `extract_pdf`, receber
 `source_path`, `work_id` e `work_title`, e retornar `(parágrafos, relatório)`.
 O contrato tipado está em `src/schemas.py`; cada parágrafo contém `id`, `work`,
 `chapter`, `chapter_title`, `position` e `text`. A auditoria da contagem de
-capítulos é usada somente quando a edição tem um índice conhecido.
+capítulos é usada somente quando a edição tem um índice conhecido. A edição
+atual de *Esaú e Jacó* usa `src/works/ej.py` para remover a barra separadora
+dos títulos e exigir os 121 capítulos em sequência.
 
 ## Avaliação e testes
 
@@ -146,6 +156,8 @@ capítulos é usada somente quando a edição tem um índice conhecido.
 & ".venv\Scripts\python.exe" src/check_labels.py
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Dom Casmurro"
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Quincas Borba"
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Memórias Póstumas de Brás Cubas"
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Esaú e Jacó"
 & ".venv\Scripts\python.exe" -m pytest
 ```
 

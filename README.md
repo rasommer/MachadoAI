@@ -46,9 +46,9 @@ language model.
 
 - `data/abl_catalog.json` records titles and years from the bibliography of
   the Brazilian Academy of Letters. It is a catalog, not a list of download
-  URLs. Entries may include `corpus_status` and `notes` to track incomplete
-  sources and other ingestion blockers without removing the bibliographic
-  reference.
+  URLs. Entries may include `corpus_status` and `notes` to track ingestion
+  status, incomplete sources, and other blockers without removing the
+  bibliographic reference.
 - Store source files under `data/raw/<work-id>/`, separated by work.
 - Versioned source PDFs use Git LFS; install Git LFS to fetch the files when
   cloning the repository.
@@ -57,6 +57,14 @@ language model.
   make every digital edition redistributable.
 - Processed text and indexes under `data/processed/` are derived data and are
   not tracked in version control.
+
+### Works currently in the corpus
+
+The local corpus includes *Dom Casmurro*, *Quincas Borba*, *Memórias
+Póstumas de Brás Cubas*, and *Esaú e Jacó*. The selected *Esaú e Jacó* PDF
+produced 121 chapters and 1,494 paragraphs. The four works currently total
+5,951 paragraphs and 2,289 indexed passages. These processed files are local
+derived data and must be rebuilt after cloning.
 
 ### Works not yet included in the corpus
 
@@ -139,7 +147,9 @@ PDF extractor. Editions with a different structure may need a custom extractor.
 A custom extractor can define `extract_pdf`, accept
 `source_path`, `work_id`, and `work_title`, and return `(paragraphs, report)`.
 All extractors produce a common paragraph format so search remains independent
-of source format and work.
+of source format and work. The current *Esaú e Jacó* edition uses
+`src/works/ej.py` to remove the PDF's slash separator from chapter titles and
+require all 121 chapters in order.
 
 ## Evaluation and tests
 
@@ -147,6 +157,8 @@ of source format and work.
 & ".venv\Scripts\python.exe" src/check_labels.py
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Dom Casmurro"
 & ".venv\Scripts\python.exe" src/evaluate.py --work "Quincas Borba"
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Memórias Póstumas de Brás Cubas"
+& ".venv\Scripts\python.exe" src/evaluate.py --work "Esaú e Jacó"
 & ".venv\Scripts\python.exe" -m pytest
 ```
 
